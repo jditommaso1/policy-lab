@@ -14,6 +14,8 @@ DOWNLOADS = SITE / "downloads"
 WDI_API = "https://api.worldbank.org/v2"
 NATURAL_EARTH = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/"
                  "geojson/ne_50m_admin_0_countries.geojson")
+# Survey of India state/UT boundaries, via Bharatlas (CC0-1.0 / CC BY 4.0).
+INDIA_STATES = "https://data.bharatlas.com/admin/states/SOI_States.8d6d1ef2.parquet"
 
 
 def load_catalog() -> dict:

@@ -235,6 +235,9 @@ h1 { font: 600 1.6rem/1.25 var(--serif); margin: 0 0 4px; letter-spacing: -.01em
 }
 .regions button:hover { border-color: var(--line-strong); color: var(--ink); }
 .regions button[aria-pressed="true"] { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); font-weight: 550; }
+.regions .geo-switch { margin-left: auto; border-color: var(--line-strong); }
+.map .country.disputed { fill: url(#nodata-map) !important; stroke-dasharray: 2 2; }
+.map-source { margin: 4px 0 0; font-size: 12px; color: var(--ink-3); }
 
 /* Timeline */
 .timeline { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
@@ -303,6 +306,7 @@ td.nodata { color: var(--ink-3); }
 .tooltip .tt-val { font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tooltip .tt-unit { color: var(--ink-3); }
 .tooltip .tt-note { color: var(--ink-3); display: block; }
+.tooltip .tt-small { font-size: 12px; margin-top: 4px; max-width: 260px; }
 
 .foot { padding-top: 26px; padding-bottom: 30px; }
 .foot p { margin: 0 0 6px; max-width: 900px; }
@@ -315,6 +319,7 @@ td.nodata { color: var(--ink-3); }
   .card { padding: 12px 12px 10px; }
   .year { font-size: 1.3rem; }
   .legend { width: 100%; }
+  .regions .geo-switch { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

@@ -47,7 +47,7 @@
     <div class="card-head">
       <div class="heading">
         <h1 id="title">Pick a topic to colour the map</h1>
-        <p id="subtitle" class="muted">19 indicators from UNDP and the World Bank, for every country and year they cover.</p>
+        <p id="subtitle" class="muted">33 indicators from UNDP, the World Bank and India&rsquo;s National Family Health Survey.</p>
       </div>
       <div id="legend" class="legend" aria-hidden="true"></div>
     </div>
@@ -60,6 +60,7 @@
       <button type="button" data-region="middle_east" aria-pressed="false">Middle East</button>
       <button type="button" data-region="north_america" aria-pressed="false">North &amp; Central America</button>
       <button type="button" data-region="south_america" aria-pressed="false">South America</button>
+      <button type="button" data-region="india" aria-pressed="false" class="geo-switch" title="Switch to a map of India's states and union territories">India: states</button>
     </div>
 
     <div id="map" class="map">
@@ -77,6 +78,8 @@
       </div>
       <div id="zoom-hint" class="zoom-hint" hidden></div>
     </div>
+
+    <p id="map-source" class="map-source" hidden>Boundaries: Survey of India, showing India&rsquo;s official boundaries. Hatched areas are disputed between states.</p>
 
     <div class="timeline" id="timeline" aria-disabled="true">
       <button id="play" class="icon-btn play" type="button" aria-label="Play through the years" disabled>
@@ -121,11 +124,16 @@
   <p>
     Data: <a href="https://hdr.undp.org/data-center/documentation-and-downloads">UNDP Human Development Report 2026</a>
     (CC BY 3.0 IGO) and <a href="https://databank.worldbank.org/source/world-development-indicators">World Bank World Development Indicators</a>
-    (CC BY 4.0). Every download includes the citation, license and a list of changes made.
+    (CC BY 4.0); India&rsquo;s states: <a href="https://rchiips.org/nfhs/">National Family Health Survey</a> (IIPS and
+    Ministry of Health and Family Welfare), via the CC BY 4.0 compilation by Pratap Vardhan and Bhanu K.
+    Every download includes the citation, license and a list of changes made.
   </p>
   <p>
     Map outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), with Crimea drawn as part
-    of Ukraine as both data sources count it. Borders shown do not imply any judgement on legal status.
+    of Ukraine as both data sources count it. The India map instead uses the Survey of India&rsquo;s state and union territory
+    boundaries (via <a href="https://bharatlas.com/">Bharatlas</a>, CC BY 4.0), which show India&rsquo;s official boundaries,
+    so they differ from the world map in Kashmir, Ladakh and Arunachal Pradesh.
+    Borders shown do not imply any judgement on legal status.
     Source code and data pipeline: <a href="https://github.com/jditommaso1/policy-lab">github.com/jditommaso1/policy-lab</a>.
   </p>
 </footer>

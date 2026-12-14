@@ -9,6 +9,10 @@
 # domain      optional [low, high] for the colour scale; otherwise the 1st-99th percentile
 #             of all years, so colours mean the same thing in every year
 # keywords    extra words people might type to find this indicator
+# geo         world (countries, the default) or india (India's states and union territories)
+#
+# NFHS indicators: code is the indicator's number in the NFHS-5 state fact sheets. Each has two
+# survey rounds, mapped as years 2016 (NFHS-4, 2015-16) and 2021 (NFHS-5, 2019-21).
 
 sources:
   hdr:
@@ -31,6 +35,19 @@ sources:
     citation: >-
       World Bank (2026). World Development Indicators. Washington, DC.
       https://databank.worldbank.org/source/world-development-indicators
+  nfhs:
+    name: National Family Health Survey (NFHS-5 2019-21, with NFHS-4 2015-16)
+    short: NFHS
+    url: https://rchiips.org/nfhs/
+    file: https://raw.githubusercontent.com/pratapvardhan/NFHS-5/master/NFHS-5-States.csv
+    license: Creative Commons Attribution 4.0 (CC BY 4.0), for the machine-readable compilation
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    citation: >-
+      International Institute for Population Sciences (IIPS) and Ministry of Health and Family
+      Welfare (2021). National Family Health Survey (NFHS-5), 2019-21: State Fact Sheets.
+      Mumbai: IIPS. https://rchiips.org/nfhs/ -- values as compiled in machine-readable form by
+      Pratap Vardhan and Bhanu K (2020), Dataset for NFHS-5,
+      https://github.com/pratapvardhan/NFHS-5 (CC BY 4.0).
 
 indicators:
   - id: hdi
@@ -265,3 +282,184 @@ indicators:
     description: >-
       Carbon dioxide emissions per person, excluding land use, land-use change and
       forestry. The World Bank takes this series from the EDGAR database.
+
+  # ---- India: states and union territories (NFHS) ----
+
+  - id: in_stunting
+    geo: india
+    source: nfhs
+    code: 81
+    title: Child stunting (India states)
+    unit: "% of children under 5"
+    format: ".1f"
+    scale: linear
+    keywords: [stunting, stunted, child nutrition, malnutrition, height for age, children, nutrition, india]
+    description: >-
+      Share of children under five who are too short for their age (height-for-age more than
+      two standard deviations below the WHO standard), a sign of long-term undernutrition.
+
+  - id: in_wasting
+    geo: india
+    source: nfhs
+    code: 82
+    title: Child wasting (India states)
+    unit: "% of children under 5"
+    format: ".1f"
+    scale: linear
+    keywords: [wasting, wasted, child nutrition, malnutrition, weight for height, children, nutrition, india]
+    description: >-
+      Share of children under five who are too thin for their height, a sign of recent or
+      acute undernutrition.
+
+  - id: in_underweight
+    geo: india
+    source: nfhs
+    code: 84
+    title: Underweight children (India states)
+    unit: "% of children under 5"
+    format: ".1f"
+    scale: linear
+    keywords: [underweight, child nutrition, malnutrition, weight for age, children, nutrition, india]
+    description: >-
+      Share of children under five whose weight is too low for their age.
+
+  - id: in_child_anaemia
+    geo: india
+    source: nfhs
+    code: 92
+    title: Anaemia in children (India states)
+    unit: "% of children 6-59 months"
+    format: ".1f"
+    scale: linear
+    keywords: [anaemia, anemia, iron, haemoglobin, children, nutrition, health, india]
+    description: >-
+      Share of children aged 6 to 59 months with haemoglobin below 11.0 g/dl.
+
+  - id: in_women_anaemia
+    geo: india
+    source: nfhs
+    code: 95
+    title: Anaemia in women (India states)
+    unit: "% of women 15-49"
+    format: ".1f"
+    scale: linear
+    keywords: [anaemia, anemia, iron, women, maternal health, nutrition, health, india]
+    description: >-
+      Share of women aged 15 to 49 who are anaemic (pregnant and non-pregnant women together).
+
+  - id: in_vaccination
+    geo: india
+    source: nfhs
+    code: 57
+    title: Fully vaccinated children (India states)
+    unit: "% of children 12-23 months"
+    format: ".1f"
+    scale: linear
+    domain: [0, 100]
+    keywords: [vaccination, immunisation, immunization, vaccines, children, health, india]
+    description: >-
+      Share of children aged 12 to 23 months who received all basic vaccinations (BCG, measles,
+      and three doses each of polio and DPT/penta), based on the vaccination card or the mother's
+      recall.
+
+  - id: in_institutional_births
+    geo: india
+    source: nfhs
+    code: 50
+    title: Institutional births (India states)
+    unit: "% of births"
+    format: ".1f"
+    scale: linear
+    domain: [0, 100]
+    keywords: [institutional births, hospital births, childbirth, delivery, maternal health, india]
+    description: >-
+      Share of births in the five years before the survey that took place in a health facility.
+
+  - id: in_u5_mortality
+    geo: india
+    source: nfhs
+    code: 27
+    title: Under-5 mortality rate (India states)
+    unit: deaths per 1,000 live births
+    format: ".1f"
+    scale: linear
+    keywords: [child mortality, under-5 mortality, under five, deaths, children, health, india]
+    description: >-
+      Deaths before age five per 1,000 live births. Survey estimates for small states and union
+      territories are imprecise.
+
+  - id: in_fertility
+    geo: india
+    source: nfhs
+    code: 22
+    title: Fertility rate (India states)
+    unit: children per woman
+    format: ".2f"
+    scale: linear
+    keywords: [fertility, total fertility rate, births, children per woman, population, demography, india]
+    description: >-
+      The number of children a woman would have at current age-specific birth rates.
+
+  - id: in_child_marriage
+    geo: india
+    source: nfhs
+    code: 20
+    title: Child marriage (India states)
+    unit: "% of women 20-24"
+    format: ".1f"
+    scale: linear
+    keywords: [child marriage, early marriage, married before 18, girls, women, gender, india]
+    description: >-
+      Share of women aged 20 to 24 who were married before age 18.
+
+  - id: in_sanitation
+    geo: india
+    source: nfhs
+    code: 9
+    title: Improved sanitation (India states)
+    unit: "% of population"
+    format: ".1f"
+    scale: linear
+    domain: [0, 100]
+    keywords: [sanitation, toilets, latrines, wash, hygiene, infrastructure, india]
+    description: >-
+      Share of people living in households that use an improved sanitation facility.
+
+  - id: in_clean_fuel
+    geo: india
+    source: nfhs
+    code: 10
+    title: Clean cooking fuel (India states)
+    unit: "% of households"
+    format: ".1f"
+    scale: linear
+    domain: [0, 100]
+    keywords: [clean cooking fuel, lpg, cooking, energy, indoor air pollution, households, india]
+    description: >-
+      Share of households cooking mainly with clean fuel (electricity, LPG/natural gas or biogas).
+
+  - id: in_women_bank_account
+    geo: india
+    source: nfhs
+    code: 122
+    title: Women with a bank account (India states)
+    unit: "% of women 15-49"
+    format: ".1f"
+    scale: linear
+    domain: [0, 100]
+    keywords: [bank account, financial inclusion, women, empowerment, gender, savings, india]
+    description: >-
+      Share of women aged 15 to 49 who have a bank or savings account that they themselves use.
+
+  - id: in_spousal_violence
+    geo: india
+    source: nfhs
+    code: 125
+    title: Spousal violence (India states)
+    unit: "% of ever-married women 18-49"
+    format: ".1f"
+    scale: linear
+    keywords: [domestic violence, spousal violence, intimate partner violence, women, gender, safety, india]
+    description: >-
+      Share of ever-married women aged 18 to 49 who have ever experienced physical or sexual
+      violence by their husband.

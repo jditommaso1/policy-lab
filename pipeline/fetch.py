@@ -4,6 +4,7 @@
 - World Bank WDI: one JSON file per indicator in catalog.yaml, plus the indicator's
   metadata and the World Bank country list (used to drop regional aggregates)
 - Natural Earth 1:50m country outlines (public domain)
+- India: Survey of India state/UT outlines (via Bharatlas) and NFHS state fact-sheet data
 
 Files already present are kept; pass --refresh to download everything again.
 The download date is recorded in data/raw/fetched.json and carried into the README
@@ -20,7 +21,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from common import NATURAL_EARTH, RAW, ROOT, WDI_API, load_catalog, wdi_raw_path
+from common import INDIA_STATES, NATURAL_EARTH, RAW, ROOT, WDI_API, load_catalog, wdi_raw_path
 
 USER_AGENT = "policy-lab-pipeline/0.1"
 
@@ -76,6 +77,10 @@ def main() -> None:
         stamps["hdr"] = today
     if save(NATURAL_EARTH, RAW / "ne_50m_admin_0_countries.geojson", refresh):
         stamps["natural_earth"] = today
+    if save(INDIA_STATES, RAW / "india" / "SOI_States.parquet", refresh):
+        stamps["india_states"] = today
+    if save(cat["sources"]["nfhs"]["file"], RAW / "india" / "nfhs5_states.csv", refresh):
+        stamps["nfhs"] = today
 
     countries = RAW / "wdi" / "_countries.json"
     if refresh or not countries.exists():

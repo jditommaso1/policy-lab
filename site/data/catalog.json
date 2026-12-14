@@ -15,11 +15,20 @@
    "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "citation": "World Bank (2026). World Development Indicators. Washington, DC. https://databank.worldbank.org/source/world-development-indicators"
+  },
+  "nfhs": {
+   "name": "National Family Health Survey (NFHS-5 2019-21, with NFHS-4 2015-16)",
+   "short": "NFHS",
+   "url": "https://rchiips.org/nfhs/",
+   "license": "Creative Commons Attribution 4.0 (CC BY 4.0), for the machine-readable compilation",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "International Institute for Population Sciences (IIPS) and Ministry of Health and Family Welfare (2021). National Family Health Survey (NFHS-5), 2019-21: State Fact Sheets. Mumbai: IIPS. https://rchiips.org/nfhs/ -- values as compiled in machine-readable form by Pratap Vardhan and Bhanu K (2020), Dataset for NFHS-5, https://github.com/pratapvardhan/NFHS-5 (CC BY 4.0)."
   }
  },
  "indicators": [
   {
    "id": "hdi",
+   "geo": "world",
    "title": "Human Development Index",
    "source": "hdr",
    "code": "hdi",
@@ -45,13 +54,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 193,
+   "places": 193,
    "download": "downloads/hdi.zip",
-   "download_kb": 33,
+   "download_kb": 32,
    "unmapped": []
   },
   {
    "id": "ihdi",
+   "geo": "world",
    "title": "Inequality-adjusted Human Development Index",
    "source": "hdr",
    "code": "ihdi",
@@ -75,13 +85,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 177,
+   "places": 177,
    "download": "downloads/ihdi.zip",
    "download_kb": 14,
    "unmapped": []
   },
   {
    "id": "life_expectancy_undp",
+   "geo": "world",
    "title": "Life expectancy at birth (UNDP)",
    "source": "hdr",
    "code": "le",
@@ -106,13 +117,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 195,
+   "places": 195,
    "download": "downloads/life_expectancy_undp.zip",
-   "download_kb": 45,
+   "download_kb": 44,
    "unmapped": []
   },
   {
    "id": "expected_schooling",
+   "geo": "world",
    "title": "Expected years of schooling",
    "source": "hdr",
    "code": "eys",
@@ -138,13 +150,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 195,
+   "places": 195,
    "download": "downloads/expected_schooling.zip",
    "download_kb": 59,
    "unmapped": []
   },
   {
    "id": "mean_schooling",
+   "geo": "world",
    "title": "Mean years of schooling",
    "source": "hdr",
    "code": "mys",
@@ -169,13 +182,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 193,
+   "places": 193,
    "download": "downloads/mean_schooling.zip",
    "download_kb": 58,
    "unmapped": []
   },
   {
    "id": "gni_per_capita",
+   "geo": "world",
    "title": "GNI per capita (UNDP)",
    "source": "hdr",
    "code": "gnipc",
@@ -202,13 +216,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 193,
+   "places": 193,
    "download": "downloads/gni_per_capita.zip",
    "download_kb": 65,
    "unmapped": []
   },
   {
    "id": "gender_inequality",
+   "geo": "world",
    "title": "Gender Inequality Index",
    "source": "hdr",
    "code": "gii",
@@ -235,13 +250,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 181,
+   "places": 181,
    "download": "downloads/gender_inequality.zip",
-   "download_kb": 26,
+   "download_kb": 25,
    "unmapped": []
   },
   {
    "id": "maternal_mortality",
+   "geo": "world",
    "title": "Maternal mortality ratio",
    "source": "hdr",
    "code": "mmr",
@@ -267,13 +283,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 193,
+   "places": 193,
    "download": "downloads/maternal_mortality.zip",
    "download_kb": 65,
    "unmapped": []
   },
   {
    "id": "planetary_hdi",
+   "geo": "world",
    "title": "Planetary pressures-adjusted HDI",
    "source": "hdr",
    "code": "phdi",
@@ -299,13 +316,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 156,
+   "places": 156,
    "download": "downloads/planetary_hdi.zip",
    "download_kb": 26,
    "unmapped": []
   },
   {
    "id": "gdp_per_capita",
+   "geo": "world",
    "title": "GDP per capita, PPP",
    "source": "wdi",
    "code": "NY.GDP.PCAP.PP.KD",
@@ -333,13 +351,14 @@
     2025
    ],
    "default_year": 2025,
-   "countries": 199,
+   "places": 199,
    "download": "downloads/gdp_per_capita.zip",
-   "download_kb": 87,
+   "download_kb": 88,
    "unmapped": []
   },
   {
    "id": "child_mortality",
+   "geo": "world",
    "title": "Under-5 mortality rate",
    "source": "wdi",
    "code": "SH.DYN.MORT",
@@ -366,13 +385,14 @@
     2024
    ],
    "default_year": 2024,
-   "countries": 196,
+   "places": 196,
    "download": "downloads/child_mortality.zip",
-   "download_kb": 62,
+   "download_kb": 60,
    "unmapped": []
   },
   {
    "id": "extreme_poverty",
+   "geo": "world",
    "title": "Extreme poverty ($3.00 a day)",
    "source": "wdi",
    "code": "SI.POV.DDAY",
@@ -398,13 +418,14 @@
     2025
    ],
    "default_year": 2023,
-   "countries": 171,
+   "places": 171,
    "download": "downloads/extreme_poverty.zip",
    "download_kb": 13,
    "unmapped": []
   },
   {
    "id": "gini",
+   "geo": "world",
    "title": "Income inequality (Gini index)",
    "source": "wdi",
    "code": "SI.POV.GINI",
@@ -428,13 +449,14 @@
     2025
    ],
    "default_year": 2023,
-   "countries": 171,
+   "places": 171,
    "download": "downloads/gini.zip",
    "download_kb": 14,
    "unmapped": []
   },
   {
    "id": "life_expectancy_wb",
+   "geo": "world",
    "title": "Life expectancy at birth (World Bank)",
    "source": "wdi",
    "code": "SP.DYN.LE00.IN",
@@ -459,9 +481,9 @@
     2024
    ],
    "default_year": 2024,
-   "countries": 217,
+   "places": 217,
    "download": "downloads/life_expectancy_wb.zip",
-   "download_kb": 93,
+   "download_kb": 89,
    "unmapped": [
     "CHI",
     "GIB"
@@ -469,6 +491,7 @@
   },
   {
    "id": "fertility",
+   "geo": "world",
    "title": "Fertility rate",
    "source": "wdi",
    "code": "SP.DYN.TFRT.IN",
@@ -493,9 +516,9 @@
     2024
    ],
    "default_year": 2024,
-   "countries": 217,
+   "places": 217,
    "download": "downloads/fertility.zip",
-   "download_kb": 77,
+   "download_kb": 74,
    "unmapped": [
     "CHI",
     "GIB"
@@ -503,6 +526,7 @@
   },
   {
    "id": "electricity_access",
+   "geo": "world",
    "title": "Access to electricity",
    "source": "wdi",
    "code": "EG.ELC.ACCS.ZS",
@@ -526,9 +550,9 @@
     2024
    ],
    "default_year": 2024,
-   "countries": 216,
+   "places": 216,
    "download": "downloads/electricity_access.zip",
-   "download_kb": 34,
+   "download_kb": 33,
    "unmapped": [
     "CHI",
     "GIB"
@@ -536,6 +560,7 @@
   },
   {
    "id": "safe_water",
+   "geo": "world",
    "title": "Safely managed drinking water",
    "source": "wdi",
    "code": "SH.H2O.SMDW.ZS",
@@ -560,7 +585,7 @@
     2024
    ],
    "default_year": 2024,
-   "countries": 151,
+   "places": 151,
    "download": "downloads/safe_water.zip",
    "download_kb": 44,
    "unmapped": [
@@ -569,6 +594,7 @@
   },
   {
    "id": "internet_users",
+   "geo": "world",
    "title": "Internet users",
    "source": "wdi",
    "code": "IT.NET.USER.ZS",
@@ -593,15 +619,16 @@
     2025
    ],
    "default_year": 2024,
-   "countries": 213,
+   "places": 213,
    "download": "downloads/internet_users.zip",
-   "download_kb": 53,
+   "download_kb": 54,
    "unmapped": [
     "GIB"
    ]
   },
   {
    "id": "co2_per_capita",
+   "geo": "world",
    "title": "CO2 emissions per capita",
    "source": "wdi",
    "code": "EN.GHG.CO2.PC.CE.AR5",
@@ -628,11 +655,532 @@
     2024
    ],
    "default_year": 2024,
-   "countries": 203,
+   "places": 203,
    "download": "downloads/co2_per_capita.zip",
    "download_kb": 134,
    "unmapped": [
     "GIB"
+   ]
+  },
+  {
+   "id": "in_stunting",
+   "geo": "india",
+   "title": "Child stunting (India states)",
+   "source": "nfhs",
+   "code": "81",
+   "unit": "% of children under 5",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    19.9,
+    47.0
+   ],
+   "keywords": [
+    "stunting",
+    "stunted",
+    "child nutrition",
+    "malnutrition",
+    "height for age",
+    "children",
+    "nutrition",
+    "india"
+   ],
+   "description": "Share of children under five who are too short for their age (height-for-age more than two standard deviations below the WHO standard), a sign of long-term undernutrition.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_stunting.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_wasting",
+   "geo": "india",
+   "title": "Child wasting (India states)",
+   "source": "nfhs",
+   "code": "82",
+   "unit": "% of children under 5",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    6.6,
+    27.4
+   ],
+   "keywords": [
+    "wasting",
+    "wasted",
+    "child nutrition",
+    "malnutrition",
+    "weight for height",
+    "children",
+    "nutrition",
+    "india"
+   ],
+   "description": "Share of children under five who are too thin for their height, a sign of recent or acute undernutrition.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_wasting.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_underweight",
+   "geo": "india",
+   "title": "Underweight children (India states)",
+   "source": "nfhs",
+   "code": "84",
+   "unit": "% of children under 5",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    12.5,
+    45.0
+   ],
+   "keywords": [
+    "underweight",
+    "child nutrition",
+    "malnutrition",
+    "weight for age",
+    "children",
+    "nutrition",
+    "india"
+   ],
+   "description": "Share of children under five whose weight is too low for their age.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_underweight.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_child_anaemia",
+   "geo": "india",
+   "title": "Anaemia in children (India states)",
+   "source": "nfhs",
+   "code": "92",
+   "unit": "% of children 6-59 months",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    22.6,
+    91.7
+   ],
+   "keywords": [
+    "anaemia",
+    "anemia",
+    "iron",
+    "haemoglobin",
+    "children",
+    "nutrition",
+    "health",
+    "india"
+   ],
+   "description": "Share of children aged 6 to 59 months with haemoglobin below 11.0 g/dl.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_child_anaemia.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_women_anaemia",
+   "geo": "india",
+   "title": "Anaemia in women (India states)",
+   "source": "nfhs",
+   "code": "95",
+   "unit": "% of women 15-49",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    25.5,
+    82.6
+   ],
+   "keywords": [
+    "anaemia",
+    "anemia",
+    "iron",
+    "women",
+    "maternal health",
+    "nutrition",
+    "health",
+    "india"
+   ],
+   "description": "Share of women aged 15 to 49 who are anaemic (pregnant and non-pregnant women together).",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_women_anaemia.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_vaccination",
+   "geo": "india",
+   "title": "Fully vaccinated children (India states)",
+   "source": "nfhs",
+   "code": "57",
+   "unit": "% of children 12-23 months",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0,
+    100
+   ],
+   "keywords": [
+    "vaccination",
+    "immunisation",
+    "immunization",
+    "vaccines",
+    "children",
+    "health",
+    "india"
+   ],
+   "description": "Share of children aged 12 to 23 months who received all basic vaccinations (BCG, measles, and three doses each of polio and DPT/penta), based on the vaccination card or the mother's recall.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_vaccination.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_institutional_births",
+   "geo": "india",
+   "title": "Institutional births (India states)",
+   "source": "nfhs",
+   "code": "50",
+   "unit": "% of births",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0,
+    100
+   ],
+   "keywords": [
+    "institutional births",
+    "hospital births",
+    "childbirth",
+    "delivery",
+    "maternal health",
+    "india"
+   ],
+   "description": "Share of births in the five years before the survey that took place in a health facility.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_institutional_births.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_u5_mortality",
+   "geo": "india",
+   "title": "Under-5 mortality rate (India states)",
+   "source": "nfhs",
+   "code": "27",
+   "unit": "deaths per 1,000 live births",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.69,
+    68.8
+   ],
+   "keywords": [
+    "child mortality",
+    "under-5 mortality",
+    "under five",
+    "deaths",
+    "children",
+    "health",
+    "india"
+   ],
+   "description": "Deaths before age five per 1,000 live births. Survey estimates for small states and union territories are imprecise.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 35,
+   "download": "downloads/in_u5_mortality.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_fertility",
+   "geo": "india",
+   "title": "Fertility rate (India states)",
+   "source": "nfhs",
+   "code": "22",
+   "unit": "children per woman",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    1.17,
+    3.12
+   ],
+   "keywords": [
+    "fertility",
+    "total fertility rate",
+    "births",
+    "children per woman",
+    "population",
+    "demography",
+    "india"
+   ],
+   "description": "The number of children a woman would have at current age-specific birth rates.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_fertility.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_child_marriage",
+   "geo": "india",
+   "title": "Child marriage (India states)",
+   "source": "nfhs",
+   "code": "20",
+   "unit": "% of women 20-24",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.73,
+    41.9
+   ],
+   "keywords": [
+    "child marriage",
+    "early marriage",
+    "married before 18",
+    "girls",
+    "women",
+    "gender",
+    "india"
+   ],
+   "description": "Share of women aged 20 to 24 who were married before age 18.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_child_marriage.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_sanitation",
+   "geo": "india",
+   "title": "Improved sanitation (India states)",
+   "source": "nfhs",
+   "code": "9",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0,
+    100
+   ],
+   "keywords": [
+    "sanitation",
+    "toilets",
+    "latrines",
+    "wash",
+    "hygiene",
+    "infrastructure",
+    "india"
+   ],
+   "description": "Share of people living in households that use an improved sanitation facility.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_sanitation.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_clean_fuel",
+   "geo": "india",
+   "title": "Clean cooking fuel (India states)",
+   "source": "nfhs",
+   "code": "10",
+   "unit": "% of households",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0,
+    100
+   ],
+   "keywords": [
+    "clean cooking fuel",
+    "lpg",
+    "cooking",
+    "energy",
+    "indoor air pollution",
+    "households",
+    "india"
+   ],
+   "description": "Share of households cooking mainly with clean fuel (electricity, LPG/natural gas or biogas).",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_clean_fuel.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_women_bank_account",
+   "geo": "india",
+   "title": "Women with a bank account (India states)",
+   "source": "nfhs",
+   "code": "122",
+   "unit": "% of women 15-49",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0,
+    100
+   ],
+   "keywords": [
+    "bank account",
+    "financial inclusion",
+    "women",
+    "empowerment",
+    "gender",
+    "savings",
+    "india"
+   ],
+   "description": "Share of women aged 15 to 49 who have a bank or savings account that they themselves use.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_women_bank_account.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
+   ]
+  },
+  {
+   "id": "in_spousal_violence",
+   "geo": "india",
+   "title": "Spousal violence (India states)",
+   "source": "nfhs",
+   "code": "125",
+   "unit": "% of ever-married women 18-49",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.22,
+    47.0
+   ],
+   "keywords": [
+    "domestic violence",
+    "spousal violence",
+    "intimate partner violence",
+    "women",
+    "gender",
+    "safety",
+    "india"
+   ],
+   "description": "Share of ever-married women aged 18 to 49 who have ever experienced physical or sexual violence by their husband.",
+   "years": [
+    2016,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 36,
+   "download": "downloads/in_spousal_violence.zip",
+   "download_kb": 2,
+   "unmapped": [],
+   "year_labels": [
+    "2015–16",
+    "2019–21"
    ]
   }
  ],

@@ -2,7 +2,9 @@
    Search a topic -> colour the world map by that indicator -> move through the years ->
    download the data. Everything is static: data/catalog.json lists the indicators,
    data/ind/<id>.json holds the values, downloads/<id>.zip is the dataset download.
-   The current topic and year live in the URL (?i=hdi&y=2020) so links can be shared. */
+   The current topic and year live in the URL (?i=hdi&y=2020) so links can be shared.
+   Two maps: the world (countries) and India (states and union territories, drawn with the
+   Survey of India's official boundaries). Each indicator belongs to one of them (`geo`). */
 (() => {
   "use strict";
 
@@ -18,11 +20,18 @@
     tableWrap: $("#table-wrap"), table: $("#table tbody"), tableYear: $("#table-year"),
     tooltip: $("#tooltip"), themeToggle: $("#theme-toggle"),
     zoomIn: $("#zoom-in"), zoomOut: $("#zoom-out"), zoomReset: $("#zoom-reset"),
-    regions: $("#regions"), zoomHint: $("#zoom-hint"),
+    regions: $("#regions"), zoomHint: $("#zoom-hint"), mapSource: $("#map-source"),
+  };
+
+  // The two maps. India uses an equal-area conic projection centred on India; the world map
+  // uses Equal Earth (see layout()).
+  const GEOS = {
+    world: { file: "data/world.json", object: "countries", noun: "countries" },
+    india: { file: "data/india.json", object: "regions", noun: "states and union territories" },
   };
 
   const state = {
-    catalog: null, byId: new Map(), features: [], names: {},
+    catalog: null, byId: new Map(), features: [], names: {}, geo: "world", geoCache: {}, last: {},
     ind: null, data: null, yearIdx: 0, color: null,
     ranked: null, playTimer: null, hoverId: null, active: -1, matches: [],
   };
@@ -44,6 +53,9 @@
     return ind.unit.startsWith("%") ? { num: num + "%", unit: ind.unit.slice(1).trim() } : { num, unit: ind.unit };
   }
   const fmtPlain = (ind, v) => { const f = fmtValue(ind, v); return f.unit ? `${f.num} ${f.unit}` : f.num; };
+  // Survey indicators label each round by its fieldwork years ("2019–21"); others by the year.
+  const yearLabel = (idx) => (state.data.labels ? state.data.labels[idx] : String(state.data.years[idx]));
+  const spanLabel = (ind) => (ind.year_labels ? `${ind.year_labels[0]} to ${ind.year_labels[1]}` : `${ind.years[0]}–${ind.years[1]}`);
 
   // ---------- search ----------
   function score(ind, q, tokens) {
@@ -63,7 +75,7 @@
   function search(text) {
     const q = norm(text);
     const all = state.catalog.indicators;
-    if (!q) return all.slice();
+    if (!q) return all.slice().sort((a, b) => (a.geo !== state.geo) - (b.geo !== state.geo));
     const tokens = q.split(" ").filter(Boolean);
     return all.map((ind) => ({ ind, s: score(ind, q, tokens) }))
       .filter((r) => r.s > 0)
@@ -88,7 +100,7 @@
       ? state.matches.map((ind, i) => `
         <li role="option" id="opt-${ind.id}" data-id="${ind.id}" aria-selected="${i === state.active}">
           <span class="r-title">${highlight(ind.title, text)}</span>
-          <span class="r-meta">${esc(src[ind.source].short)} · ${ind.years[0]}–${ind.years[1]}</span>
+          <span class="r-meta">${ind.geo === "india" ? "India states · " : ""}${esc(src[ind.source].short)} · ${esc(spanLabel(ind))}</span>
           <span class="r-desc">${esc(ind.description)}</span>
         </li>`).join("")
       : `<li class="r-empty">No topic matches “${esc(text)}” yet. Try “health”, “income”, “education” or “climate”.</li>`;
@@ -212,9 +224,10 @@
     north_america: [-170, 7, -50, 75],   // Alaska to Greenland's west coast, down to Panama
     south_america: [-82, -56, -34, 13],
   };
+  const INDIA_DEFAULT = "in_stunting";
 
   function zoomToRegion(name, animate = true) {
-    const box = REGIONS[name];
+    const box = state.geo === "world" ? REGIONS[name] : null;
     let t = d3.zoomIdentity;
     if (box && projection) {
       const [w, s, e, n] = box;
@@ -232,16 +245,27 @@
   }
 
   function markRegion(name) {
-    el.regions.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.region === name)));
+    const current = state.geo === "india" ? "india" : name;
+    el.regions.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.region === current)));
   }
 
   function setupZoomControls() {
     el.zoomIn.addEventListener("click", () => { markRegion(null); svg.transition().duration(300).call(zoom.scaleBy, 1.6); });
     el.zoomOut.addEventListener("click", () => { markRegion(null); svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6); });
     el.zoomReset.addEventListener("click", () => zoomToRegion("world"));
-    el.regions.addEventListener("click", (e) => {
+    el.regions.addEventListener("click", async (e) => {
       const b = e.target.closest("button[data-region]");
-      if (b) zoomToRegion(b.dataset.region);
+      if (!b) return;
+      const region = b.dataset.region;
+      if (region === "india") {
+        if (state.geo !== "india") await loadIndicator(state.last.india || INDIA_DEFAULT);
+        return;
+      }
+      if (state.geo !== "world") {
+        if (state.last.world) await loadIndicator(state.last.world);
+        else { await setGeo("world"); clearIndicator(); }
+      }
+      zoomToRegion(region);
     });
     // Plain scrolling over the map scrolls the page; say how to zoom instead.
     let hintTimer;
@@ -255,23 +279,32 @@
     });
   }
 
-  function layout() {
+  function layout(force = false) {
     const w = Math.round(el.map.clientWidth);
-    if (!w || w === width) return;
+    if (!w || (w === width && !force)) return;
     width = w;
     const land = { type: "FeatureCollection", features: state.features };
-    // Equal Earth: an equal-area projection, so every country's colour covers its true share
-    // of the map. It is the projection the UN General Assembly's "Correct the Map" resolution
-    // (4 September 2026) encourages. Small countries are reached with the zoom controls.
-    projection = d3.geoEqualEarth().fitWidth(width, land);
-    path = d3.geoPath(projection);
-    const [[, y0], [, y1]] = path.bounds(land);
-    projection.translate([projection.translate()[0], projection.translate()[1] - y0 + 2]);
-    height = Math.ceil(y1 - y0 + 4);
+    if (state.geo === "india") {
+      // Equal-area conic centred on India (standard parallels 12°N and 28°N). India is about
+      // as tall as it is wide, so cap the height to keep the map on screen.
+      height = Math.min(Math.round(width * 1.05), Math.max(420, Math.round(window.innerHeight * 0.72)));
+      projection = d3.geoConicEqualArea().parallels([12, 28]).rotate([-80, 0])
+        .fitExtent([[0, 4], [width, height - 4]], land);
+      path = d3.geoPath(projection);
+    } else {
+      // Equal Earth: an equal-area projection, so every country's colour covers its true share
+      // of the map. It is the projection the UN General Assembly's "Correct the Map" resolution
+      // (4 September 2026) encourages. Small countries are reached with the zoom controls.
+      projection = d3.geoEqualEarth().fitWidth(width, land);
+      path = d3.geoPath(projection);
+      const [[, y0], [, y1]] = path.bounds(land);
+      projection.translate([projection.translate()[0], projection.translate()[1] - y0 + 2]);
+      height = Math.ceil(y1 - y0 + 4);
+    }
     svg.attr("viewBox", `0 0 ${width} ${height}`);
     zoom.extent([[0, 0], [width, height]]).translateExtent([[0, 0], [width, height]]);
     gLand.selectAll("path").data(state.features, (d) => d.id).join("path")
-      .attr("class", "country").attr("d", path);
+      .attr("class", "country").classed("disputed", (d) => !!d.properties.disputed).attr("d", path);
     gDots.selectAll("circle").data(state.features.filter((d) => d.properties.dot), (d) => d.id).join("circle")
       .attr("class", "dot")
       .attr("cx", (d) => projection(d.properties.dot)[0]).attr("cy", (d) => projection(d.properties.dot)[1]);
@@ -300,7 +333,7 @@
       nodes.classed("empty", true).style("fill", null);
       return;
     }
-    const fill = (d) => { const v = valueOf(d.id); return v == null ? "url(#nodata-map)" : state.color(v); };
+    const fill = (d) => { const v = d.properties.disputed ? null : valueOf(d.id); return v == null ? "url(#nodata-map)" : state.color(v); };
     nodes.classed("empty", false);
     (animate ? nodes.transition().duration(state.playTimer ? 220 : 320) : nodes).style("fill", fill);
   }
@@ -324,24 +357,26 @@
 
   function tooltipHtml(d) {
     const name = esc(d.properties.name);
+    const extra = d.properties.note ? `<span class="tt-note tt-small">${esc(d.properties.note)}</span>` : "";
+    if (d.properties.disputed) return `<strong>${name}</strong><span class="tt-note">Not assigned to any state</span>`;
     const ind = state.ind;
-    if (!ind || !state.data) return `<strong>${name}</strong>`;
-    const year = state.data.years[state.yearIdx];
+    if (!ind || !state.data) return `<strong>${name}</strong>${extra}`;
+    const year = yearLabel(state.yearIdx);
     const v = valueOf(d.id);
     if (v == null) {
       let note = `No data for ${year}`;
       const row = state.data.values[d.id];
       if (row) {
         for (let i = state.yearIdx - 1; i >= 0; i--) {
-          if (row[i] != null) { note += `<br>Most recent before: ${esc(fmtPlain(ind, row[i]))} (${state.data.years[i]})`; break; }
+          if (row[i] != null) { note += `<br>Most recent before: ${esc(fmtPlain(ind, row[i]))} (${yearLabel(i)})`; break; }
         }
       }
-      return `<strong>${name}</strong><span class="tt-note">${note}</span>`;
+      return `<strong>${name}</strong><span class="tt-note">${note}</span>${extra}`;
     }
     const f = fmtValue(ind, v);
     const rank = 1 + state.ranked.filter((x) => x > v).length;
     return `<strong>${name}</strong><span class="tt-val">${esc(f.num)}</span> <span class="tt-unit">${esc(f.unit)}</span>`
-      + `<span class="tt-note">${ordinal(rank)} highest of ${state.ranked.length} countries in ${year}</span>`;
+      + `<span class="tt-note">${ordinal(rank)} highest of ${state.ranked.length} ${GEOS[state.geo].noun} in ${year}</span>${extra}`;
   }
 
   function placeTooltip(x, y) {
@@ -425,7 +460,7 @@
     el.map.classList.add("loading");
     let data;
     try {
-      data = await fetchData(id);
+      [data] = await Promise.all([fetchData(id), setGeo(ind.geo)]);
     } catch (err) {
       dataCache.delete(id);
       el.subtitle.textContent = "Sorry, the data for this topic could not be loaded. Please try again.";
@@ -436,18 +471,22 @@
     }
     state.ind = ind;
     state.data = data;
+    state.last[ind.geo] = id;
+    el.q.value = ind.title;
+    el.clear.hidden = false;
     state.color = makeColor(ind);
     const want = year && data.years.includes(year) ? year : ind.default_year;
     state.yearIdx = data.years.indexOf(want);
 
     const src = state.catalog.sources[ind.source];
     el.title.textContent = ind.title;
-    el.subtitle.innerHTML = `${ind.unit ? esc(ind.unit) + " · " : ""}<a href="${esc(src.url)}">${esc(src.short)}</a> · ${ind.years[0]}–${ind.years[1]} · ${ind.countries} countries`;
+    el.subtitle.innerHTML = `${ind.unit ? esc(ind.unit) + " · " : ""}<a href="${esc(src.url)}">${esc(src.short)}</a> · ${esc(spanLabel(ind))} · ${ind.places} ${GEOS[ind.geo].noun}`;
     el.description.textContent = ind.description;
     el.sourceLine.innerHTML = `Source: <a href="${esc(src.url)}">${esc(src.name)}</a>`
       + (ind.source === "wdi" ? ` (indicator <a href="https://data.worldbank.org/indicator/${esc(ind.code)}">${esc(ind.code)}</a>)` : "")
       + ` · License: <a href="${esc(src.license_url)}">${esc(src.license)}</a>`
-      + `. Colours use the same scale in every year, so changes over time are real changes.`;
+      + `. Colours use the same scale in every year, so changes over time are real changes.`
+      + (ind.geo === "india" ? ` Map: state and union territory boundaries from the Survey of India, showing India's official boundaries.` : "");
     el.about.hidden = false;
     el.hint.hidden = true;
     el.download.href = ind.download;
@@ -461,8 +500,8 @@
     el.slider.disabled = false;
     el.slider.min = 0;
     el.slider.max = data.years.length - 1;
-    el.y0.textContent = data.years[0];
-    el.y1.textContent = data.years[data.years.length - 1];
+    el.y0.textContent = yearLabel(0);
+    el.y1.textContent = yearLabel(data.years.length - 1);
     document.title = `${ind.title} · Policy Lab`;
     renderLegend();
     setYearIdx(state.yearIdx, false);
@@ -471,18 +510,18 @@
   function setYearIdx(idx, animate = true) {
     const years = state.data.years;
     state.yearIdx = Math.max(0, Math.min(years.length - 1, idx));
-    const year = years[state.yearIdx];
+    const year = years[state.yearIdx], label = yearLabel(state.yearIdx), noun = GEOS[state.geo].noun;
     state.ranked = Object.values(state.data.values).map((r) => r[state.yearIdx]).filter((v) => v != null).sort((a, b) => b - a);
     el.slider.value = state.yearIdx;
-    el.slider.setAttribute("aria-valuetext", String(year));
-    el.year.textContent = year;
-    el.coverage.textContent = `${state.ranked.length} of ${state.ind.countries} countries have data for ${year}.`
-      + (state.ranked.length < 0.5 * state.ind.countries ? " Surveys are not run every year, so many countries are blank." : "");
-    svg.attr("aria-label", `World map of ${state.ind.title} in ${year}`);
+    el.slider.setAttribute("aria-valuetext", label);
+    el.year.textContent = label;
+    el.coverage.textContent = `${state.ranked.length} of ${state.ind.places} ${noun} have data for ${label}.`
+      + (state.ranked.length < 0.5 * state.ind.places ? ` Surveys are not run every year, so many ${noun} are blank.` : "");
+    svg.attr("aria-label", `${state.geo === "india" ? "Map of India" : "World map"}: ${state.ind.title}, ${label}`);
     paint(animate);
     refreshTooltip();
     if (el.tableWrap.open) renderTable();
-    el.tableYear.textContent = year;
+    el.tableYear.textContent = label;
     const url = new URL(location.href);
     url.searchParams.set("i", state.ind.id);
     url.searchParams.set("y", year);
@@ -491,7 +530,7 @@
 
   function renderTable() {
     const ind = state.ind, idx = state.yearIdx;
-    const nameOf = (id) => state.names[id] || state.catalog.names[id] || id;
+    const nameOf = (id) => state.names[id] || (state.geo === "world" && state.catalog.names[id]) || id;
     const rows = Object.keys(state.data.values).map((id) => ({ id, name: nameOf(id), v: valueOf(id, idx) }))
       .sort((a, b) => (a.v == null) - (b.v == null) || (b.v ?? 0) - (a.v ?? 0) || a.name.localeCompare(b.name));
     let rank = 0, prev = null, seen = 0;
@@ -501,6 +540,55 @@
       if (r.v !== prev) { rank = seen; prev = r.v; }
       return `<tr><td class="num">${rank}</td><td>${esc(r.name)}</td><td class="num">${esc(fmtValue(ind, r.v).num)}</td></tr>`;
     }).join("");
+  }
+
+  // ---------- switching maps ----------
+  async function loadGeo(geo) {
+    if (!state.geoCache[geo]) {
+      state.geoCache[geo] = fetch(GEOS[geo].file).then((r) => r.json()).then((topo) => {
+        const features = topojson.feature(topo, topo.objects[GEOS[geo].object]).features;
+        features.forEach(rewind);
+        return features;
+      });
+    }
+    return state.geoCache[geo];
+  }
+
+  async function setGeo(geo) {
+    const features = await loadGeo(geo);
+    if (state.geo === geo && state.features === features) return;
+    state.geo = geo;
+    state.features = features;
+    state.names = {};
+    features.forEach((f) => { if (!f.properties.disputed) state.names[f.id] = f.properties.name; });
+    hideHover();
+    state.data = null;          // until the new indicator arrives: no stale colours
+    layout(true);
+    markRegion("world");
+    el.mapSource.hidden = geo !== "india";
+  }
+
+  function clearIndicator() {
+    stop();
+    state.ind = null;
+    state.data = null;
+    paint(false);
+    el.title.textContent = "Pick a topic to colour the map";
+    el.subtitle.textContent = `${state.catalog.indicators.length} indicators from UNDP, the World Bank and India's National Family Health Survey.`;
+    el.legend.innerHTML = "";
+    el.hint.hidden = false;
+    [el.about, el.download, el.copy, el.tableWrap].forEach((n) => { n.hidden = true; });
+    el.timeline.setAttribute("aria-disabled", "true");
+    el.play.disabled = el.slider.disabled = true;
+    el.year.textContent = "----";
+    el.y0.textContent = el.y1.textContent = el.coverage.textContent = "";
+    el.q.value = "";
+    el.clear.hidden = true;
+    document.title = "Policy Lab";
+    const url = new URL(location.href);
+    url.searchParams.delete("i");
+    url.searchParams.delete("y");
+    history.replaceState(null, "", url);
   }
 
   // ---------- playback ----------
@@ -556,21 +644,18 @@
 
   // ---------- start ----------
   async function init() {
-    const [catalog, world] = await Promise.all([
-      fetch("data/catalog.json").then((r) => r.json()),
-      fetch("data/world.json").then((r) => r.json()),
-    ]);
+    const params = new URLSearchParams(location.search);
+    const id = params.get("i");
+    const catalog = await fetch("data/catalog.json").then((r) => r.json());
     state.catalog = catalog;
     catalog.indicators.forEach((ind) => state.byId.set(ind.id, ind));
-    state.features = topojson.feature(world, world.objects.countries).features;
-    state.features.forEach(rewind);
-    state.features.forEach((f) => { state.names[f.id] = f.properties.name; });
+    const start = id && state.byId.has(id) ? state.byId.get(id) : null;
+    await setGeo(start ? start.geo : "world");
 
     setupSearch();
     setupMapEvents();
     setupZoomControls();
     setupTheme();
-    layout();
     new ResizeObserver(() => { layout(); if (state.ind) renderLegend(); }).observe(el.map);
 
     el.slider.addEventListener("input", () => { stop(); setYearIdx(+el.slider.value, false); });
@@ -582,13 +667,7 @@
       setTimeout(() => { el.copy.textContent = "Copy link"; }, 1600);
     });
 
-    const params = new URLSearchParams(location.search);
-    const id = params.get("i");
-    if (id && state.byId.has(id)) {
-      el.q.value = state.byId.get(id).title;
-      el.clear.hidden = false;
-      loadIndicator(id, +params.get("y") || null);
-    }
+    if (start) loadIndicator(start.id, +params.get("y") || null);
   }
 
   init().catch((err) => {

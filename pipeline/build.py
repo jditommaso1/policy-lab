@@ -1,14 +1,17 @@
 """Turn raw downloads into what the site serves.
 
 For every indicator in catalog.yaml:
-  site/data/ind/<id>.json   compact values for the map: {"years": [...], "values": {ISO3: [...]}}
-  site/downloads/<id>.zip   <id>.csv (tidy: country_code, country, year, value) + README.txt
+  site/data/ind/<id>.json   compact values for the map:
+                            {"years": [...], "labels": [...]?, "values": {code: [...]}}
+  site/downloads/<id>.zip   <id>.csv (tidy, one row per place and year) + README.txt
                             with source, license, citation and every change made
 and one site/data/catalog.json listing them all (what the search box searches).
 
-Only countries are kept: regional and income-group aggregates are dropped. Values are
-not altered, except that the map file rounds them to 5 significant digits (the CSV in
-the download keeps the source's full precision).
+Places are countries (ISO 3166-1 alpha-3 codes) for `geo: world` indicators, and India's
+states and union territories (Local Government Directory codes) for `geo: india`.
+Only those places are kept: regional, income-group and national aggregates are dropped.
+Values are not altered, except that the map file rounds them to 5 significant digits (the
+CSV in the download keeps the source's full precision).
 
 Usage: uv run python pipeline/build.py
 """
@@ -23,10 +26,28 @@ import zipfile
 import numpy as np
 import pandas as pd
 
-from common import DOWNLOADS, RAW, SITE_DATA, load_catalog, wdi_raw_path
+from common import DOWNLOADS, RAW, ROOT, SITE_DATA, load_catalog, wdi_raw_path
 
 ZIP_DATE = (2020, 1, 1, 0, 0, 0)   # fixed timestamp so unchanged data gives identical zips
 
+# NFHS survey rounds, shown on the map as one year each (the round's last fieldwork year).
+NFHS_ROUNDS = [  # (column in the NFHS file, year on the map, label, round name)
+    ("nfhs4_total", 2016, "2015–16", "NFHS-4"),
+    ("nfhs5_total", 2021, "2019–21", "NFHS-5"),
+]
+
+PLACES = {
+    "world": {"code": "country_code", "name": "country", "noun": "countries",
+              "code_help": "ISO 3166-1 alpha-3 code (XKX = Kosovo, World Bank code)",
+              "dropped": "Regional, income-group and world aggregates were removed; only countries remain."},
+    "india": {"code": "state_code", "name": "state", "noun": "states and union territories",
+              "code_help": "Local Government Directory (LGD) code of the state or union territory, "
+                            "as used by the Government of India",
+              "dropped": "The all-India row was removed; only states and union territories remain."},
+}
+
+
+# ---------- sources ----------
 
 def read_hdr() -> pd.DataFrame:
     raw = (RAW / "hdr.csv").read_bytes()
@@ -43,12 +64,13 @@ def hdr_series(hdr: pd.DataFrame, code: str) -> pd.DataFrame:
     assert cols, f"no HDR columns for {code}"
     long = hdr.melt(id_vars=["iso3", "country"], value_vars=cols, var_name="col", value_name="value")
     long["year"] = long["col"].str.rsplit("_", n=1).str[1].astype(int)
-    return long.dropna(subset=["value"])[["iso3", "country", "year", "value"]]
+    long = long.rename(columns={"iso3": "code", "country": "name"})
+    return long.dropna(subset=["value"])[["code", "name", "year", "value"]]
 
 
 def wdi_series(code: str, aggregates: set[str]) -> tuple[pd.DataFrame, dict]:
     raw = json.loads(wdi_raw_path(code).read_text(encoding="utf-8"))
-    rows = [{"iso3": r["countryiso3code"], "country": r["country"]["value"],
+    rows = [{"code": r["countryiso3code"], "name": r["country"]["value"],
              "year": int(r["date"]), "value": r["value"]}
             for r in raw["data"]
             if r["value"] is not None and r["countryiso3code"] and r["countryiso3code"] not in aggregates]
@@ -59,6 +81,33 @@ def wdi_aggregates() -> set[str]:
     countries = json.loads((RAW / "wdi" / "_countries.json").read_text(encoding="utf-8"))
     return {c["id"] for c in countries if c["region"]["value"] == "Aggregates"}
 
+
+def india_states() -> pd.DataFrame:
+    return pd.read_csv(ROOT / "pipeline" / "india_states.csv", dtype={"lgd": str}).fillna("")
+
+
+def read_nfhs() -> pd.DataFrame:
+    df = pd.read_csv(RAW / "india" / "nfhs5_states.csv", dtype=str, encoding="utf-8")
+    df["number"] = df["indicator"].str.extract(r"^(\d+)\.", expand=False).astype(int)
+    return df
+
+
+def nfhs_series(nfhs: pd.DataFrame, number: int, states: pd.DataFrame) -> tuple[pd.DataFrame, str]:
+    rows = nfhs[(nfhs["number"] == number) & (nfhs["state"] != "India")]
+    assert len(rows) == len(states), f"NFHS indicator {number}: {len(rows)} rows"
+    lgd = dict(zip(states["nfhs"], states["lgd"]))
+    out = []
+    for r in rows.itertuples(index=False):
+        for col, year, label, _ in NFHS_ROUNDS:
+            v = getattr(r, col)
+            if isinstance(v, str) and v.strip():
+                out.append({"code": lgd[r.state_code], "name": r.state, "year": year,
+                            "label": label, "value": float(v)})
+    name = rows["indicator"].iloc[0].split(". ", 1)[1]
+    return pd.DataFrame(out), name
+
+
+# ---------- helpers ----------
 
 def sig(v: float, digits: int = 5) -> float:
     return float(f"{v:.{digits}g}")
@@ -73,7 +122,10 @@ def colour_domain(values: pd.Series, ind: dict) -> list[float]:
     return [sig(lo, 3), sig(hi, 3)]
 
 
-def readme(ind: dict, src: dict, df: pd.DataFrame, fetched: str, wdi_meta: dict | None) -> str:
+def readme(ind: dict, src: dict, df: pd.DataFrame, fetched: str, meta) -> str:
+    place = PLACES[ind["geo"]]
+    span = (", ".join(f"{r} ({lab})" for _, _, lab, r in NFHS_ROUNDS) if "label" in df
+            else f"{df['year'].min()}-{df['year'].max()}")
     lines = [
         ind["title"],
         "=" * len(ind["title"]),
@@ -81,52 +133,46 @@ def readme(ind: dict, src: dict, df: pd.DataFrame, fetched: str, wdi_meta: dict 
         ind["description"].strip(),
         "",
         f"Unit: {ind['unit'] or '(index, no unit)'}",
-        f"Coverage: {df['iso3'].nunique()} countries, {df['year'].min()}-{df['year'].max()} "
-        f"({len(df):,} country-year values)",
+        f"Coverage: {df['code'].nunique()} {place['noun']}, {span} ({len(df):,} values)",
         "",
         "Files",
         "-----",
-        f"{ind['id']}.csv  one row per country and year with a value:",
-        "    country_code  ISO 3166-1 alpha-3 code (XKX = Kosovo, World Bank code)",
-        "    country       country name as the source writes it",
-        "    year          year the value refers to",
-        "    value         the value, as published by the source",
-        "",
-        "Source",
-        "------",
-        src["name"],
-        f"Indicator: {ind['code']}" + (f" - {wdi_meta['name']}" if wdi_meta else ""),
+        f"{ind['id']}.csv  one row per place and year with a value:",
+        f"    {place['code']:<13} {place['code_help']}",
+        f"    {place['name']:<13} name as the source writes it",
     ]
-    if wdi_meta:
-        if wdi_meta.get("sourceOrganization"):
-            lines += ["", "Original source (as credited by the World Bank):",
-                      wdi_meta["sourceOrganization"].strip()]
-        if wdi_meta.get("sourceNote"):
-            lines += ["", "World Bank definition:", wdi_meta["sourceNote"].strip()]
-        lines += ["", f"Indicator page: https://data.worldbank.org/indicator/{ind['code']}"]
+    if "label" in df:
+        lines += ["    survey        survey round and the years its fieldwork ran",
+                  "    year          last fieldwork year of the round (used to place it on the map's timeline)"]
     else:
-        lines += [f"File: {src['file']}"]
+        lines += ["    year          year the value refers to"]
+    lines += ["    value         the value, as published by the source", "", "Source", "------", src["name"]]
+    if ind["source"] == "wdi":
+        lines += [f"Indicator: {ind['code']} - {meta['name']}"]
+        if meta.get("sourceOrganization"):
+            lines += ["", "Original source (as credited by the World Bank):", meta["sourceOrganization"].strip()]
+        if meta.get("sourceNote"):
+            lines += ["", "World Bank definition:", meta["sourceNote"].strip()]
+        lines += ["", f"Indicator page: https://data.worldbank.org/indicator/{ind['code']}"]
+    elif ind["source"] == "nfhs":
+        lines += [f"Fact-sheet indicator {ind['code']}: {meta}", f"File: {src['file']}",
+                  "The compilation was made from the official PDF fact sheets; spot-check values",
+                  f"against {src['url']} before formal use."]
+    else:
+        lines += [f"Indicator: {ind['code']}", f"File: {src['file']}"]
     lines += [
-        f"Downloaded: {fetched}",
-        "",
-        "Citation",
-        "--------",
-        src["citation"].strip(),
-        "",
-        "License",
-        "-------",
-        f"{src['license']} - {src['license_url']}",
-        "This extract is shared under the same license. Credit the original source above.",
-        "",
-        "Changes made by Policy Lab",
-        "--------------------------",
-        "- Reshaped to one row per country and year; rows without a value were dropped.",
-        "- Regional, income-group and world aggregates were removed; only countries remain.",
-        "- Values are otherwise exactly as published.",
-        "",
-        "Built with the reproducible pipeline at https://github.com/jditommaso1/policy-lab",
-        "",
+        f"Downloaded: {fetched}", "",
+        "Citation", "--------", src["citation"].strip(), "",
+        "License", "-------", f"{src['license']} - {src['license_url']}",
+        "This extract is shared under the same license. Credit the original source above.", "",
+        "Changes made by Policy Lab", "--------------------------",
+        "- Reshaped to one row per place and year; rows without a value were dropped.",
+        f"- {place['dropped']}",
     ]
+    if ind["geo"] == "india":
+        lines += ["- State codes added (Local Government Directory)."]
+    lines += ["- Values are otherwise exactly as published.", "",
+              "Built with the reproducible pipeline at https://github.com/jditommaso1/policy-lab", ""]
     return "\n".join(lines)
 
 
@@ -140,67 +186,96 @@ def write_zip(path, members: dict[str, str]) -> None:
             if name.endswith(".txt"):
                 text = text.replace("\n", "\r\n")   # readable in Windows Notepad
             elif name.endswith(".csv"):
-                text = "\ufeff" + text                  # BOM: Excel then reads accents right
+                text = "﻿" + text                  # BOM: Excel then reads accents right
             z.writestr(info, text)
 
 
-def to_csv(df: pd.DataFrame) -> str:
+def to_csv(df: pd.DataFrame, geo: str) -> str:
+    place = PLACES[geo]
     out = io.StringIO()
     w = csv.writer(out, lineterminator="\n")
-    w.writerow(["country_code", "country", "year", "value"])
-    for r in df.sort_values(["iso3", "year"]).itertuples(index=False):
-        w.writerow([r.iso3, r.country, r.year, repr(float(r.value))])
+    surveys = {year: f"{r} ({lab})" for _, year, lab, r in NFHS_ROUNDS}
+    if "label" in df:
+        w.writerow([place["code"], place["name"], "survey", "year", "value"])
+        for r in df.sort_values(["code", "year"]).itertuples(index=False):
+            w.writerow([r.code, r.name, surveys[r.year], r.year, repr(float(r.value))])
+    else:
+        w.writerow([place["code"], place["name"], "year", "value"])
+        for r in df.sort_values(["code", "year"]).itertuples(index=False):
+            w.writerow([r.code, r.name, r.year, repr(float(r.value))])
     return out.getvalue()
 
+
+def map_ids(name: str, obj: str) -> set[str]:
+    topo = json.loads((SITE_DATA / name).read_text(encoding="utf-8"))
+    return {g["id"] for g in topo["objects"][obj]["geometries"]}
+
+
+# ---------- main ----------
 
 def main() -> None:
     cat = load_catalog()
     fetched = json.loads((RAW / "fetched.json").read_text(encoding="utf-8"))
-    hdr = read_hdr()
-    aggregates = wdi_aggregates()
-    geo = json.loads((SITE_DATA / "world.json").read_text(encoding="utf-8"))
-    map_ids = {g["id"] for g in geo["objects"]["countries"]["geometries"]}
+    hdr, aggregates = read_hdr(), wdi_aggregates()
+    nfhs, states = read_nfhs(), india_states()
+    ids = {"world": map_ids("world.json", "countries"), "india": map_ids("india.json", "regions")}
 
     (SITE_DATA / "ind").mkdir(parents=True, exist_ok=True)
     entries, names = [], {}
     for ind in cat["indicators"]:
+        ind.setdefault("geo", "world")
         src = cat["sources"][ind["source"]]
         if ind["source"] == "hdr":
-            df, meta = hdr_series(hdr, ind["code"]), None
-            when = fetched["hdr"]
-        else:
+            df, meta, when = hdr_series(hdr, ind["code"]), None, fetched["hdr"]
+        elif ind["source"] == "wdi":
             df, meta = wdi_series(ind["code"], aggregates)
             when = fetched[f"wdi:{ind['code']}"]
-        assert not df.duplicated(["iso3", "year"]).any(), ind["id"]
-        for r in df.drop_duplicates("iso3").itertuples():
-            names.setdefault(r.iso3, r.country)
+        elif ind["source"] == "nfhs":
+            df, meta = nfhs_series(nfhs, int(ind["code"]), states)
+            when = fetched["nfhs"]
+        else:
+            raise ValueError(f"unknown source {ind['source']}")
+        assert not df.duplicated(["code", "year"]).any(), ind["id"]
+        if ind["geo"] == "world":
+            for r in df.drop_duplicates("code").itertuples():
+                names.setdefault(r.code, r.name)
 
-        years = list(range(int(df["year"].min()), int(df["year"].max()) + 1))
-        wide = df.pivot(index="iso3", columns="year", values="value").reindex(columns=years)
-        values = {iso: [None if math.isnan(v) else sig(v) for v in row]
-                  for iso, row in zip(wide.index, wide.to_numpy())}
+        if "label" in df:   # survey rounds: only the rounds' years, with their labels
+            years = sorted(df["year"].unique().tolist())
+            labels = [df.loc[df["year"] == y, "label"].iloc[0] for y in years]
+        else:
+            years = list(range(int(df["year"].min()), int(df["year"].max()) + 1))
+            labels = None
+        wide = df.pivot(index="code", columns="year", values="value").reindex(columns=years)
+        values = {code: [None if math.isnan(v) else sig(v) for v in row]
+                  for code, row in zip(wide.index, wide.to_numpy())}
         counts = wide.notna().sum()
         default_year = int(max(y for y in years if counts[y] >= 0.5 * counts.max()))
+        payload = {"id": ind["id"], "years": years, "values": values}
+        if labels:
+            payload["labels"] = labels
         (SITE_DATA / "ind" / f"{ind['id']}.json").write_text(
-            json.dumps({"id": ind["id"], "years": years, "values": values}, separators=(",", ":")),
-            encoding="utf-8")
+            json.dumps(payload, separators=(",", ":")), encoding="utf-8")
 
         zip_path = DOWNLOADS / f"{ind['id']}.zip"
-        write_zip(zip_path, {f"{ind['id']}.csv": to_csv(df),
+        write_zip(zip_path, {f"{ind['id']}.csv": to_csv(df, ind["geo"]),
                              "README.txt": readme(ind, src, df, when, meta)})
 
-        unmapped = sorted(set(values) - map_ids)
-        entries.append({
-            "id": ind["id"], "title": ind["title"], "source": ind["source"], "code": ind["code"],
-            "unit": ind["unit"], "format": ind["format"], "scale": ind["scale"],
+        unmapped = sorted(set(values) - ids[ind["geo"]])
+        entry = {
+            "id": ind["id"], "geo": ind["geo"], "title": ind["title"], "source": ind["source"],
+            "code": str(ind["code"]), "unit": ind["unit"], "format": ind["format"], "scale": ind["scale"],
             "domain": colour_domain(df["value"], ind), "keywords": ind["keywords"],
             "description": " ".join(ind["description"].split()),
             "years": [years[0], years[-1]], "default_year": default_year,
-            "countries": int(df["iso3"].nunique()),
+            "places": int(df["code"].nunique()),
             "download": f"downloads/{ind['id']}.zip", "download_kb": round(zip_path.stat().st_size / 1e3),
             "unmapped": unmapped,
-        })
-        print(f"{ind['id']:22} {years[0]}-{years[-1]}  {df['iso3'].nunique():3} countries  "
+        }
+        if labels:
+            entry["year_labels"] = [labels[0], labels[-1]]
+        entries.append(entry)
+        print(f"{ind['id']:24} {years[0]}-{years[-1]}  {df['code'].nunique():3} places  "
               f"default {default_year}  not on map: {', '.join(unmapped) or '-'}")
 
     sources = {k: {f: v[f] for f in ("name", "short", "url", "license", "license_url", "citation")}
