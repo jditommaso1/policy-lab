@@ -35,6 +35,11 @@ Pages serves `site/`.
 - **Downloads** (`site/downloads/<id>.zip`) contain a tidy CSV (country or state code,
   name, year, value) exactly as the source published it, plus a README with the definition,
   source, citation, license and the list of changes made.
+- **Map images**: "Download map" saves exactly what is on screen (topic, year, view and
+  zoom, in the current light or dark theme) as a PNG image (2400 px wide, for slides) or an
+  SVG vector file (for print and editing). Each image carries its title, legend, data source
+  and license, boundary credit, and a link back to the same view. They are drawn in the
+  browser, so nothing is stored on a server.
 - **Links** keep the topic and year in the address (`?i=hdi&y=2010`), so any view can be
   shared.
 

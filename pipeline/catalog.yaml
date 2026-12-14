@@ -26,6 +26,7 @@
 #   examples     words suggested when a search finds nothing
 #   intro        shown above the map before a topic is chosen
 #   map_note     optional line shown under the map (sources of the boundaries)
+#   credit       boundary credit printed on downloaded map images
 maps:
   world:
     label: World
@@ -37,6 +38,7 @@ maps:
     regions: true
     suggestions: [hdi, child_mortality, internet_users, co2_per_capita]
     examples: human development, child mortality, internet
+    credit: "Boundaries: Natural Earth (public domain), with Crimea shown as part of Ukraine. Borders do not imply any judgement on legal status."
     intro: Topics from UNDP and the World Bank, for every country and year they cover.
   india:
     label: India
@@ -48,6 +50,7 @@ maps:
     central_meridian: 80
     suggestions: [in_stunting, in_child_anaemia, in_vaccination, in_child_marriage]
     examples: stunting, anaemia, vaccination
+    credit: "Boundaries: Survey of India, via Bharatlas (CC BY 4.0), showing India's official boundaries. Hatched areas are disputed between states."
     intro: Topics from India's National Family Health Survey, for every state and union territory.
     map_note: >-
       Boundaries: Survey of India, showing India's official boundaries. Hatched areas are

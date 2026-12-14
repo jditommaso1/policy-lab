@@ -17,7 +17,7 @@
     map: $("#map"), hint: $("#map-hint"),
     timeline: $("#timeline"), play: $("#play"), year: $("#year"), slider: $("#slider"),
     y0: $("#y0"), y1: $("#y1"), coverage: $("#coverage"),
-    download: $("#download"), dlSize: $("#dl-size"), copy: $("#copy"),
+    download: $("#download"), dlSize: $("#dl-size"), copy: $("#copy"), mapMenu: $("#map-menu"),
     about: $("#about"), description: $("#description"), sourceLine: $("#source-line"),
     tableWrap: $("#table-wrap"), table: $("#table tbody"), tableYear: $("#table-year"),
     tooltip: $("#tooltip"), themeToggle: $("#theme-toggle"),
@@ -427,10 +427,7 @@
   }
 
   // ---------- legend ----------
-  function renderLegend() {
-    const ind = state.ind;
-    if (!ind) { el.legend.innerHTML = ""; return; }
-    const w = Math.max(150, Math.min(300, el.map.clientWidth - 110)), barH = 10, top = 4;
+  function legendScale(ind, w) {
     const x = (ind.scale === "log" ? d3.scaleLog() : d3.scaleLinear()).domain(ind.domain).range([0, w]);
     let ticks;
     if (ind.scale === "log") {
@@ -438,6 +435,14 @@
       while (ticks.length > 6) ticks = ticks.filter((t, i) => i % 2 === 0);
     } else ticks = x.ticks(5);
     const tickFmt = ind.scale === "log" ? d3.format("~s") : x.tickFormat(5);
+    return { x, ticks, tickFmt };
+  }
+
+  function renderLegend() {
+    const ind = state.ind;
+    if (!ind) { el.legend.innerHTML = ""; return; }
+    const w = Math.max(150, Math.min(300, el.map.clientWidth - 110)), barH = 10, top = 4;
+    const { x, ticks, tickFmt } = legendScale(ind, w);
     const id = "lg-" + ind.id;
     const stops = d3.range(0, 1.0001, 0.05).map((t) => {
       const v = x.invert(t * w);
@@ -505,6 +510,7 @@
     el.dlSize.textContent = `(.zip, ${ind.download_kb} kB)`;
     el.download.hidden = false;
     el.copy.hidden = false;
+    el.mapMenu.hidden = false;
     el.tableWrap.hidden = false;
     el.timeline.setAttribute("aria-disabled", "false");
     el.play.disabled = false;
@@ -613,7 +619,7 @@
     el.subtitle.textContent = mapOf().intro;
     el.legend.innerHTML = "";
     el.hint.hidden = false;
-    [el.about, el.download, el.copy, el.tableWrap].forEach((n) => { n.hidden = true; });
+    [el.about, el.download, el.copy, el.mapMenu, el.tableWrap].forEach((n) => { n.hidden = true; });
     el.timeline.setAttribute("aria-disabled", "true");
     el.play.disabled = el.slider.disabled = true;
     el.year.textContent = "----";
@@ -627,6 +633,122 @@
     url.searchParams.delete("y");
     if (state.geo === "world") url.searchParams.delete("v"); else url.searchParams.set("v", state.geo);
     history.replaceState(null, "", url);
+  }
+
+  // ---------- map download ----------
+  // Rebuilds the current view (topic, year, map, zoom) as a standalone SVG with title, legend
+  // and credits, in the current theme's colours. PNG is the same SVG drawn on a canvas at 2x.
+  const EXPORT_W = 1200;
+
+  function mapSvgMarkup() {
+    const ind = state.ind, view = mapOf(), src = state.catalog.sources[ind.source];
+    const c = (name) => cssVar(name);
+    const pad = 40, mapW = EXPORT_W - 2 * pad, f = mapW / width, mapH = Math.round(height * f);
+    // The on-screen outlines, moved by the current zoom and scaled up to the export width.
+    const t = d3.zoomTransform(svg.node()), k = t.k * f;
+    const toExport = ([px, py]) => [(px * t.k + t.x) * f, (py * t.k + t.y) * f];
+    const fill = (d) => { const v = d.properties.disputed ? null : valueOf(d.id); return v == null ? "url(#x-nodata-map)" : state.color(v); };
+    const label = yearLabel(state.yearIdx);
+    const xmlEsc = (s) => esc(s);
+
+    // header
+    const titleY = 62, subY = 92;
+    const sub = [ind.unit || "Index", `${src.short}`, label, state.geo === "world" ? "" : `${state.ind.places} ${view.noun}`]
+      .filter(Boolean).join("  ·  ");
+    // legend
+    const legW = 340, legX = pad, legY = 118, barH = 12;
+    const { x, ticks, tickFmt } = legendScale(ind, legW);
+    const stops = d3.range(0, 1.0001, 0.05).map((s) => `<stop offset="${s.toFixed(2)}" stop-color="${state.color(x.invert(s * legW))}"/>`).join("");
+    const legend = `<g transform="translate(${legX},${legY})">
+      <rect width="${legW}" height="${barH}" rx="2" fill="url(#x-grad)"/>
+      ${ticks.map((v) => `<g transform="translate(${x(v).toFixed(1)},0)"><line y1="${barH}" y2="${barH + 5}" stroke="${c("--ink-3")}"/><text y="${barH + 21}" text-anchor="middle">${xmlEsc(tickFmt(v))}</text></g>`).join("")}
+      <rect x="${legW + 24}" width="20" height="${barH}" rx="2" fill="url(#x-nodata)" stroke="${c("--line-strong")}" stroke-width=".6"/>
+      <text x="${legW + 50}" y="${barH - 1}">No data</text>
+    </g>`;
+    // map
+    const mapY = legY + 50;
+    const shapes = state.features.map((d) => `<path d="${path(d)}" fill="${fill(d)}"${d.properties.disputed ? ` stroke-dasharray="${(2 / k).toFixed(3)} ${(2 / k).toFixed(3)}"` : ""}/>`).join("");
+    const dotR = 4;
+    const dots = state.features.filter((d) => d.properties.dot).map((d) => {
+      const [cx, cy] = toExport(projection(d.properties.dot));
+      return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${dotR}" fill="${fill(d).replace("x-nodata-map", "x-nodata")}"/>`;   // dots are not scaled
+    }).join("");
+    // footer
+    const footY = mapY + mapH + 34;
+    const link = location.href;
+    const wrapText = (text, max) => {   // rough wrap by characters, for the credit lines
+      const words = text.split(" "), lines = [""];
+      words.forEach((w) => { if ((lines[lines.length - 1] + " " + w).length > max) lines.push(w); else lines[lines.length - 1] += (lines[lines.length - 1] ? " " : "") + w; });
+      return lines;
+    };
+    const credits = [...wrapText(`Data: ${src.name} (${src.license}).`, 150), ...wrapText(view.credit || "", 150)];
+    const H = footY + credits.length * 20 + 34;
+    const footer = credits.map((line, i) => `<text x="${pad}" y="${footY + i * 20}">${xmlEsc(line)}</text>`).join("")
+      + `<text x="${pad}" y="${footY + credits.length * 20 + 6}" fill="${c("--ink-2")}">Policy Lab · ${xmlEsc(link)}</text>`;
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${EXPORT_W}" height="${H}" viewBox="0 0 ${EXPORT_W} ${H}">
+  <title>${xmlEsc(ind.title)}, ${xmlEsc(label)} (Policy Lab)</title>
+  <defs>
+    <linearGradient id="x-grad">${stops}</linearGradient>
+    <pattern id="x-nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="${c("--nodata-bg")}"/><line x1="0" y1="0" x2="0" y2="6" stroke="${c("--nodata-line")}" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="x-nodata-map" href="#x-nodata" patternTransform="rotate(45) scale(${(1 / k).toFixed(5)})"/>
+    <clipPath id="x-clip"><rect width="${mapW}" height="${mapH}"/></clipPath>
+  </defs>
+  <rect width="100%" height="100%" fill="${c("--surface")}"/>
+  <g font-family="${xmlEsc(c("--sans"))}" fill="${c("--ink-3")}" font-size="14">
+    <text x="${pad}" y="${titleY}" font-family="${xmlEsc(c("--serif"))}" font-size="34" font-weight="600" fill="${c("--ink")}">${xmlEsc(ind.title)}${state.geo === "world" ? "" : ", " + xmlEsc(view.label)}, ${xmlEsc(label)}</text>
+    <text x="${pad}" y="${subY}" font-size="17">${xmlEsc(sub)}</text>
+    ${legend}
+    <g transform="translate(${pad},${mapY})" clip-path="url(#x-clip)">
+      <g transform="scale(${f}) translate(${t.x},${t.y}) scale(${t.k})" stroke="${c("--border")}" stroke-width="${(0.6 / k).toFixed(4)}" stroke-linejoin="round">${shapes}</g>
+      <g stroke="${c("--border")}" stroke-width="1">${dots}</g>
+    </g>
+    <g font-size="13">${footer}</g>
+  </g>
+</svg>`;
+  }
+
+  function saveBlob(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  async function downloadMap(format) {
+    if (!state.ind) return;
+    const markup = mapSvgMarkup();
+    const name = `policy-lab_${state.ind.id}_${state.data.years[state.yearIdx]}`;
+    const svgBlob = new Blob([markup], { type: "image/svg+xml;charset=utf-8" });
+    if (format === "svg") return saveBlob(svgBlob, name + ".svg");
+    const img = new Image();
+    const url = URL.createObjectURL(svgBlob);
+    await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = url; });
+    const scale = 2, canvas = document.createElement("canvas");
+    canvas.width = img.width * scale;
+    canvas.height = img.height * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob((blob) => saveBlob(blob, name + ".png"), "image/png");
+  }
+
+  function setupMapMenu() {
+    el.mapMenu.addEventListener("click", async (e) => {
+      const b = e.target.closest("button[data-format]");
+      if (!b) return;
+      el.mapMenu.open = false;
+      try { await downloadMap(b.dataset.format); }
+      catch (err) { console.error(err); }
+    });
+    document.addEventListener("pointerdown", (e) => { if (!el.mapMenu.contains(e.target)) el.mapMenu.open = false; });
+    el.mapMenu.addEventListener("keydown", (e) => { if (e.key === "Escape") { el.mapMenu.open = false; el.mapMenu.querySelector("summary").focus(); } });
   }
 
   // ---------- playback ----------
@@ -696,6 +818,7 @@
     setupMapEvents();
     setupZoomControls();
     setupTheme();
+    setupMapMenu();
     new ResizeObserver(() => { layout(); if (state.ind) renderLegend(); }).observe(el.map);
 
     el.slider.addEventListener("input", () => { stop(); setYearIdx(+el.slider.value, false); });
