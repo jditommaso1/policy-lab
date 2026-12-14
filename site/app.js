@@ -60,7 +60,7 @@
 
   // ---------- search ----------
   function score(ind, q, tokens) {
-    const title = norm(ind.title), kws = ind.keywords.map(norm), desc = norm(ind.description);
+    const title = norm(ind.title), kws = [...ind.keywords, ind.theme].map(norm), desc = norm(ind.description);
     if (kws.includes(q) || norm(ind.id) === q || title === q) return 100;
     if (title.startsWith(q)) return 85;
     if (kws.some((k) => k.startsWith(q))) return 70;
@@ -97,14 +97,25 @@
     state.matches = search(text);
     state.active = state.matches.length ? 0 : -1;
     const src = state.catalog.sources;
-    el.results.innerHTML = state.matches.length
-      ? state.matches.map((ind, i) => `
+    const item = (ind, i) => `
         <li role="option" id="opt-${ind.id}" data-id="${ind.id}" aria-selected="${i === state.active}">
           <span class="r-title">${highlight(ind.title, text)}</span>
-          <span class="r-meta">${esc(src[ind.source].short)} · ${esc(spanLabel(ind))}</span>
+          <span class="r-meta">${esc(ind.theme)} · ${esc(src[ind.source].short)} · ${esc(spanLabel(ind))}</span>
           <span class="r-desc">${esc(ind.description)}</span>
-        </li>`).join("")
-      : noMatches(text);
+        </li>`;
+    if (!norm(text) && state.matches.length) {
+      // Nothing typed: every topic of this view, grouped by theme (in catalog order).
+      const themes = [...new Set(state.matches.map((ind) => ind.theme))];
+      state.matches = themes.flatMap((t) => state.matches.filter((ind) => ind.theme === t));
+      let i = 0;
+      el.results.innerHTML = themes.map((t) => {
+        const group = state.matches.filter((ind) => ind.theme === t);
+        return `<li class="r-group" role="presentation">${esc(t)} <span>${group.length}</span></li>`
+          + group.map((ind) => item(ind, i++)).join("");
+      }).join("");
+    } else {
+      el.results.innerHTML = state.matches.length ? state.matches.map(item).join("") : noMatches(text);
+    }
     openResults(true);
   }
 
@@ -178,7 +189,17 @@
     });
     el.q.addEventListener("blur", () => setTimeout(() => openResults(false), 120));
     el.clear.addEventListener("click", () => { el.q.value = ""; el.clear.hidden = true; el.q.focus(); });
-    el.tryRow.addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (b) choose(b.dataset.id); });
+    el.tryRow.addEventListener("click", (e) => {
+      if (e.target.closest("button[data-browse]")) {   // open the full, grouped topic list
+        el.q.value = "";
+        el.clear.hidden = true;
+        el.q.focus();
+        renderResults();
+        return;
+      }
+      const b = e.target.closest("button[data-id]");
+      if (b) choose(b.dataset.id);
+    });
   }
 
   function choose(id) {
@@ -335,9 +356,12 @@
     const ramp = d3.range(7).map((i) => cssVar(`--ramp-${i}`));
     const interp = d3.piecewise(d3.interpolateLab, ramp);
     const [lo, hi] = ind.domain;
-    return ind.scale === "log"
-      ? d3.scaleSequentialLog(interp).domain([lo, hi]).clamp(true)
-      : d3.scaleSequential(interp).domain([lo, hi]).clamp(true);
+    if (ind.scale !== "log") return d3.scaleSequential(interp).domain([lo, hi]).clamp(true);
+    // A log scale has no place for zero or negative values: show them as the lowest colour.
+    const log = d3.scaleSequentialLog(interp).domain([lo, hi]).clamp(true);
+    const color = (v) => log(v > 0 ? v : lo);
+    color.domain = () => log.domain();
+    return color;
   }
 
   function paint(animate = true) {
@@ -589,7 +613,8 @@
     el.mapSource.hidden = !view.map_note;
     el.q.placeholder = `Search ${inText(geo)} topics: ${view.examples}…`;
     el.tryRow.innerHTML = "Try " + view.suggestions.map((id) =>
-      `<button type="button" data-id="${id}">${esc(state.byId.get(id).title)}</button>`).join(" ");
+      `<button type="button" data-id="${id}">${esc(state.byId.get(id).title)}</button>`).join(" ")
+      + ` <button type="button" class="browse" data-browse>Browse all ${view.topics} topics</button>`;
     layout(true);
     markRegion("world");
   }

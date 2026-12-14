@@ -21,7 +21,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from common import INDIA_STATES, NATURAL_EARTH, RAW, ROOT, WDI_API, load_catalog, wdi_raw_path
+from common import INDIA_STATES, NATURAL_EARTH, RAW, ROOT, WB_SOURCES, WDI_API, load_catalog, wdi_raw_path
 
 USER_AGENT = "policy-lab-pipeline/0.1"
 
@@ -66,6 +66,13 @@ def wdi_json(path: str) -> list:
         page += 1
 
 
+def series_metadata(source: str, code: str) -> dict:
+    """The series' metadata fields (License_Type, Source, Longdefinition, Unitofmeasure...)."""
+    body = json.loads(get(f"{WDI_API}/sources/{source}/series/{code}/metadata?format=json"))
+    fields = body["source"][0]["concept"][0]["variable"][0]["metatype"]
+    return {m["id"]: m["value"] for m in fields}
+
+
 def main() -> None:
     refresh = "--refresh" in sys.argv
     cat = load_catalog()
@@ -89,16 +96,20 @@ def main() -> None:
         countries.write_text(json.dumps(wdi_json("country"), indent=1), encoding="utf-8")
 
     for ind in cat["indicators"]:
-        if ind["source"] != "wdi":
+        if ind["source"] not in WB_SOURCES:
             continue
         dest = wdi_raw_path(ind["code"])
         if dest.exists() and not refresh:
-            print(f"exists: {dest.relative_to(ROOT)}")
-            continue
+            if "series" in json.loads(dest.read_text(encoding="utf-8")):
+                print(f"exists: {dest.relative_to(ROOT)}")
+                continue
+        src = WB_SOURCES[ind["source"]]
         print(f"downloading World Bank {ind['code']}")
-        meta = wdi_json(f"indicator/{ind['code']}")[0]
-        data = wdi_json(f"country/all/indicator/{ind['code']}?date=1960:{dt.date.today().year}")
-        dest.write_text(json.dumps({"meta": meta, "data": data}), encoding="utf-8")
+        meta = wdi_json(f"indicator/{ind['code']}?source={src}")
+        series = series_metadata(src, ind["code"])
+        data = wdi_json(f"country/all/indicator/{ind['code']}?source={src}&date=1960:{dt.date.today().year}")
+        dest.write_text(json.dumps({"meta": meta[0] if meta else {}, "series": series, "data": data}),
+                        encoding="utf-8")
         stamps[f"wdi:{ind['code']}"] = today
 
     stamp_file.write_text(json.dumps(stamps, indent=1, sort_keys=True), encoding="utf-8")

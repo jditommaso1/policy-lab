@@ -13,8 +13,9 @@ topojson-client, both vendored in `site/vendor/`). A Python pipeline downloads t
 data once, prepares small files for the map, and writes one zip per indicator. GitHub
 Pages serves `site/`.
 
-- **Search** matches what you type against each indicator's title, keywords and
+- **Search** matches what you type against each indicator's title, keywords, theme and
   description (`pipeline/catalog.yaml`). There is no AI or server behind the search box.
+  With nothing typed, "Browse all topics" lists every topic of the view, grouped by theme.
 - **Colours** use one scale per indicator, the same in every year, so a change in colour
   over time is a real change. Indicators spread over several orders of magnitude (income,
   mortality, CO2) use a log scale. Countries without data for the chosen year are hatched;
@@ -47,7 +48,8 @@ Pages serves `site/`.
 
 ```
 pipeline/
-  catalog.yaml   every indicator: source, code, title, unit, number format, colour scale, keywords
+  catalog.yaml   hand-written indicators: source, code, title, theme, unit, format, colour scale, keywords
+  catalog_bulk.yaml   World Bank indicators, one `CODE: Title` line each, grouped by theme
   fetch.py       downloads raw inputs into data/raw/ (not committed)
   build_geo.py   Natural Earth outlines -> site/data/world.json
   build_india_geo.py   Survey of India state/UT outlines -> site/data/india.json
@@ -79,7 +81,11 @@ Pushing to `main` deploys `site/` through `.github/workflows/pages.yml`
 
 ### Adding an indicator
 
-1. Add an entry to `pipeline/catalog.yaml`. For a World Bank indicator, the code is on
+1. For most World Bank indicators, add one line, `CODE: Title`, under a theme in
+   `pipeline/catalog_bulk.yaml`. `build.py` takes the unit, definition, original source
+   and license from the World Bank's metadata, and picks the colour scale and number
+   format from the data. It refuses any series that is not licensed CC BY 4.0. Otherwise,
+   add a full entry to `pipeline/catalog.yaml`. For a World Bank indicator, the code is on
    its page at data.worldbank.org (for example `SH.DYN.MORT`); for UNDP, it is the
    column prefix in the HDR file (for example `le` for `le_1990`, `le_1991`, ...). For an
    India indicator from NFHS, set `geo: india`, `source: nfhs` and the indicator's number in
@@ -102,13 +108,23 @@ Pushing to `main` deploys `site/` through `.github/workflows/pages.yml`
   <https://hdr.undp.org/data-center/documentation-and-downloads>. Licensed under
   [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/).
   Indicators: HDI, inequality-adjusted HDI, life expectancy, expected and mean years of
-  schooling, GNI per capita, Gender Inequality Index, maternal mortality ratio, and the
-  planetary pressures-adjusted HDI.
+  schooling, GNI per capita, Gender Inequality Index, maternal mortality ratio, the
+  planetary pressures-adjusted HDI, Gender Development Index, inequality in income and
+  across all three dimensions, and material footprint.
 - **World Bank World Development Indicators**,
   <https://databank.worldbank.org/source/world-development-indicators>, through the World
   Bank API. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Each download's README also credits the organisation the World Bank takes the series from
   (for example the UN Inter-agency Group for Child Mortality Estimation, or EDGAR for CO2).
+  About 150 series, from population and health to trade, aid, conflict and technology.
+- **World Bank Worldwide Governance Indicators** (2025 revision),
+  <https://www.worldbank.org/en/publication/worldwide-governance-indicators>, through the
+  World Bank API. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Indicators: voice and accountability, political stability, government effectiveness,
+  regulatory quality, rule of law and control of corruption.
+- **Left out on purpose:** SIPRI's military spending and arms-trade series, although the
+  World Bank republishes them. SIPRI's terms allow reproducing under 10% of a data set
+  without permission, so a full download would need their written permission.
 - **National Family Health Survey** (NFHS-5, 2019-21, with NFHS-4, 2015-16), International
   Institute for Population Sciences (IIPS) and the Ministry of Health and Family Welfare,
   <https://rchiips.org/nfhs/>. State fact-sheet values as compiled in machine-readable form

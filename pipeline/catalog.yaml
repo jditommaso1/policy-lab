@@ -1,4 +1,5 @@
 # Every indicator the site can map. Add an entry here, then re-run fetch.py and build.py.
+# World Bank indicators can also be added with one line each in catalog_bulk.yaml.
 #
 # id          short name used in URLs and file names (?i=<id>)
 # source      hdr (UNDP Human Development Report) or wdi (World Bank World Development Indicators)
@@ -9,6 +10,7 @@
 # domain      optional [low, high] for the colour scale; otherwise the 1st-99th percentile
 #             of all years, so colours mean the same thing in every year
 # keywords    extra words people might type to find this indicator
+# theme       the group it is listed under when browsing topics
 # geo         which map it belongs to, a key under `maps` below (default: world)
 #
 # NFHS indicators: code is the indicator's number in the NFHS-5 state fact sheets. Each has two
@@ -77,6 +79,15 @@ sources:
     citation: >-
       World Bank (2026). World Development Indicators. Washington, DC.
       https://databank.worldbank.org/source/world-development-indicators
+  wgi:
+    name: World Bank Worldwide Governance Indicators
+    short: World Bank WGI
+    url: https://www.worldbank.org/en/publication/worldwide-governance-indicators
+    license: Creative Commons Attribution 4.0 (CC BY 4.0)
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    citation: >-
+      World Bank (2025). Worldwide Governance Indicators, 2025 Revision. Washington, DC.
+      https://www.worldbank.org/en/publication/worldwide-governance-indicators
   nfhs:
     name: National Family Health Survey (NFHS-5 2019-21, with NFHS-4 2015-16)
     short: NFHS
@@ -93,6 +104,7 @@ sources:
 
 indicators:
   - id: hdi
+    theme: Human development
     source: hdr
     code: hdi
     title: Human Development Index
@@ -106,6 +118,7 @@ indicators:
       (GNI per person). Runs from 0 to 1; higher is better.
 
   - id: ihdi
+    theme: Human development
     source: hdr
     code: ihdi
     title: Inequality-adjusted Human Development Index
@@ -118,6 +131,7 @@ indicators:
       within a country. Equals the HDI when there is no inequality. Available from 2010.
 
   - id: life_expectancy_undp
+    theme: Health
     source: hdr
     code: le
     title: Life expectancy at birth (UNDP)
@@ -130,6 +144,7 @@ indicators:
       are in that year. The HDI's health component.
 
   - id: expected_schooling
+    theme: Education
     source: hdr
     code: eys
     title: Expected years of schooling
@@ -142,6 +157,7 @@ indicators:
       enrolment rates persist. Part of the HDI's education component.
 
   - id: mean_schooling
+    theme: Education
     source: hdr
     code: mys
     title: Mean years of schooling
@@ -154,6 +170,7 @@ indicators:
       HDI's education component.
 
   - id: gni_per_capita
+    theme: Economy
     source: hdr
     code: gnipc
     title: GNI per capita (UNDP)
@@ -166,6 +183,7 @@ indicators:
       for differences in prices between countries (PPP). The HDI's income component.
 
   - id: gender_inequality
+    theme: Gender
     source: hdr
     code: gii
     title: Gender Inequality Index
@@ -179,6 +197,7 @@ indicators:
       to 1; lower is better.
 
   - id: maternal_mortality
+    theme: Health
     source: hdr
     code: mmr
     title: Maternal mortality ratio
@@ -190,6 +209,7 @@ indicators:
       Deaths of women from pregnancy-related causes per 100,000 live births.
 
   - id: planetary_hdi
+    theme: Human development
     source: hdr
     code: phdi
     title: Planetary pressures-adjusted HDI
@@ -201,7 +221,60 @@ indicators:
       The HDI adjusted downward for each country's carbon dioxide emissions and material
       footprint per person.
 
+  - id: gender_development
+    theme: Gender
+    source: hdr
+    code: gdi
+    title: Gender Development Index
+    unit: ""
+    format: ".3f"
+    scale: linear
+    keywords: [gdi, gender development, gender gap, women, men, human development, equality]
+    description: >-
+      Women's Human Development Index divided by men's. A value of 1 means equal human
+      development; below 1, women fall behind men.
+
+  - id: human_inequality
+    theme: Poverty and inequality
+    source: hdr
+    code: coef_ineq
+    title: Coefficient of human inequality
+    unit: "%"
+    format: ".1f"
+    scale: linear
+    keywords: [inequality, human inequality, health inequality, education inequality, income inequality, hdi]
+    description: >-
+      The average inequality across health, education and income, as used in the
+      inequality-adjusted HDI. Higher means more unequal.
+
+  - id: income_inequality_undp
+    theme: Poverty and inequality
+    source: hdr
+    code: ineq_inc
+    title: Inequality in income
+    unit: "%"
+    format: ".1f"
+    scale: linear
+    keywords: [income inequality, atkinson, inequality, distribution, hdi]
+    description: >-
+      Inequality in the distribution of income (Atkinson index, in percent), from UNDP's
+      inequality-adjusted HDI. Higher means more unequal.
+
+  - id: material_footprint
+    theme: Environment and energy
+    source: hdr
+    code: mf
+    title: Material footprint per capita
+    unit: tonnes per person
+    format: ".1f"
+    scale: log
+    keywords: [material footprint, resources, consumption, sustainability, environment, planetary pressures]
+    description: >-
+      The raw materials (biomass, fossil fuels, metals and minerals) used to meet a country's
+      final demand, per person, including those extracted abroad.
+
   - id: gdp_per_capita
+    theme: Economy
     source: wdi
     code: NY.GDP.PCAP.PP.KD
     title: GDP per capita, PPP
@@ -214,6 +287,7 @@ indicators:
       for differences in prices between countries (PPP).
 
   - id: child_mortality
+    theme: Health
     source: wdi
     code: SH.DYN.MORT
     title: Under-5 mortality rate
@@ -225,6 +299,7 @@ indicators:
       The probability that a newborn dies before reaching age five, per 1,000 live births.
 
   - id: extreme_poverty
+    theme: Poverty and inequality
     source: wdi
     code: SI.POV.DDAY
     title: Extreme poverty ($3.00 a day)
@@ -239,6 +314,7 @@ indicators:
       data only in survey years.
 
   - id: gini
+    theme: Poverty and inequality
     source: wdi
     code: SI.POV.GINI
     title: Income inequality (Gini index)
@@ -252,6 +328,7 @@ indicators:
       data only in survey years.
 
   - id: life_expectancy_wb
+    theme: Health
     source: wdi
     code: SP.DYN.LE00.IN
     title: Life expectancy at birth (World Bank)
@@ -265,6 +342,7 @@ indicators:
       in 1960.
 
   - id: fertility
+    theme: Population
     source: wdi
     code: SP.DYN.TFRT.IN
     title: Fertility rate
@@ -277,6 +355,7 @@ indicators:
       years and had children at that year's age-specific rates.
 
   - id: electricity_access
+    theme: Environment and energy
     source: wdi
     code: EG.ELC.ACCS.ZS
     title: Access to electricity
@@ -289,6 +368,7 @@ indicators:
       Share of people with access to electricity.
 
   - id: safe_water
+    theme: Health
     source: wdi
     code: SH.H2O.SMDW.ZS
     title: Safely managed drinking water
@@ -302,6 +382,7 @@ indicators:
       when needed and free from contamination.
 
   - id: internet_users
+    theme: Technology
     source: wdi
     code: IT.NET.USER.ZS
     title: Internet users
@@ -314,6 +395,7 @@ indicators:
       Share of people who used the internet in the last three months.
 
   - id: co2_per_capita
+    theme: Environment and energy
     source: wdi
     code: EN.GHG.CO2.PC.CE.AR5
     title: CO2 emissions per capita
@@ -328,6 +410,7 @@ indicators:
   # ---- India: states and union territories (NFHS) ----
 
   - id: in_stunting
+    theme: Health
     geo: india
     source: nfhs
     code: 81
@@ -341,6 +424,7 @@ indicators:
       two standard deviations below the WHO standard), a sign of long-term undernutrition.
 
   - id: in_wasting
+    theme: Health
     geo: india
     source: nfhs
     code: 82
@@ -354,6 +438,7 @@ indicators:
       acute undernutrition.
 
   - id: in_underweight
+    theme: Health
     geo: india
     source: nfhs
     code: 84
@@ -366,6 +451,7 @@ indicators:
       Share of children under five whose weight is too low for their age.
 
   - id: in_child_anaemia
+    theme: Health
     geo: india
     source: nfhs
     code: 92
@@ -378,6 +464,7 @@ indicators:
       Share of children aged 6 to 59 months with haemoglobin below 11.0 g/dl.
 
   - id: in_women_anaemia
+    theme: Health
     geo: india
     source: nfhs
     code: 95
@@ -390,6 +477,7 @@ indicators:
       Share of women aged 15 to 49 who are anaemic (pregnant and non-pregnant women together).
 
   - id: in_vaccination
+    theme: Health
     geo: india
     source: nfhs
     code: 57
@@ -405,6 +493,7 @@ indicators:
       recall.
 
   - id: in_institutional_births
+    theme: Health
     geo: india
     source: nfhs
     code: 50
@@ -418,6 +507,7 @@ indicators:
       Share of births in the five years before the survey that took place in a health facility.
 
   - id: in_u5_mortality
+    theme: Health
     geo: india
     source: nfhs
     code: 27
@@ -431,6 +521,7 @@ indicators:
       territories are imprecise.
 
   - id: in_fertility
+    theme: Population
     geo: india
     source: nfhs
     code: 22
@@ -443,6 +534,7 @@ indicators:
       The number of children a woman would have at current age-specific birth rates.
 
   - id: in_child_marriage
+    theme: Gender
     geo: india
     source: nfhs
     code: 20
@@ -455,6 +547,7 @@ indicators:
       Share of women aged 20 to 24 who were married before age 18.
 
   - id: in_sanitation
+    theme: Living conditions
     geo: india
     source: nfhs
     code: 9
@@ -468,6 +561,7 @@ indicators:
       Share of people living in households that use an improved sanitation facility.
 
   - id: in_clean_fuel
+    theme: Living conditions
     geo: india
     source: nfhs
     code: 10
@@ -481,6 +575,7 @@ indicators:
       Share of households cooking mainly with clean fuel (electricity, LPG/natural gas or biogas).
 
   - id: in_women_bank_account
+    theme: Gender
     geo: india
     source: nfhs
     code: 122
@@ -494,6 +589,7 @@ indicators:
       Share of women aged 15 to 49 who have a bank or savings account that they themselves use.
 
   - id: in_spousal_violence
+    theme: Gender
     geo: india
     source: nfhs
     code: 125

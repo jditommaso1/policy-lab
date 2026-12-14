@@ -17,7 +17,7 @@
    "examples": "human development, child mortality, internet",
    "credit": "Boundaries: Natural Earth (public domain), with Crimea shown as part of Ukraine. Borders do not imply any judgement on legal status.",
    "intro": "Topics from UNDP and the World Bank, for every country and year they cover.",
-   "topics": 19,
+   "topics": 162,
    "map_note": ""
   },
   "india": {
@@ -61,6 +61,14 @@
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "citation": "World Bank (2026). World Development Indicators. Washington, DC. https://databank.worldbank.org/source/world-development-indicators"
   },
+  "wgi": {
+   "name": "World Bank Worldwide Governance Indicators",
+   "short": "World Bank WGI",
+   "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+   "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "World Bank (2025). Worldwide Governance Indicators, 2025 Revision. Washington, DC. https://www.worldbank.org/en/publication/worldwide-governance-indicators"
+  },
   "nfhs": {
    "name": "National Family Health Survey (NFHS-5 2019-21, with NFHS-4 2015-16)",
    "short": "NFHS",
@@ -74,6 +82,7 @@
   {
    "id": "hdi",
    "geo": "world",
+   "theme": "Human development",
    "title": "Human Development Index",
    "source": "hdr",
    "code": "hdi",
@@ -107,6 +116,7 @@
   {
    "id": "ihdi",
    "geo": "world",
+   "theme": "Human development",
    "title": "Inequality-adjusted Human Development Index",
    "source": "hdr",
    "code": "ihdi",
@@ -138,6 +148,7 @@
   {
    "id": "life_expectancy_undp",
    "geo": "world",
+   "theme": "Health",
    "title": "Life expectancy at birth (UNDP)",
    "source": "hdr",
    "code": "le",
@@ -170,6 +181,7 @@
   {
    "id": "expected_schooling",
    "geo": "world",
+   "theme": "Education",
    "title": "Expected years of schooling",
    "source": "hdr",
    "code": "eys",
@@ -203,6 +215,7 @@
   {
    "id": "mean_schooling",
    "geo": "world",
+   "theme": "Education",
    "title": "Mean years of schooling",
    "source": "hdr",
    "code": "mys",
@@ -235,6 +248,7 @@
   {
    "id": "gni_per_capita",
    "geo": "world",
+   "theme": "Economy",
    "title": "GNI per capita (UNDP)",
    "source": "hdr",
    "code": "gnipc",
@@ -242,7 +256,7 @@
    "format": ",.0f",
    "scale": "log",
    "domain": [
-    865.0,
+    1200.0,
     107000.0
    ],
    "keywords": [
@@ -269,6 +283,7 @@
   {
    "id": "gender_inequality",
    "geo": "world",
+   "theme": "Gender",
    "title": "Gender Inequality Index",
    "source": "hdr",
    "code": "gii",
@@ -303,6 +318,7 @@
   {
    "id": "maternal_mortality",
    "geo": "world",
+   "theme": "Health",
    "title": "Maternal mortality ratio",
    "source": "hdr",
    "code": "mmr",
@@ -310,7 +326,7 @@
    "format": ",.0f",
    "scale": "log",
    "domain": [
-    2.94,
+    4.17,
     1410.0
    ],
    "keywords": [
@@ -336,6 +352,7 @@
   {
    "id": "planetary_hdi",
    "geo": "world",
+   "theme": "Human development",
    "title": "Planetary pressures-adjusted HDI",
    "source": "hdr",
    "code": "phdi",
@@ -367,8 +384,141 @@
    "unmapped": []
   },
   {
+   "id": "gender_development",
+   "geo": "world",
+   "theme": "Gender",
+   "title": "Gender Development Index",
+   "source": "hdr",
+   "code": "gdi",
+   "unit": "",
+   "format": ".3f",
+   "scale": "linear",
+   "domain": [
+    0.674,
+    1.03
+   ],
+   "keywords": [
+    "gdi",
+    "gender development",
+    "gender gap",
+    "women",
+    "men",
+    "human development",
+    "equality"
+   ],
+   "description": "Women's Human Development Index divided by men's. A value of 1 means equal human development; below 1, women fall behind men.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 184,
+   "download": "downloads/gender_development.zip",
+   "download_kb": 25,
+   "unmapped": []
+  },
+  {
+   "id": "human_inequality",
+   "geo": "world",
+   "theme": "Poverty and inequality",
+   "title": "Coefficient of human inequality",
+   "source": "hdr",
+   "code": "coef_ineq",
+   "unit": "%",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    5.24,
+    45.0
+   ],
+   "keywords": [
+    "inequality",
+    "human inequality",
+    "health inequality",
+    "education inequality",
+    "income inequality",
+    "hdi"
+   ],
+   "description": "The average inequality across health, education and income, as used in the inequality-adjusted HDI. Higher means more unequal.",
+   "years": [
+    2010,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 177,
+   "download": "downloads/human_inequality.zip",
+   "download_kb": 24,
+   "unmapped": []
+  },
+  {
+   "id": "income_inequality_undp",
+   "geo": "world",
+   "theme": "Poverty and inequality",
+   "title": "Inequality in income",
+   "source": "hdr",
+   "code": "ineq_inc",
+   "unit": "%",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    10.3,
+    63.9
+   ],
+   "keywords": [
+    "income inequality",
+    "atkinson",
+    "inequality",
+    "distribution",
+    "hdi"
+   ],
+   "description": "Inequality in the distribution of income (Atkinson index, in percent), from UNDP's inequality-adjusted HDI. Higher means more unequal.",
+   "years": [
+    2010,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 179,
+   "download": "downloads/income_inequality_undp.zip",
+   "download_kb": 18,
+   "unmapped": []
+  },
+  {
+   "id": "material_footprint",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Material footprint per capita",
+   "source": "hdr",
+   "code": "mf",
+   "unit": "tonnes per person",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    2.01,
+    51.7
+   ],
+   "keywords": [
+    "material footprint",
+    "resources",
+    "consumption",
+    "sustainability",
+    "environment",
+    "planetary pressures"
+   ],
+   "description": "The raw materials (biomass, fossil fuels, metals and minerals) used to meet a country's final demand, per person, including those extracted abroad.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 157,
+   "download": "downloads/material_footprint.zip",
+   "download_kb": 37,
+   "unmapped": []
+  },
+  {
    "id": "gdp_per_capita",
    "geo": "world",
+   "theme": "Economy",
    "title": "GDP per capita, PPP",
    "source": "wdi",
    "code": "NY.GDP.PCAP.PP.KD",
@@ -376,7 +526,7 @@
    "format": ",.0f",
    "scale": "log",
    "domain": [
-    978.0,
+    1280.0,
     114000.0
    ],
    "keywords": [
@@ -404,6 +554,7 @@
   {
    "id": "child_mortality",
    "geo": "world",
+   "theme": "Health",
    "title": "Under-5 mortality rate",
    "source": "wdi",
    "code": "SH.DYN.MORT",
@@ -411,7 +562,7 @@
    "format": ",.0f",
    "scale": "log",
    "domain": [
-    2.7,
+    3.7,
     331.0
    ],
    "keywords": [
@@ -438,6 +589,7 @@
   {
    "id": "extreme_poverty",
    "geo": "world",
+   "theme": "Poverty and inequality",
    "title": "Extreme poverty ($3.00 a day)",
    "source": "wdi",
    "code": "SI.POV.DDAY",
@@ -471,6 +623,7 @@
   {
    "id": "gini",
    "geo": "world",
+   "theme": "Poverty and inequality",
    "title": "Income inequality (Gini index)",
    "source": "wdi",
    "code": "SI.POV.GINI",
@@ -502,6 +655,7 @@
   {
    "id": "life_expectancy_wb",
    "geo": "world",
+   "theme": "Health",
    "title": "Life expectancy at birth (World Bank)",
    "source": "wdi",
    "code": "SP.DYN.LE00.IN",
@@ -537,6 +691,7 @@
   {
    "id": "fertility",
    "geo": "world",
+   "theme": "Population",
    "title": "Fertility rate",
    "source": "wdi",
    "code": "SP.DYN.TFRT.IN",
@@ -572,6 +727,7 @@
   {
    "id": "electricity_access",
    "geo": "world",
+   "theme": "Environment and energy",
    "title": "Access to electricity",
    "source": "wdi",
    "code": "EG.ELC.ACCS.ZS",
@@ -606,6 +762,7 @@
   {
    "id": "safe_water",
    "geo": "world",
+   "theme": "Health",
    "title": "Safely managed drinking water",
    "source": "wdi",
    "code": "SH.H2O.SMDW.ZS",
@@ -640,6 +797,7 @@
   {
    "id": "internet_users",
    "geo": "world",
+   "theme": "Technology",
    "title": "Internet users",
    "source": "wdi",
    "code": "IT.NET.USER.ZS",
@@ -674,6 +832,7 @@
   {
    "id": "co2_per_capita",
    "geo": "world",
+   "theme": "Environment and energy",
    "title": "CO2 emissions per capita",
    "source": "wdi",
    "code": "EN.GHG.CO2.PC.CE.AR5",
@@ -681,7 +840,7 @@
    "format": ",.1f",
    "scale": "log",
    "domain": [
-    0.000991,
+    0.0205,
     42.6
    ],
    "keywords": [
@@ -710,6 +869,7 @@
   {
    "id": "in_stunting",
    "geo": "india",
+   "theme": "Health",
    "title": "Child stunting",
    "source": "nfhs",
    "code": "81",
@@ -748,6 +908,7 @@
   {
    "id": "in_wasting",
    "geo": "india",
+   "theme": "Health",
    "title": "Child wasting",
    "source": "nfhs",
    "code": "82",
@@ -786,6 +947,7 @@
   {
    "id": "in_underweight",
    "geo": "india",
+   "theme": "Health",
    "title": "Underweight children",
    "source": "nfhs",
    "code": "84",
@@ -823,6 +985,7 @@
   {
    "id": "in_child_anaemia",
    "geo": "india",
+   "theme": "Health",
    "title": "Anaemia in children",
    "source": "nfhs",
    "code": "92",
@@ -861,6 +1024,7 @@
   {
    "id": "in_women_anaemia",
    "geo": "india",
+   "theme": "Health",
    "title": "Anaemia in women",
    "source": "nfhs",
    "code": "95",
@@ -899,6 +1063,7 @@
   {
    "id": "in_vaccination",
    "geo": "india",
+   "theme": "Health",
    "title": "Fully vaccinated children",
    "source": "nfhs",
    "code": "57",
@@ -936,6 +1101,7 @@
   {
    "id": "in_institutional_births",
    "geo": "india",
+   "theme": "Health",
    "title": "Institutional births",
    "source": "nfhs",
    "code": "50",
@@ -972,6 +1138,7 @@
   {
    "id": "in_u5_mortality",
    "geo": "india",
+   "theme": "Health",
    "title": "Under-5 mortality rate",
    "source": "nfhs",
    "code": "27",
@@ -1009,6 +1176,7 @@
   {
    "id": "in_fertility",
    "geo": "india",
+   "theme": "Population",
    "title": "Fertility rate",
    "source": "nfhs",
    "code": "22",
@@ -1046,6 +1214,7 @@
   {
    "id": "in_child_marriage",
    "geo": "india",
+   "theme": "Gender",
    "title": "Child marriage",
    "source": "nfhs",
    "code": "20",
@@ -1083,6 +1252,7 @@
   {
    "id": "in_sanitation",
    "geo": "india",
+   "theme": "Living conditions",
    "title": "Improved sanitation",
    "source": "nfhs",
    "code": "9",
@@ -1120,6 +1290,7 @@
   {
    "id": "in_clean_fuel",
    "geo": "india",
+   "theme": "Living conditions",
    "title": "Clean cooking fuel",
    "source": "nfhs",
    "code": "10",
@@ -1157,6 +1328,7 @@
   {
    "id": "in_women_bank_account",
    "geo": "india",
+   "theme": "Gender",
    "title": "Women with a bank account",
    "source": "nfhs",
    "code": "122",
@@ -1194,6 +1366,7 @@
   {
    "id": "in_spousal_violence",
    "geo": "india",
+   "theme": "Gender",
    "title": "Spousal violence",
    "source": "nfhs",
    "code": "125",
@@ -1227,6 +1400,5096 @@
     "2015–16",
     "2019–21"
    ]
+  },
+  {
+   "id": "population",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Population",
+   "source": "wdi",
+   "code": "SP.POP.TOTL",
+   "unit": "people",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    20600.0,
+    319000000.0
+   ],
+   "keywords": [
+    "change",
+    "climate",
+    "health",
+    "population"
+   ],
+   "description": "Total population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship. The values shown are midyear estimates.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 217,
+   "download": "downloads/population.zip",
+   "download_kb": 106,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "population_growth",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Population growth",
+   "source": "wdi",
+   "code": "SP.POP.GROW",
+   "unit": "% a year",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    -1.98,
+    7.39
+   ],
+   "keywords": [
+    "annual",
+    "change",
+    "climate",
+    "growth",
+    "health",
+    "population"
+   ],
+   "description": "Annual population growth rate for year t is the exponential rate of growth of midyear population from year t-1 to t, expressed as a percentage. Population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship.",
+   "years": [
+    1961,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 217,
+   "download": "downloads/population_growth.zip",
+   "download_kb": 169,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "population_density",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Population density",
+   "source": "wdi",
+   "code": "EN.POP.DNST",
+   "unit": "people per sq. km of land area",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    2.33,
+    9040.0
+   ],
+   "keywords": [
+    "area",
+    "density",
+    "development",
+    "land",
+    "people",
+    "population",
+    "urban"
+   ],
+   "description": "Population density is midyear population divided by land area in square kilometers. Population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship--except for refugees not permanently settled in the country of asylum, who are generally considered part of the population of their country of origin. Land area is a country's total area, excluding area under inland water bodies, national claims to continental shelf, and exclusive economic zones.",
+   "years": [
+    1961,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 216,
+   "download": "downloads/population_density.zip",
+   "download_kb": 141,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "urban_population",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Urban population",
+   "source": "wdi",
+   "code": "SP.URB.TOTL.IN.ZS",
+   "unit": "% of total population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    5.1,
+    100.0
+   ],
+   "keywords": [
+    "change",
+    "climate",
+    "development",
+    "population",
+    "urban"
+   ],
+   "description": "Urban population refers to people living in urban areas as defined by national statistical offices. The data are collected and smoothed by United Nations Population Division.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 217,
+   "download": "downloads/urban_population.zip",
+   "download_kb": 165,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "population_aged_65_and_over",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Population aged 65 and over",
+   "source": "wdi",
+   "code": "SP.POP.65UP.TO.ZS",
+   "unit": "% of total population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.5,
+    21.8
+   ],
+   "keywords": [
+    "above",
+    "aged",
+    "health",
+    "over",
+    "population"
+   ],
+   "description": "Population ages 65 and above as a percentage of the total population. Population is based on the de facto definition of population, which counts all residents regardless of legal status or citizenship.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 217,
+   "download": "downloads/population_aged_65_and_over.zip",
+   "download_kb": 170,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "population_aged_0_to_14",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Population aged 0 to 14",
+   "source": "wdi",
+   "code": "SP.POP.0014.TO.ZS",
+   "unit": "% of total population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    13.4,
+    49.7
+   ],
+   "keywords": [
+    "aged",
+    "education",
+    "health",
+    "population"
+   ],
+   "description": "Population between the ages 0 to 14 as a percentage of the total population. Population is based on the de facto definition of population.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 217,
+   "download": "downloads/population_aged_0_to_14.zip",
+   "download_kb": 168,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "birth_rate",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Birth rate",
+   "source": "wdi",
+   "code": "SP.DYN.CBRT.IN",
+   "unit": "per 1,000 people",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    7.99,
+    52.7
+   ],
+   "keywords": [
+    "000",
+    "birth",
+    "crude",
+    "health",
+    "people",
+    "population",
+    "rate"
+   ],
+   "description": "Crude birth rate indicates the number of live births occurring during the year, per 1,000 population estimated at midyear. Subtracting the crude death rate from the crude birth rate provides the rate of natural increase, which is equal to the rate of population change in the absence of migration.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 217,
+   "download": "downloads/birth_rate.zip",
+   "download_kb": 80,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "death_rate",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Death rate",
+   "source": "wdi",
+   "code": "SP.DYN.CDRT.IN",
+   "unit": "per 1,000 people",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.41,
+    27.9
+   ],
+   "keywords": [
+    "000",
+    "crude",
+    "death",
+    "health",
+    "people",
+    "population",
+    "rate"
+   ],
+   "description": "Crude death rate indicates the number of deaths occurring during the year, per 1,000 population estimated at midyear. Subtracting the crude death rate from the crude birth rate provides the rate of natural increase, which is equal to the rate of population change in the absence of migration.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 217,
+   "download": "downloads/death_rate.zip",
+   "download_kb": 76,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "age_dependency_ratio",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Age dependency ratio",
+   "source": "wdi",
+   "code": "SP.POP.DPND",
+   "unit": "% of working-age population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    32.6,
+    112.0
+   ],
+   "keywords": [
+    "age",
+    "dependency",
+    "health",
+    "population",
+    "ratio",
+    "working"
+   ],
+   "description": "Age dependency ratio is the ratio of dependents--people younger than 15 or older than 64--to the working-age population--those ages 15-64. Data are shown as the proportion of dependents per 100 working-age population.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 217,
+   "download": "downloads/age_dependency_ratio.zip",
+   "download_kb": 170,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "net_migration",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Net migration",
+   "source": "wdi",
+   "code": "SM.POP.NETM",
+   "unit": "people",
+   "format": ",.0f",
+   "scale": "linear",
+   "domain": [
+    -409000.0,
+    497000.0
+   ],
+   "keywords": [
+    "aid",
+    "effectiveness",
+    "financial",
+    "health",
+    "migration",
+    "net",
+    "population",
+    "sector"
+   ],
+   "description": "Net migration is the net total of migrants during the period, that is, the number of immigrants minus the number of emigrants, including both citizens and noncitizens.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 217,
+   "download": "downloads/net_migration.zip",
+   "download_kb": 87,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "international_migrants",
+   "geo": "world",
+   "theme": "Population",
+   "title": "International migrants",
+   "source": "wdi",
+   "code": "SM.POP.TOTL.ZS",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.2,
+    70.3
+   ],
+   "keywords": [
+    "financial",
+    "health",
+    "international",
+    "migrant",
+    "migrants",
+    "population",
+    "sector",
+    "stock"
+   ],
+   "description": "International migrant stock (% of population) is the proportion of people at mid-year born in a country other than that in which they live. It also includes refugees.",
+   "years": [
+    1990,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 216,
+   "download": "downloads/international_migrants.zip",
+   "download_kb": 10,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "adolescent_birth_rate",
+   "geo": "world",
+   "theme": "Population",
+   "title": "Adolescent birth rate",
+   "source": "wdi",
+   "code": "SP.ADO.TFRT",
+   "unit": "births per 1,000 women ages 15-19",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.36,
+    197.0
+   ],
+   "keywords": [
+    "000",
+    "adolescent",
+    "birth",
+    "births",
+    "development",
+    "fertility",
+    "gender",
+    "health",
+    "population",
+    "rate",
+    "social",
+    "women"
+   ],
+   "description": "Adolescent fertility rate is the number of births per 1,000 women ages 15-19.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 217,
+   "download": "downloads/adolescent_birth_rate.zip",
+   "download_kb": 90,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "life_expectancy_of_women",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Life expectancy of women",
+   "source": "wdi",
+   "code": "SP.DYN.LE00.FE.IN",
+   "unit": "years",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    37.9,
+    85.8
+   ],
+   "keywords": [
+    "birth",
+    "development",
+    "expectancy",
+    "female",
+    "gender",
+    "health",
+    "life",
+    "social",
+    "women",
+    "years"
+   ],
+   "description": "Life expectancy at birth indicates the number of years a newborn infant would live if prevailing patterns of mortality at the time of its birth were to stay the same throughout its life.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 217,
+   "download": "downloads/life_expectancy_of_women.zip",
+   "download_kb": 82,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "life_expectancy_of_men",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Life expectancy of men",
+   "source": "wdi",
+   "code": "SP.DYN.LE00.MA.IN",
+   "unit": "years",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    34.4,
+    81.1
+   ],
+   "keywords": [
+    "birth",
+    "development",
+    "expectancy",
+    "gender",
+    "health",
+    "life",
+    "male",
+    "men",
+    "social",
+    "years"
+   ],
+   "description": "Life expectancy at birth indicates the number of years a newborn infant would live if prevailing patterns of mortality at the time of its birth were to stay the same throughout its life.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 217,
+   "download": "downloads/life_expectancy_of_men.zip",
+   "download_kb": 82,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "infant_mortality_rate",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Infant mortality rate",
+   "source": "wdi",
+   "code": "SP.DYN.IMRT.IN",
+   "unit": "per 1,000 live births",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.2,
+    190.0
+   ],
+   "keywords": [
+    "000",
+    "births",
+    "health",
+    "infant",
+    "live",
+    "mortality",
+    "rate"
+   ],
+   "description": "Infant mortality rate is the number of infants dying before reaching one year of age, per 1,000 live births in a given year.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 196,
+   "download": "downloads/infant_mortality_rate.zip",
+   "download_kb": 58,
+   "unmapped": []
+  },
+  {
+   "id": "neonatal_mortality_rate",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Neonatal mortality rate",
+   "source": "wdi",
+   "code": "SH.DYN.NMRT",
+   "unit": "per 1,000 live births",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.3,
+    81.7
+   ],
+   "keywords": [
+    "000",
+    "births",
+    "health",
+    "live",
+    "mortality",
+    "neonatal",
+    "rate"
+   ],
+   "description": "Neonatal mortality rate is the number of neonates dying before reaching 28 days of age, per 1,000 live births in a given year.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 196,
+   "download": "downloads/neonatal_mortality_rate.zip",
+   "download_kb": 47,
+   "unmapped": []
+  },
+  {
+   "id": "child_stunting",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Child stunting",
+   "source": "wdi",
+   "code": "SH.STA.STNT.ZS",
+   "unit": "% of children under 5",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.2,
+    63.7
+   ],
+   "keywords": [
+    "age",
+    "aid",
+    "child",
+    "children",
+    "effectiveness",
+    "health",
+    "height",
+    "prevalence",
+    "stunting",
+    "under"
+   ],
+   "description": "Prevalence of stunting is the percentage of children under age 5 whose height for age is more than two standard deviations below the median for the international reference population ages 0-59 months. For children up to two years old height is measured by recumbent length. For older children height is measured by stature while standing. The data are based on the WHO's 2006 Child Growth Standards.",
+   "years": [
+    1983,
+    2024
+   ],
+   "default_year": 2022,
+   "places": 163,
+   "download": "downloads/child_stunting.zip",
+   "download_kb": 8,
+   "unmapped": []
+  },
+  {
+   "id": "child_wasting",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Child wasting",
+   "source": "wdi",
+   "code": "SH.STA.WAST.ZS",
+   "unit": "% of children under 5",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.3,
+    20.8
+   ],
+   "keywords": [
+    "child",
+    "children",
+    "health",
+    "height",
+    "prevalence",
+    "under",
+    "wasting",
+    "weight"
+   ],
+   "description": "Prevalence of wasting is the proportion of children under age 5 whose weight for height is more than two standard deviations below the median for the international reference population ages 0-59 months.",
+   "years": [
+    1983,
+    2024
+   ],
+   "default_year": 2022,
+   "places": 164,
+   "download": "downloads/child_wasting.zip",
+   "download_kb": 8,
+   "unmapped": []
+  },
+  {
+   "id": "overweight_children",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Overweight children",
+   "source": "wdi",
+   "code": "SH.STA.OWGH.ZS",
+   "unit": "% of children under 5",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.3,
+    20.2
+   ],
+   "keywords": [
+    "children",
+    "health",
+    "height",
+    "overweight",
+    "prevalence",
+    "under",
+    "weight"
+   ],
+   "description": "Prevalence of overweight children is the percentage of children under age 5 whose weight for height is more than two standard deviations above the median for the international reference population of the corresponding age as established by the WHO's 2006 Child Growth Standards.",
+   "years": [
+    1983,
+    2024
+   ],
+   "default_year": 2022,
+   "places": 165,
+   "download": "downloads/overweight_children.zip",
+   "download_kb": 7,
+   "unmapped": []
+  },
+  {
+   "id": "undernourishment",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Undernourishment",
+   "source": "wdi",
+   "code": "SN.ITK.DEFC.ZS",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.5,
+    49.4
+   ],
+   "keywords": [
+    "health",
+    "population",
+    "prevalence",
+    "undernourishment"
+   ],
+   "description": "Prevalence of undernourishment is the percentage of the population whose habitual food consumption is insufficient to provide the dietary energy levels that are required to maintain a normal active and healthy life. Data showing as 2.5 may signify a prevalence of undernourishment below 2.5%.",
+   "years": [
+    2001,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 168,
+   "download": "downloads/undernourishment.zip",
+   "download_kb": 18,
+   "unmapped": []
+  },
+  {
+   "id": "measles_immunisation",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Measles immunisation",
+   "source": "wdi",
+   "code": "SH.IMM.MEAS",
+   "unit": "% of children ages 12-23 months",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    10.0,
+    99.0
+   ],
+   "keywords": [
+    "children",
+    "health",
+    "immunisation",
+    "immunization",
+    "measles",
+    "months"
+   ],
+   "description": "Child immunization, measles, measures the percentage of children ages 12-23 months who received the measles vaccination before 12 months or at any time before the survey. A child is considered adequately immunized against measles after receiving one dose of vaccine.",
+   "years": [
+    1980,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 193,
+   "download": "downloads/measles_immunisation.zip",
+   "download_kb": 31,
+   "unmapped": []
+  },
+  {
+   "id": "dpt_immunisation",
+   "geo": "world",
+   "theme": "Health",
+   "title": "DPT immunisation",
+   "source": "wdi",
+   "code": "SH.IMM.IDPT",
+   "unit": "% of children ages 12-23 months",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    9.0,
+    99.0
+   ],
+   "keywords": [
+    "children",
+    "dpt",
+    "health",
+    "immunisation",
+    "immunization",
+    "months"
+   ],
+   "description": "Child immunization, DPT, measures the percentage of children ages 12-23 months who received DPT vaccinations before 12 months or at any time before the survey. A child is considered adequately immunized against diphtheria, pertussis (or whooping cough), and tetanus (DPT) after receiving three doses of vaccine.",
+   "years": [
+    1980,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 193,
+   "download": "downloads/dpt_immunisation.zip",
+   "download_kb": 32,
+   "unmapped": []
+  },
+  {
+   "id": "new_hiv_infections",
+   "geo": "world",
+   "theme": "Health",
+   "title": "New HIV infections",
+   "source": "wdi",
+   "code": "SH.HIV.INCD.ZS",
+   "unit": "per 1,000 uninfected population ages 15-49",
+   "format": ".2f",
+   "scale": "log",
+   "domain": [
+    0.01,
+    28.0
+   ],
+   "keywords": [
+    "000",
+    "health",
+    "hiv",
+    "incidence",
+    "infections",
+    "new",
+    "population",
+    "uninfected"
+   ],
+   "description": "Number of new HIV infections among uninfected populations ages 15-49 expressed per 1,000 uninfected population in the year before the period.",
+   "years": [
+    1990,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 146,
+   "download": "downloads/new_hiv_infections.zip",
+   "download_kb": 20,
+   "unmapped": []
+  },
+  {
+   "id": "hiv_prevalence",
+   "geo": "world",
+   "theme": "Health",
+   "title": "HIV prevalence",
+   "source": "wdi",
+   "code": "SH.DYN.AIDS.ZS",
+   "unit": "% of population ages 15-49",
+   "format": ".2f",
+   "scale": "log",
+   "domain": [
+    0.1,
+    23.8
+   ],
+   "keywords": [
+    "aid",
+    "effectiveness",
+    "health",
+    "hiv",
+    "population",
+    "prevalence"
+   ],
+   "description": "Prevalence of HIV refers to the percentage of people ages 15-49 who are infected with HIV.",
+   "years": [
+    1990,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 153,
+   "download": "downloads/hiv_prevalence.zip",
+   "download_kb": 18,
+   "unmapped": []
+  },
+  {
+   "id": "tuberculosis_incidence",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Tuberculosis incidence",
+   "source": "wdi",
+   "code": "SH.TBS.INCD",
+   "unit": "per 100,000 people",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    2.4,
+    1110.0
+   ],
+   "keywords": [
+    "000",
+    "100",
+    "aid",
+    "effectiveness",
+    "health",
+    "incidence",
+    "people",
+    "tuberculosis"
+   ],
+   "description": "Incidence of tuberculosis is the estimated number of new and relapse tuberculosis cases arising in a given year, expressed as the rate per 100,000 population. All forms of TB are included, including cases in people living with HIV. Estimates for all years are recalculated as new information becomes available and techniques are refined, so they may differ from those published previously.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 208,
+   "download": "downloads/tuberculosis_incidence.zip",
+   "download_kb": 25,
+   "unmapped": []
+  },
+  {
+   "id": "malaria_incidence",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Malaria incidence",
+   "source": "wdi",
+   "code": "SH.MLR.INCD.P3",
+   "unit": "per 1,000 population at risk",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    502.0
+   ],
+   "keywords": [
+    "000",
+    "health",
+    "incidence",
+    "malaria",
+    "population",
+    "risk"
+   ],
+   "description": "Incidence of malaria is the number of new cases of malaria in a year per 1,000 population at risk.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 107,
+   "download": "downloads/malaria_incidence.zip",
+   "download_kb": 16,
+   "unmapped": []
+  },
+  {
+   "id": "health_spending_pct_of_gdp",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Health spending (% of GDP)",
+   "source": "wdi",
+   "code": "SH.XPD.CHEX.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.92,
+    15.0
+   ],
+   "keywords": [
+    "expenditure",
+    "gdp",
+    "health",
+    "spending"
+   ],
+   "description": "Level of current health expenditure expressed as a percentage of GDP. Estimates of current health expenditures include healthcare goods and services consumed during each year. This indicator does not include capital health expenditures such as buildings, machinery, IT and stocks of vaccines for emergency or outbreaks.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2023,
+   "places": 193,
+   "download": "downloads/health_spending_pct_of_gdp.zip",
+   "download_kb": 42,
+   "unmapped": []
+  },
+  {
+   "id": "health_spending_per_person",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Health spending per person",
+   "source": "wdi",
+   "code": "SH.XPD.CHEX.PC.CD",
+   "unit": "current US$",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    15.2,
+    8280.0
+   ],
+   "keywords": [
+    "capita",
+    "expenditure",
+    "health",
+    "person",
+    "spending",
+    "us$"
+   ],
+   "description": "Current expenditures on health per capita in current US dollars. Estimates of current health expenditures include healthcare goods and services consumed during each year.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2023,
+   "places": 193,
+   "download": "downloads/health_spending_per_person.zip",
+   "download_kb": 47,
+   "unmapped": []
+  },
+  {
+   "id": "out_of_pocket_health_spending",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Out-of-pocket health spending",
+   "source": "wdi",
+   "code": "SH.XPD.OOPC.CH.ZS",
+   "unit": "% of current health expenditure",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.08,
+    79.0
+   ],
+   "keywords": [
+    "expenditure",
+    "health",
+    "out",
+    "pocket",
+    "spending"
+   ],
+   "description": "Share of out-of-pocket payments of total current health expenditures. Out-of-pocket payments are spending on health directly out-of-pocket by households.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2023,
+   "places": 193,
+   "download": "downloads/out_of_pocket_health_spending.zip",
+   "download_kb": 44,
+   "unmapped": []
+  },
+  {
+   "id": "doctors_per_1_000_people",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Doctors per 1,000 people",
+   "source": "wdi",
+   "code": "SH.MED.PHYS.ZS",
+   "unit": "per 1,000 people",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.02,
+    5.78
+   ],
+   "keywords": [
+    "000",
+    "doctors",
+    "health",
+    "people",
+    "physicians"
+   ],
+   "description": "Physicians include generalist and specialist medical practitioners.",
+   "years": [
+    1960,
+    2023
+   ],
+   "default_year": 2022,
+   "places": 208,
+   "download": "downloads/doctors_per_1_000_people.zip",
+   "download_kb": 30,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "nurses_and_midwives_per_1_000_people",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Nurses and midwives per 1,000 people",
+   "source": "wdi",
+   "code": "SH.MED.NUMW.P3",
+   "unit": "per 1,000 people",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.194,
+    16.0
+   ],
+   "keywords": [
+    "000",
+    "health",
+    "midwives",
+    "nurses",
+    "people"
+   ],
+   "description": "Nurses and midwives include professional nurses, professional midwives, auxiliary nurses, auxiliary midwives, enrolled nurses, enrolled midwives and other associated personnel, such as dental nurses and primary care nurses.",
+   "years": [
+    1990,
+    2023
+   ],
+   "default_year": 2022,
+   "places": 198,
+   "download": "downloads/nurses_and_midwives_per_1_000_people.zip",
+   "download_kb": 21,
+   "unmapped": []
+  },
+  {
+   "id": "hospital_beds_per_1_000_people",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Hospital beds per 1,000 people",
+   "source": "wdi",
+   "code": "SH.MED.BEDS.ZS",
+   "unit": "per 1,000 people",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.244,
+    14.2
+   ],
+   "keywords": [
+    "000",
+    "beds",
+    "health",
+    "hospital",
+    "people"
+   ],
+   "description": "Hospital beds include inpatient beds available in public, private, general, and specialized hospitals and rehabilitation centers. In most cases beds for both acute and chronic care are included.",
+   "years": [
+    1960,
+    2023
+   ],
+   "default_year": 2022,
+   "places": 201,
+   "download": "downloads/hospital_beds_per_1_000_people.zip",
+   "download_kb": 32,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "suicide_rate",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Suicide rate",
+   "source": "wdi",
+   "code": "SH.STA.SUIC.P5",
+   "unit": "per 100,000 population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.617,
+    34.9
+   ],
+   "keywords": [
+    "000",
+    "100",
+    "health",
+    "mortality",
+    "population",
+    "rate",
+    "suicide"
+   ],
+   "description": "Suicide mortality rate is the number of suicide deaths in a year per 100,000 population. Crude suicide rate (not age-adjusted).",
+   "years": [
+    2000,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 185,
+   "download": "downloads/suicide_rate.zip",
+   "download_kb": 23,
+   "unmapped": []
+  },
+  {
+   "id": "road_traffic_deaths",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Road traffic deaths",
+   "source": "wdi",
+   "code": "SH.STA.TRAF.P5",
+   "unit": "per 100,000 population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.9,
+    38.2
+   ],
+   "keywords": [
+    "000",
+    "100",
+    "caused",
+    "deaths",
+    "development",
+    "health",
+    "injury",
+    "mortality",
+    "population",
+    "road",
+    "traffic",
+    "urban"
+   ],
+   "description": "Mortality caused by road traffic injury is estimated road traffic fatal injury deaths per 100,000 population.",
+   "years": [
+    2000,
+    2019
+   ],
+   "default_year": 2019,
+   "places": 190,
+   "download": "downloads/road_traffic_deaths.zip",
+   "download_kb": 18,
+   "unmapped": []
+  },
+  {
+   "id": "smoking",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Smoking",
+   "source": "wdi",
+   "code": "SH.PRV.SMOK",
+   "unit": "% of adults",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    5.29,
+    53.4
+   ],
+   "keywords": [
+    "adults",
+    "health",
+    "prevalence",
+    "smoking",
+    "tobacco",
+    "use"
+   ],
+   "description": "The percentage of the population ages 15 years and over who currently use any tobacco product (smoked and/or smokeless tobacco) on a daily or non-daily basis. Tobacco products include cigarettes, pipes, cigars, cigarillos, waterpipes (hookah, shisha), bidis, kretek, heated tobacco products, and all forms of smokeless (oral and nasal) tobacco. Tobacco products exclude e-cigarettes (which do not contain tobacco), “e-cigars”, “e-hookahs”, JUUL and “e-pipes”.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 166,
+   "download": "downloads/smoking.zip",
+   "download_kb": 9,
+   "unmapped": []
+  },
+  {
+   "id": "alcohol_consumption",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Alcohol consumption",
+   "source": "wdi",
+   "code": "SH.ALC.PCAP.LI",
+   "unit": "litres of pure alcohol per person aged 15+",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    15.1
+   ],
+   "keywords": [
+    "age",
+    "alcohol",
+    "capita",
+    "consumption",
+    "health",
+    "liters",
+    "projected",
+    "pure",
+    "years"
+   ],
+   "description": "Total alcohol per capita consumption is defined as the total (sum of recorded and unrecorded alcohol) amount of alcohol consumed per person (15 years of age or older) over a calendar year, in litres of pure alcohol, adjusted for tourist consumption.",
+   "years": [
+    2000,
+    2020
+   ],
+   "default_year": 2020,
+   "places": 187,
+   "download": "downloads/alcohol_consumption.zip",
+   "download_kb": 20,
+   "unmapped": []
+  },
+  {
+   "id": "diabetes_prevalence",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Diabetes prevalence",
+   "source": "wdi",
+   "code": "SH.STA.DIAB.ZS",
+   "unit": "% of population ages 20 to 79",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.0,
+    25.1
+   ],
+   "keywords": [
+    "diabetes",
+    "health",
+    "population",
+    "prevalence"
+   ],
+   "description": "Diabetes prevalence refers to the percentage of people ages 20-79 who have type 1 or type 2 diabetes. It is calculated by adjusting to a standard population age-structure.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 209,
+   "download": "downloads/diabetes_prevalence.zip",
+   "download_kb": 5,
+   "unmapped": []
+  },
+  {
+   "id": "early_deaths_from_chronic_disease",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Early deaths from chronic disease",
+   "source": "wdi",
+   "code": "SH.DYN.NCOM.ZS",
+   "unit": "% chance of dying between ages 30 and 70",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    8.5,
+    41.4
+   ],
+   "keywords": [
+    "between",
+    "cancer",
+    "chronic",
+    "crd",
+    "cvd",
+    "deaths",
+    "diabetes",
+    "disease",
+    "early",
+    "exact",
+    "health",
+    "mortality"
+   ],
+   "description": "Mortality from CVD, cancer, diabetes or CRD is the percent of 30-year-old-people who would die before their 70th birthday from any of cardiovascular disease, cancer, diabetes, or chronic respiratory disease, assuming that s/he would experience current mortality rates at every age and s/he would not die from any other cause of death (e.g., injuries or HIV/AIDS).",
+   "years": [
+    2000,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 185,
+   "download": "downloads/early_deaths_from_chronic_disease.zip",
+   "download_kb": 20,
+   "unmapped": []
+  },
+  {
+   "id": "deaths_from_chronic_disease",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Deaths from chronic disease",
+   "source": "wdi",
+   "code": "SH.DTH.NCOM.ZS",
+   "unit": "% of total",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    18.1,
+    94.4
+   ],
+   "keywords": [
+    "cause",
+    "chronic",
+    "communicable",
+    "death",
+    "deaths",
+    "disease",
+    "diseases",
+    "health",
+    "non"
+   ],
+   "description": "Cause of death refers to the share of all deaths for all ages by underlying causes. Non-communicable diseases include cancer, diabetes mellitus, cardiovascular diseases, digestive diseases, skin diseases, musculoskeletal diseases, and congenital anomalies.",
+   "years": [
+    2000,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 185,
+   "download": "downloads/deaths_from_chronic_disease.zip",
+   "download_kb": 17,
+   "unmapped": []
+  },
+  {
+   "id": "deaths_from_air_pollution",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Deaths from air pollution",
+   "source": "wdi",
+   "code": "SH.STA.AIRP.P5",
+   "unit": "per 100,000 population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    8.06,
+    282.0
+   ],
+   "keywords": [
+    "000",
+    "100",
+    "age",
+    "air",
+    "ambient",
+    "attributed",
+    "deaths",
+    "environment",
+    "health",
+    "household",
+    "mortality",
+    "pollution",
+    "population",
+    "rate",
+    "standardized"
+   ],
+   "description": "Mortality rate attributed to household and ambient air pollution is the number of deaths attributable to the joint effects of household and ambient air pollution in a year per 100,000 population. The rates are age-standardized.",
+   "years": [
+    2019,
+    2019
+   ],
+   "default_year": 2019,
+   "places": 183,
+   "download": "downloads/deaths_from_air_pollution.zip",
+   "download_kb": 4,
+   "unmapped": []
+  },
+  {
+   "id": "births_attended_by_skilled_staff",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Births attended by skilled staff",
+   "source": "wdi",
+   "code": "SH.STA.BRTC.ZS",
+   "unit": "% of total",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    16.6,
+    100.0
+   ],
+   "keywords": [
+    "attended",
+    "births",
+    "gender",
+    "health",
+    "skilled",
+    "staff"
+   ],
+   "description": "Births attended by skilled health staff are the percentage of deliveries attended by personnel trained to give the necessary supervision, care, and advice to women during pregnancy, labor, and the postpartum period; to conduct deliveries on their own; and to care for newborns.",
+   "years": [
+    1980,
+    2022
+   ],
+   "default_year": 2019,
+   "places": 206,
+   "download": "downloads/births_attended_by_skilled_staff.zip",
+   "download_kb": 15,
+   "unmapped": []
+  },
+  {
+   "id": "basic_sanitation",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Basic sanitation",
+   "source": "wdi",
+   "code": "SH.STA.BASS.ZS",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    8.19,
+    100.0
+   ],
+   "keywords": [
+    "basic",
+    "environment",
+    "health",
+    "least",
+    "people",
+    "population",
+    "sanitation",
+    "services",
+    "using"
+   ],
+   "description": "The percentage of people using at least basic sanitation services, that is, improved sanitation facilities that are not shared with other households. This indicator encompasses both people using basic sanitation services as well as those using safely managed sanitation services. Improved sanitation facilities include flush/pour flush to piped sewer systems, septic tanks or pit latrines; ventilated improved pit latrines, composting toilets or pit latrines with slabs.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 214,
+   "download": "downloads/basic_sanitation.zip",
+   "download_kb": 60,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "safely_managed_sanitation",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Safely managed sanitation",
+   "source": "wdi",
+   "code": "SH.STA.SMSS.ZS",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    4.44,
+    100.0
+   ],
+   "keywords": [
+    "environment",
+    "health",
+    "managed",
+    "people",
+    "population",
+    "safely",
+    "sanitation",
+    "services",
+    "using"
+   ],
+   "description": "The percentage of people using improved sanitation facilities that are not shared with other households and where excreta are safely disposed of in situ or transported and treated offsite. Improved sanitation facilities include flush/pour flush to piped sewer systems, septic tanks or pit latrines: ventilated improved pit latrines, composting toilets or pit latrines with slabs.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 146,
+   "download": "downloads/safely_managed_sanitation.zip",
+   "download_kb": 43,
+   "unmapped": []
+  },
+  {
+   "id": "basic_drinking_water",
+   "geo": "world",
+   "theme": "Health",
+   "title": "Basic drinking water",
+   "source": "wdi",
+   "code": "SH.H2O.BASW.ZS",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    35.3,
+    100.0
+   ],
+   "keywords": [
+    "basic",
+    "drinking",
+    "environment",
+    "health",
+    "least",
+    "people",
+    "population",
+    "services",
+    "using",
+    "water"
+   ],
+   "description": "The percentage of people using at least basic water services. This indicator encompasses both people using basic water services as well as those using safely managed water services. Basic drinking water services is defined as drinking water from an improved source, provided collection time is not more than 30 minutes for a round trip. Improved water sources include piped water, boreholes or tubewells, protected dug wells, protected springs, and packaged or delivered water.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 214,
+   "download": "downloads/basic_drinking_water.zip",
+   "download_kb": 58,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "pre_primary_enrolment",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Pre-primary enrolment",
+   "source": "wdi",
+   "code": "SE.PRE.ENRR",
+   "unit": "% gross",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.278,
+    118.0
+   ],
+   "keywords": [
+    "education",
+    "enrollment",
+    "enrolment",
+    "gross",
+    "pre",
+    "preprimary",
+    "primary",
+    "school"
+   ],
+   "description": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Preprimary education refers to programs at the initial stage of organized instruction, designed primarily to introduce very young children to a school-type environment and to provide a bridge between home and school.",
+   "years": [
+    1970,
+    2022
+   ],
+   "default_year": 2020,
+   "places": 207,
+   "download": "downloads/pre_primary_enrolment.zip",
+   "download_kb": 72,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "primary_enrolment_gross",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Primary enrolment (gross)",
+   "source": "wdi",
+   "code": "SE.PRM.ENRR",
+   "unit": "% gross",
+   "format": ",.0f",
+   "scale": "linear",
+   "domain": [
+    23.0,
+    140.0
+   ],
+   "keywords": [
+    "education",
+    "enrollment",
+    "enrolment",
+    "gross",
+    "primary",
+    "school"
+   ],
+   "description": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Primary education provides children with basic reading, writing, and mathematics skills along with an elementary understanding of such subjects as history, geography, natural science, social science, art, and music.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2024,
+   "places": 209,
+   "download": "downloads/primary_enrolment_gross.zip",
+   "download_kb": 85,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "primary_enrolment_net",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Primary enrolment (net)",
+   "source": "wdi",
+   "code": "SE.PRM.NENR",
+   "unit": "% net",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    23.5,
+    99.9
+   ],
+   "keywords": [
+    "education",
+    "enrollment",
+    "enrolment",
+    "net",
+    "primary",
+    "school"
+   ],
+   "description": "Net enrollment rate is the ratio of children of official school age who are enrolled in school to the population of the corresponding official school age. Primary education provides children with basic reading, writing, and mathematics skills along with an elementary understanding of such subjects as history, geography, natural science, social science, art, and music.",
+   "years": [
+    1970,
+    2019
+   ],
+   "default_year": 2018,
+   "places": 197,
+   "download": "downloads/primary_enrolment_net.zip",
+   "download_kb": 34,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "secondary_enrolment",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Secondary enrolment",
+   "source": "wdi",
+   "code": "SE.SEC.ENRR",
+   "unit": "% gross",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    3.03,
+    142.0
+   ],
+   "keywords": [
+    "education",
+    "enrollment",
+    "enrolment",
+    "gross",
+    "school",
+    "secondary"
+   ],
+   "description": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Secondary education completes the provision of basic education that began at the primary level, and aims at laying the foundations for lifelong learning and human development, by offering more subject- or skill-oriented instruction using more specialized teachers.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2024,
+   "places": 208,
+   "download": "downloads/secondary_enrolment.zip",
+   "download_kb": 74,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "tertiary_enrolment",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Tertiary enrolment",
+   "source": "wdi",
+   "code": "SE.TER.ENRR",
+   "unit": "% gross",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.152,
+    103.0
+   ],
+   "keywords": [
+    "education",
+    "enrollment",
+    "enrolment",
+    "gross",
+    "school",
+    "tertiary"
+   ],
+   "description": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Tertiary education, whether or not to an advanced research qualification, normally requires, as a minimum condition of admission, the successful completion of education at the secondary level.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2024,
+   "places": 203,
+   "download": "downloads/tertiary_enrolment.zip",
+   "download_kb": 66,
+   "unmapped": []
+  },
+  {
+   "id": "primary_completion_rate",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Primary completion rate",
+   "source": "wdi",
+   "code": "SE.PRM.CMPT.ZS",
+   "unit": "% of relevant age group",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    10.8,
+    119.0
+   ],
+   "keywords": [
+    "age",
+    "aid",
+    "change",
+    "climate",
+    "completion",
+    "education",
+    "effectiveness",
+    "group",
+    "primary",
+    "rate",
+    "relevant"
+   ],
+   "description": "Primary completion rate, or gross intake ratio to the last grade of primary education, is the number of new entrants (enrollments minus repeaters) in the last grade of primary education, regardless of age, divided by the population at the entrance age for the last grade of primary education. Data limitations preclude adjusting for students who drop out during the final year of primary education.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2024,
+   "places": 198,
+   "download": "downloads/primary_completion_rate.zip",
+   "download_kb": 60,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "lower_secondary_completion_rate",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Lower secondary completion rate",
+   "source": "wdi",
+   "code": "SE.SEC.CMPT.LO.ZS",
+   "unit": "% of relevant age group",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.59,
+    118.0
+   ],
+   "keywords": [
+    "age",
+    "completion",
+    "education",
+    "group",
+    "lower",
+    "rate",
+    "relevant",
+    "secondary"
+   ],
+   "description": "Lower secondary education completion rate is measured as the gross intake ratio to the last grade of lower secondary education (general and pre-vocational). It is calculated as the number of new entrants in the last grade of lower secondary education, regardless of age, divided by the population at the entrance age for the last grade of lower secondary education.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2024,
+   "places": 197,
+   "download": "downloads/lower_secondary_completion_rate.zip",
+   "download_kb": 52,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "children_out_of_primary_school",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Children out of primary school",
+   "source": "wdi",
+   "code": "SE.PRM.UNER.ZS",
+   "unit": "% of primary school age",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.111,
+    76.9
+   ],
+   "keywords": [
+    "age",
+    "children",
+    "education",
+    "out",
+    "primary",
+    "school"
+   ],
+   "description": "Children out of school are the percentage of primary-school-age children who are not enrolled in primary or secondary school. Children in the official primary age group that are in preprimary education should be considered out of school.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2024,
+   "places": 205,
+   "download": "downloads/children_out_of_primary_school.zip",
+   "download_kb": 58,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "adult_literacy",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Adult literacy",
+   "source": "wdi",
+   "code": "SE.ADT.LITR.ZS",
+   "unit": "% of people ages 15 and above",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    20.6,
+    100.0
+   ],
+   "keywords": [
+    "above",
+    "adult",
+    "education",
+    "literacy",
+    "people",
+    "rate"
+   ],
+   "description": "Adult literacy rate is the percentage of people ages 15 and above who can both read and write with understanding a short simple statement about their everyday life.",
+   "years": [
+    1970,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 170,
+   "download": "downloads/adult_literacy.zip",
+   "download_kb": 11,
+   "unmapped": []
+  },
+  {
+   "id": "youth_literacy",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Youth literacy",
+   "source": "wdi",
+   "code": "SE.ADT.1524.LT.ZS",
+   "unit": "% of people ages 15-24",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    30.9,
+    100.0
+   ],
+   "keywords": [
+    "education",
+    "literacy",
+    "people",
+    "rate",
+    "youth"
+   ],
+   "description": "Youth literacy rate is the percentage of people ages 15-24 who can both read and write with understanding a short simple statement about their everyday life.",
+   "years": [
+    1970,
+    2024
+   ],
+   "default_year": 2023,
+   "places": 172,
+   "download": "downloads/youth_literacy.zip",
+   "download_kb": 11,
+   "unmapped": []
+  },
+  {
+   "id": "learning_poverty",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Learning poverty",
+   "source": "wdi",
+   "code": "SE.LPV.PRIM",
+   "unit": "% of Total",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.79,
+    97.6
+   ],
+   "keywords": [
+    "adjusted",
+    "age",
+    "below",
+    "children",
+    "education",
+    "end",
+    "learning",
+    "minimum",
+    "out",
+    "outcomes",
+    "poverty",
+    "primary",
+    "proficiency",
+    "reading",
+    "school",
+    "share"
+   ],
+   "description": "The share of 10-year-olds who cannot read and understand a short passage of age-appropriate material—in other words, those who are below the “minimum proficiency” threshold for reading. This measure is defined as the union of two deprivations: 1) schooling deprivation and 2) learning deprivation. A child is considered schooling-deprived (SD) if he or she is of primary school age and out-of-school.",
+   "years": [
+    2001,
+    2023
+   ],
+   "default_year": 2021,
+   "places": 125,
+   "download": "downloads/learning_poverty.zip",
+   "download_kb": 7,
+   "unmapped": []
+  },
+  {
+   "id": "adults_with_a_bachelor_s_degree",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Adults with a bachelor's degree",
+   "source": "wdi",
+   "code": "SE.TER.CUAT.BA.ZS",
+   "unit": "% of total population ages 25+",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.739,
+    41.3
+   ],
+   "keywords": [
+    "adults",
+    "attainment",
+    "bachelor",
+    "cumulative",
+    "degree",
+    "education",
+    "educational",
+    "equivalent",
+    "gender",
+    "least",
+    "population"
+   ],
+   "description": "The percentage of population ages 25 and over that attained or completed Bachelor's or equivalent.",
+   "years": [
+    1970,
+    2024
+   ],
+   "default_year": 2023,
+   "places": 188,
+   "download": "downloads/adults_with_a_bachelor_s_degree.zip",
+   "download_kb": 20,
+   "unmapped": []
+  },
+  {
+   "id": "education_spending",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Education spending",
+   "source": "wdi",
+   "code": "SE.XPD.TOTL.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.942,
+    10.7
+   ],
+   "keywords": [
+    "education",
+    "expenditure",
+    "gdp",
+    "government",
+    "spending"
+   ],
+   "description": "General government expenditure on education (current, capital, and transfers) is expressed as a percentage of GDP. It includes expenditure funded by transfers from international sources to government. General government usually refers to local, regional and central governments.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2023,
+   "places": 203,
+   "download": "downloads/education_spending.zip",
+   "download_kb": 61,
+   "unmapped": []
+  },
+  {
+   "id": "pupils_per_teacher_primary",
+   "geo": "world",
+   "theme": "Education",
+   "title": "Pupils per teacher (primary)",
+   "source": "wdi",
+   "code": "SE.PRM.ENRL.TC.ZS",
+   "unit": "pupils per teacher",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    8.88,
+    67.1
+   ],
+   "keywords": [
+    "education",
+    "primary",
+    "pupil",
+    "pupils",
+    "ratio",
+    "teacher"
+   ],
+   "description": "Primary school pupil-teacher ratio is the average number of pupils per teacher in primary school.",
+   "years": [
+    1970,
+    2019
+   ],
+   "default_year": 2018,
+   "places": 206,
+   "download": "downloads/pupils_per_teacher_primary.zip",
+   "download_kb": 46,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "school_enrolment_gender_parity",
+   "geo": "world",
+   "theme": "Education",
+   "title": "School enrolment gender parity",
+   "source": "wdi",
+   "code": "SE.ENR.PRSC.FM.ZS",
+   "unit": "GPI",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    0.424,
+    1.15
+   ],
+   "keywords": [
+    "aid",
+    "change",
+    "climate",
+    "development",
+    "education",
+    "effectiveness",
+    "enrollment",
+    "enrolment",
+    "gender",
+    "gpi",
+    "gross",
+    "index",
+    "parity",
+    "primary",
+    "school",
+    "secondary",
+    "social"
+   ],
+   "description": "Gender parity index for gross enrollment ratio in primary and secondary education is the ratio of girls to boys enrolled at primary and secondary levels in public and private schools.",
+   "years": [
+    1970,
+    2022
+   ],
+   "default_year": 2020,
+   "places": 204,
+   "download": "downloads/school_enrolment_gender_parity.zip",
+   "download_kb": 65,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "gdp",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "GDP",
+   "source": "wdi",
+   "code": "NY.GDP.MKTP.CD",
+   "unit": "current US$",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    70000000.0,
+    3480000000000.0
+   ],
+   "keywords": [
+    "economy",
+    "gdp",
+    "growth",
+    "us$"
+   ],
+   "description": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 214,
+   "download": "downloads/gdp.zip",
+   "download_kb": 139,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "gdp_per_capita_in_us_dollars",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "GDP per capita in US dollars",
+   "source": "wdi",
+   "code": "NY.GDP.PCAP.CD",
+   "unit": "current US$",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    122.0,
+    90600.0
+   ],
+   "keywords": [
+    "capita",
+    "dollars",
+    "economy",
+    "gdp",
+    "growth",
+    "us$"
+   ],
+   "description": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. The core indicator has been divided by the general population to achieve a per capita estimate.This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 214,
+   "download": "downloads/gdp_per_capita_in_us_dollars.zip",
+   "download_kb": 146,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "gdp_growth",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "GDP growth",
+   "source": "wdi",
+   "code": "NY.GDP.MKTP.KD.ZG",
+   "unit": "% a year",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    -15.4,
+    22.0
+   ],
+   "keywords": [
+    "annual",
+    "economy",
+    "gdp",
+    "growth"
+   ],
+   "description": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+   "years": [
+    1961,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 214,
+   "download": "downloads/gdp_growth.zip",
+   "download_kb": 138,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "gdp_per_capita_growth",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "GDP per capita growth",
+   "source": "wdi",
+   "code": "NY.GDP.PCAP.KD.ZG",
+   "unit": "% a year",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    -16.5,
+    18.8
+   ],
+   "keywords": [
+    "annual",
+    "capita",
+    "economy",
+    "gdp",
+    "growth"
+   ],
+   "description": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. The core indicator has been divided by the general population to achieve a per capita estimate.This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+   "years": [
+    1961,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 214,
+   "download": "downloads/gdp_per_capita_growth.zip",
+   "download_kb": 139,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "inflation",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Inflation",
+   "source": "wdi",
+   "code": "FP.CPI.TOTL.ZG",
+   "unit": "% a year",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    -2.87,
+    198.0
+   ],
+   "keywords": [
+    "annual",
+    "consumer",
+    "economy",
+    "financial",
+    "growth",
+    "inflation",
+    "prices",
+    "sector"
+   ],
+   "description": "Inflation as measured by the consumer price index reflects the annual percentage change in the cost to the average consumer of acquiring a basket of goods and services that may be fixed or changed at specified intervals, such as yearly.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 193,
+   "download": "downloads/inflation.zip",
+   "download_kb": 111,
+   "unmapped": []
+  },
+  {
+   "id": "agriculture_s_share_of_gdp",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Agriculture's share of GDP",
+   "source": "wdi",
+   "code": "NV.AGR.TOTL.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0379,
+    60.1
+   ],
+   "keywords": [
+    "added",
+    "agriculture",
+    "change",
+    "climate",
+    "development",
+    "economy",
+    "fishing",
+    "forestry",
+    "gdp",
+    "growth",
+    "rural",
+    "share",
+    "value"
+   ],
+   "description": "Agriculture, forestry, and fishing corresponds to ISIC (Rev. 4) divisions 01-03 and includes the exploitation of vegetal and animal natural resources, comprising the activities of growing of crops, raising and breeding of animals, harvesting of timber and other plants, animals or animal products from a farm or their natural habitats.Value added is the contribution to the economy by a producer or an industry or an institutional sector, which is estimated by the total value of output produced and deducting the total…",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 206,
+   "download": "downloads/agriculture_s_share_of_gdp.zip",
+   "download_kb": 110,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "manufacturing_s_share_of_gdp",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Manufacturing's share of GDP",
+   "source": "wdi",
+   "code": "NV.IND.MANF.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.445,
+    34.4
+   ],
+   "keywords": [
+    "added",
+    "economy",
+    "gdp",
+    "growth",
+    "manufacturing",
+    "share",
+    "value"
+   ],
+   "description": "Manufacturing includes industries classified in ISIC (Rev. 3) major division C and is defined as the physical or chemical transformation of materials or components into new products. Value added is the contribution to the economy by a producer or an industry or an institutional sector, which is estimated by the total value of output produced and deducting the total value of intermediate consumption of goods and services used to produce that output.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 204,
+   "download": "downloads/manufacturing_s_share_of_gdp.zip",
+   "download_kb": 99,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "services_share_of_gdp",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Services' share of GDP",
+   "source": "wdi",
+   "code": "NV.SRV.TOTL.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    18.4,
+    87.8
+   ],
+   "keywords": [
+    "added",
+    "economy",
+    "gdp",
+    "growth",
+    "services",
+    "share",
+    "value"
+   ],
+   "description": "Services industries correspond to ISIC (Rev. 4) divisions 45-99 and includes wholesale and retail trade, repair of motor vehicles, hotels and restaurants, transport, storage and communication, financial intermediation, real estate, renting and business activities, public administration and defence, compulsory social security, education, health and social work, other community, social and personal service activities, private households with employed persons, and extra-territorial organizations and bodies.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 205,
+   "download": "downloads/services_share_of_gdp.zip",
+   "download_kb": 103,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "investment",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Investment",
+   "source": "wdi",
+   "code": "NE.GDI.TOTL.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.15,
+    48.3
+   ],
+   "keywords": [
+    "capital",
+    "economy",
+    "formation",
+    "gdp",
+    "gross",
+    "growth",
+    "investment"
+   ],
+   "description": "Gross capital formation includes acquisitions less disposals of produced assets for purposes of fixed capital formation, inventories or valuables. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/investment.zip",
+   "download_kb": 103,
+   "unmapped": []
+  },
+  {
+   "id": "savings",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Savings",
+   "source": "wdi",
+   "code": "NY.GNS.ICTR.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    -6.76,
+    58.9
+   ],
+   "keywords": [
+    "economy",
+    "gdp",
+    "gross",
+    "growth",
+    "savings"
+   ],
+   "description": "Savings is an amount that represents the part of disposable income (adjusted for the change in pension entitlements) that is not spent on final consumption. Gross savings are calculated as gross national income less total consumption, plus net transfers. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 180,
+   "download": "downloads/savings.zip",
+   "download_kb": 79,
+   "unmapped": []
+  },
+  {
+   "id": "tax_revenue",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Tax revenue",
+   "source": "wdi",
+   "code": "GC.TAX.TOTL.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.62,
+    34.2
+   ],
+   "keywords": [
+    "economy",
+    "gdp",
+    "public",
+    "revenue",
+    "sector",
+    "tax"
+   ],
+   "description": "Taxes are compulsory, unrequited payments, in cash or in kind, made by institutional units to government units. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "years": [
+    1972,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 161,
+   "download": "downloads/tax_revenue.zip",
+   "download_kb": 57,
+   "unmapped": []
+  },
+  {
+   "id": "government_debt",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Government debt",
+   "source": "wdi",
+   "code": "GC.DOD.TOTL.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    5.29,
+    170.0
+   ],
+   "keywords": [
+    "central",
+    "debt",
+    "economy",
+    "gdp",
+    "government",
+    "growth",
+    "public",
+    "sector"
+   ],
+   "description": "Debt is the entire stock of direct government fixed-term contractual obligations to others outstanding on a particular date. It includes domestic and foreign liabilities such as currency and money deposits, securities other than shares, and loans. It is the gross amount of government liabilities reduced by the amount of equity and financial derivatives held by the government. Because debt is a stock rather than a flow, it is measured as of a given date, usually the last day of the fiscal year.",
+   "years": [
+    1970,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 109,
+   "download": "downloads/government_debt.zip",
+   "download_kb": 23,
+   "unmapped": []
+  },
+  {
+   "id": "credit_to_the_private_sector",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Credit to the private sector",
+   "source": "wdi",
+   "code": "FS.AST.PRVT.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    2.78,
+    183.0
+   ],
+   "keywords": [
+    "credit",
+    "domestic",
+    "economy",
+    "financial",
+    "gdp",
+    "private",
+    "sector"
+   ],
+   "description": "Domestic credit to private sector refers to financial resources provided to the private sector by financial corporations, such as through loans, purchases of nonequity securities, and trade credits and other accounts receivable, that establish a claim for repayment. For some countries these claims include credit to public enterprises.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 186,
+   "download": "downloads/credit_to_the_private_sector.zip",
+   "download_kb": 94,
+   "unmapped": []
+  },
+  {
+   "id": "natural_resource_rents",
+   "geo": "world",
+   "theme": "Economy",
+   "title": "Natural resource rents",
+   "source": "wdi",
+   "code": "NY.GDP.TOTL.RT.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    51.8
+   ],
+   "keywords": [
+    "economy",
+    "energy",
+    "environment",
+    "gdp",
+    "mining",
+    "natural",
+    "rents",
+    "resource",
+    "resources"
+   ],
+   "description": "Total natural resources rents are the sum of oil rents, natural gas rents, coal rents (hard and soft), mineral rents, and forest rents.",
+   "years": [
+    1970,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 214,
+   "download": "downloads/natural_resource_rents.zip",
+   "download_kb": 107,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "poverty_at_usd_4_20_a_day",
+   "geo": "world",
+   "theme": "Poverty and inequality",
+   "title": "Poverty at $4.20 a day",
+   "source": "wdi",
+   "code": "SI.POV.LMIC",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    92.2
+   ],
+   "keywords": [
+    "2021",
+    "day",
+    "headcount",
+    "inequality",
+    "population",
+    "poverty",
+    "poverty and inequality",
+    "ppp",
+    "ratio"
+   ],
+   "description": "Poverty headcount ratio at $4.20 a day is the percentage of the population living on less than $4.20 a day at 2021 international prices.",
+   "years": [
+    1963,
+    2025
+   ],
+   "default_year": 2023,
+   "places": 171,
+   "download": "downloads/poverty_at_usd_4_20_a_day.zip",
+   "download_kb": 13,
+   "unmapped": []
+  },
+  {
+   "id": "poverty_at_usd_8_30_a_day",
+   "geo": "world",
+   "theme": "Poverty and inequality",
+   "title": "Poverty at $8.30 a day",
+   "source": "wdi",
+   "code": "SI.POV.UMIC",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.1,
+    98.5
+   ],
+   "keywords": [
+    "2021",
+    "day",
+    "headcount",
+    "inequality",
+    "population",
+    "poverty",
+    "poverty and inequality",
+    "ppp",
+    "ratio"
+   ],
+   "description": "Poverty headcount ratio at $8.30 a day is the percentage of the population living on less than $8.30 a day at 2021 international prices.",
+   "years": [
+    1963,
+    2025
+   ],
+   "default_year": 2023,
+   "places": 171,
+   "download": "downloads/poverty_at_usd_8_30_a_day.zip",
+   "download_kb": 14,
+   "unmapped": []
+  },
+  {
+   "id": "poverty_at_national_poverty_lines",
+   "geo": "world",
+   "theme": "Poverty and inequality",
+   "title": "Poverty at national poverty lines",
+   "source": "wdi",
+   "code": "SI.POV.NAHC",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    4.38,
+    65.0
+   ],
+   "keywords": [
+    "headcount",
+    "inequality",
+    "lines",
+    "national",
+    "population",
+    "poverty",
+    "poverty and inequality",
+    "ratio"
+   ],
+   "description": "National poverty headcount ratio is the percentage of the population living below the national poverty line(s). National estimates are based on population-weighted subgroup estimates from household surveys. For economies for which the data are from EU-SILC, the reported year is the income reference year, which is the year before the survey year.",
+   "years": [
+    1985,
+    2025
+   ],
+   "default_year": 2023,
+   "places": 161,
+   "download": "downloads/poverty_at_national_poverty_lines.zip",
+   "download_kb": 8,
+   "unmapped": []
+  },
+  {
+   "id": "income_share_of_the_richest_10_pct",
+   "geo": "world",
+   "theme": "Poverty and inequality",
+   "title": "Income share of the richest 10%",
+   "source": "wdi",
+   "code": "SI.DST.10TH.10",
+   "unit": "%",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    20.1,
+    47.4
+   ],
+   "keywords": [
+    "10%",
+    "held",
+    "highest",
+    "income",
+    "inequality",
+    "poverty",
+    "poverty and inequality",
+    "richest",
+    "share"
+   ],
+   "description": "Percentage share of income or consumption is the share that accrues to subgroups of population indicated by deciles or quintiles.",
+   "years": [
+    1963,
+    2025
+   ],
+   "default_year": 2023,
+   "places": 171,
+   "download": "downloads/income_share_of_the_richest_10_pct.zip",
+   "download_kb": 13,
+   "unmapped": []
+  },
+  {
+   "id": "income_share_of_the_poorest_20_pct",
+   "geo": "world",
+   "theme": "Poverty and inequality",
+   "title": "Income share of the poorest 20%",
+   "source": "wdi",
+   "code": "SI.DST.FRST.20",
+   "unit": "%",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.2,
+    10.3
+   ],
+   "keywords": [
+    "20%",
+    "aid",
+    "effectiveness",
+    "held",
+    "income",
+    "inequality",
+    "lowest",
+    "poorest",
+    "poverty",
+    "poverty and inequality",
+    "share"
+   ],
+   "description": "Percentage share of income or consumption is the share that accrues to subgroups of population indicated by deciles or quintiles. Percentage shares by quintile may not sum to 100 because of rounding.",
+   "years": [
+    1963,
+    2025
+   ],
+   "default_year": 2023,
+   "places": 171,
+   "download": "downloads/income_share_of_the_poorest_20_pct.zip",
+   "download_kb": 12,
+   "unmapped": []
+  },
+  {
+   "id": "adults_with_a_bank_or_mobile_money_account",
+   "geo": "world",
+   "theme": "Poverty and inequality",
+   "title": "Adults with a bank or mobile money account",
+   "source": "wdi",
+   "code": "FX.OWN.TOTL.ZS",
+   "unit": "% of population ages 15+",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    3.7,
+    99.9
+   ],
+   "keywords": [
+    "account",
+    "adults",
+    "bank",
+    "financial",
+    "inequality",
+    "institution",
+    "mobile",
+    "money",
+    "ownership",
+    "population",
+    "poverty",
+    "poverty and inequality",
+    "provider",
+    "sector",
+    "service"
+   ],
+   "description": "Account denotes the percentage of respondents who report having an account (by themselves or together with someone else) at a bank or another type of financial institution or report personally using a mobile money service in the past 12 months (% age 15+).",
+   "years": [
+    2011,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 161,
+   "download": "downloads/adults_with_a_bank_or_mobile_money_account.zip",
+   "download_kb": 11,
+   "unmapped": []
+  },
+  {
+   "id": "unemployment",
+   "geo": "world",
+   "theme": "Work",
+   "title": "Unemployment",
+   "source": "wdi",
+   "code": "SL.UEM.TOTL.ZS",
+   "unit": "% of total labor force",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.611,
+    27.7
+   ],
+   "keywords": [
+    "education",
+    "force",
+    "ilo",
+    "labor",
+    "protection",
+    "social",
+    "unemployment",
+    "work"
+   ],
+   "description": "Unemployment refers to the share of the labor force that is without work but available for and seeking employment.",
+   "years": [
+    1991,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/unemployment.zip",
+   "download_kb": 38,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "youth_unemployment",
+   "geo": "world",
+   "theme": "Work",
+   "title": "Youth unemployment",
+   "source": "wdi",
+   "code": "SL.UEM.1524.ZS",
+   "unit": "% of total labor force ages 15-24",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.991,
+    57.9
+   ],
+   "keywords": [
+    "force",
+    "ilo",
+    "labor",
+    "protection",
+    "social",
+    "unemployment",
+    "work",
+    "youth"
+   ],
+   "description": "Youth unemployment refers to the share of the labor force ages 15-24 without work but available for and seeking employment.",
+   "years": [
+    1991,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/youth_unemployment.zip",
+   "download_kb": 40,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "labour_force_participation",
+   "geo": "world",
+   "theme": "Work",
+   "title": "Labour force participation",
+   "source": "wdi",
+   "code": "SL.TLF.CACT.ZS",
+   "unit": "% of total population ages 15+",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    33.7,
+    86.1
+   ],
+   "keywords": [
+    "force",
+    "ilo",
+    "labor",
+    "labour",
+    "participation",
+    "population",
+    "protection",
+    "rate",
+    "social",
+    "work"
+   ],
+   "description": "Labor force participation rate is the proportion of the population ages 15 and older that is economically active: all people who supply labor for the production of goods and services during a specified period.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/labour_force_participation.zip",
+   "download_kb": 41,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "women_s_labour_force_participation",
+   "geo": "world",
+   "theme": "Work",
+   "title": "Women's labour force participation",
+   "source": "wdi",
+   "code": "SL.TLF.CACT.FE.ZS",
+   "unit": "% of female population ages 15+",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    11.5,
+    83.8
+   ],
+   "keywords": [
+    "development",
+    "female",
+    "force",
+    "gender",
+    "ilo",
+    "labor",
+    "labour",
+    "participation",
+    "population",
+    "protection",
+    "rate",
+    "social",
+    "women",
+    "work"
+   ],
+   "description": "The labor force participation rate is the labor force as a percent of the population ages 15 and older. The labor force is the sum of all persons of working age who are employed and those who are unemployed.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/women_s_labour_force_participation.zip",
+   "download_kb": 42,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "jobs_in_agriculture",
+   "geo": "world",
+   "theme": "Work",
+   "title": "Jobs in agriculture",
+   "source": "wdi",
+   "code": "SL.AGR.EMPL.ZS",
+   "unit": "% of total employment",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.387,
+    82.3
+   ],
+   "keywords": [
+    "agriculture",
+    "development",
+    "employment",
+    "ilo",
+    "jobs",
+    "labor",
+    "protection",
+    "rural",
+    "social",
+    "work"
+   ],
+   "description": "Employment is defined as persons of working age who were engaged in any activity to produce goods or provide services for pay or profit, whether at work during the reference period or not at work due to temporary absence from a job, or to working-time arrangement. The agriculture sector consists of activities in agriculture, hunting, forestry and fishing, in accordance with division 1 (ISIC 2) or categories A-B (ISIC 3) or category A (ISIC 4).",
+   "years": [
+    1991,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/jobs_in_agriculture.zip",
+   "download_kb": 80,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "jobs_in_industry",
+   "geo": "world",
+   "theme": "Work",
+   "title": "Jobs in industry",
+   "source": "wdi",
+   "code": "SL.IND.EMPL.ZS",
+   "unit": "% of total employment",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.59,
+    39.8
+   ],
+   "keywords": [
+    "employment",
+    "ilo",
+    "industry",
+    "jobs",
+    "labor",
+    "protection",
+    "social",
+    "work"
+   ],
+   "description": "Employment is defined as persons of working age who were engaged in any activity to produce goods or provide services for pay or profit, whether at work during the reference period or not at work due to temporary absence from a job, or to working-time arrangement. The industry sector consists of mining and quarrying, manufacturing, construction, and public utilities (electricity, gas, and water), in accordance with divisions 2-5 (ISIC 2) or categories C-F (ISIC 3) or categories B-F (ISIC 4).",
+   "years": [
+    1991,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/jobs_in_industry.zip",
+   "download_kb": 79,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "jobs_in_services",
+   "geo": "world",
+   "theme": "Work",
+   "title": "Jobs in services",
+   "source": "wdi",
+   "code": "SL.SRV.EMPL.ZS",
+   "unit": "% of total employment",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    12.9,
+    85.9
+   ],
+   "keywords": [
+    "employment",
+    "ilo",
+    "jobs",
+    "labor",
+    "protection",
+    "services",
+    "social",
+    "work"
+   ],
+   "description": "Employment is defined as persons of working age who were engaged in any activity to produce goods or provide services for pay or profit, whether at work during the reference period or not at work due to temporary absence from a job, or to working-time arrangement.",
+   "years": [
+    1991,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/jobs_in_services.zip",
+   "download_kb": 79,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "vulnerable_employment",
+   "geo": "world",
+   "theme": "Work",
+   "title": "Vulnerable employment",
+   "source": "wdi",
+   "code": "SL.EMP.VULN.ZS",
+   "unit": "% of total employment",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.912,
+    90.5
+   ],
+   "keywords": [
+    "aid",
+    "effectiveness",
+    "employment",
+    "ilo",
+    "labor",
+    "protection",
+    "social",
+    "vulnerable",
+    "work"
+   ],
+   "description": "Vulnerable employment is contributing family workers and own-account workers as a percentage of total employment.",
+   "years": [
+    1991,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/vulnerable_employment.zip",
+   "download_kb": 79,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "trade_pct_of_gdp",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Trade (% of GDP)",
+   "source": "wdi",
+   "code": "NE.TRD.GNFS.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    11.3,
+    319.0
+   ],
+   "keywords": [
+    "aid",
+    "economy",
+    "gdp",
+    "global",
+    "growth",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Trade is the sum of exports and imports of goods and services. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 194,
+   "download": "downloads/trade_pct_of_gdp.zip",
+   "download_kb": 109,
+   "unmapped": []
+  },
+  {
+   "id": "exports_pct_of_gdp",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Exports (% of GDP)",
+   "source": "wdi",
+   "code": "NE.EXP.GNFS.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    4.02,
+    167.0
+   ],
+   "keywords": [
+    "aid",
+    "economy",
+    "exports",
+    "gdp",
+    "global",
+    "goods",
+    "growth",
+    "services",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Exports of goods includes changes in the economic ownership of goods from residents of the compiling economy to non-residents, irrespective of physical movement of goods across national borders. Exports of services includes services provided by residents to non-residents. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 194,
+   "download": "downloads/exports_pct_of_gdp.zip",
+   "download_kb": 109,
+   "unmapped": []
+  },
+  {
+   "id": "imports_pct_of_gdp",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Imports (% of GDP)",
+   "source": "wdi",
+   "code": "NE.IMP.GNFS.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    5.85,
+    151.0
+   ],
+   "keywords": [
+    "aid",
+    "economy",
+    "gdp",
+    "global",
+    "goods",
+    "growth",
+    "imports",
+    "services",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Imports of goods includes change in the economic ownership of goods from non-residents to residents of the compiling economy, irrespective of physical movement of goods across national borders. Imports of services includes services provided by non-residents to residents. This indicator is expressed as a percentage of Gross Domestic Product (GDP) which is the total income earned through the production of goods and services in an economic territory during an accounting period.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 194,
+   "download": "downloads/imports_pct_of_gdp.zip",
+   "download_kb": 109,
+   "unmapped": []
+  },
+  {
+   "id": "current_account_balance",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Current account balance",
+   "source": "wdi",
+   "code": "BN.CAB.XOKA.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    -33.1,
+    32.0
+   ],
+   "keywords": [
+    "account",
+    "aid",
+    "balance",
+    "economy",
+    "gdp",
+    "global",
+    "growth",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Balance of current transactions (transactions in goods and services, earned income and transfer income) between residents and non-residents. The term current account balance is used in the external accounts and is expressed from the perspective of resident units. The term current external balance is used in the national accounts and is expressed from the perspective of the non-resident units, and therefore with the opposite sign.",
+   "years": [
+    1960,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 200,
+   "download": "downloads/current_account_balance.zip",
+   "download_kb": 97,
+   "unmapped": []
+  },
+  {
+   "id": "foreign_direct_investment_inflows",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Foreign direct investment, inflows",
+   "source": "wdi",
+   "code": "BX.KLT.DINV.WD.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    -6.0,
+    44.2
+   ],
+   "keywords": [
+    "aid",
+    "change",
+    "climate",
+    "direct",
+    "economy",
+    "financial",
+    "foreign",
+    "gdp",
+    "global",
+    "growth",
+    "inflows",
+    "investment",
+    "net",
+    "sector",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Foreign direct investment is the net inflows of investment to acquire a lasting management interest (10 percent or more of voting stock) in an enterprise operating in an economy other than that of the investor. It is the sum of equity capital, reinvestment of earnings, other long-term capital, and short-term capital as shown in the balance of payments. This series shows net inflows (new investment inflows less disinvestment) in the reporting economy from foreign investors, and is divided by GDP.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 203,
+   "download": "downloads/foreign_direct_investment_inflows.zip",
+   "download_kb": 115,
+   "unmapped": []
+  },
+  {
+   "id": "foreign_direct_investment_outflows",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Foreign direct investment, outflows",
+   "source": "wdi",
+   "code": "BM.KLT.DINV.WD.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    -5.79,
+    41.2
+   ],
+   "keywords": [
+    "aid",
+    "direct",
+    "economy",
+    "financial",
+    "foreign",
+    "gdp",
+    "global",
+    "growth",
+    "investment",
+    "net",
+    "outflows",
+    "sector",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Foreign direct investment refers to direct investment equity flows in an economy. It is the sum of equity capital, reinvestment of earnings, and other capital. Direct investment is a category of cross-border investment associated with a resident in one economy having control or a significant degree of influence on the management of an enterprise that is resident in another economy.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 197,
+   "download": "downloads/foreign_direct_investment_outflows.zip",
+   "download_kb": 86,
+   "unmapped": []
+  },
+  {
+   "id": "remittances_received",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Remittances received",
+   "source": "wdi",
+   "code": "BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.0186,
+    31.6
+   ],
+   "keywords": [
+    "aid",
+    "economy",
+    "financial",
+    "gdp",
+    "global",
+    "growth",
+    "personal",
+    "received",
+    "remittances",
+    "sector",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Personal remittances comprise personal transfers and compensation of employees. Personal transfers consist of all current transfers in cash or in kind made or received by resident households to or from nonresident households. Personal transfers thus include all current transfers between resident and nonresident individuals.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 198,
+   "download": "downloads/remittances_received.zip",
+   "download_kb": 88,
+   "unmapped": []
+  },
+  {
+   "id": "aid_received_pct_of_gni",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Aid received (% of GNI)",
+   "source": "wdi",
+   "code": "DT.ODA.ODAT.GN.ZS",
+   "unit": "% of GNI",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.022,
+    48.0
+   ],
+   "keywords": [
+    "aid",
+    "debt",
+    "economy",
+    "effectiveness",
+    "external",
+    "global",
+    "gni",
+    "growth",
+    "net",
+    "oda",
+    "received",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Net official development assistance (ODA) consists of disbursements of loans made on concessional terms (net of repayments of principal) and grants by official agencies of the members of the Development Assistance Committee (DAC), by multilateral institutions, and by non-DAC countries to promote economic development and welfare in countries and territories in the DAC list of ODA recipients. It includes loans with a grant element of at least 25 percent (calculated at a rate of discount of 10 percent).",
+   "years": [
+    1960,
+    2023
+   ],
+   "default_year": 2023,
+   "places": 162,
+   "download": "downloads/aid_received_pct_of_gni.zip",
+   "download_kb": 97,
+   "unmapped": []
+  },
+  {
+   "id": "aid_received_per_person",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Aid received per person",
+   "source": "wdi",
+   "code": "DT.ODA.ODAT.PC.ZS",
+   "unit": "current US$",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.473,
+    2420.0
+   ],
+   "keywords": [
+    "aid",
+    "capita",
+    "debt",
+    "economy",
+    "effectiveness",
+    "external",
+    "global",
+    "growth",
+    "net",
+    "oda",
+    "person",
+    "received",
+    "ties",
+    "trade",
+    "trade, aid and global ties",
+    "us$"
+   ],
+   "description": "Net official development assistance (ODA) per capita consists of disbursements of loans made on concessional terms (net of repayments of principal) and grants by official agencies of the members of the Development Assistance Committee (DAC), by multilateral institutions, and by non-DAC countries to promote economic development and welfare in countries and territories in the DAC list of ODA recipients; and is calculated by dividing net ODA received by the midyear population estimate.",
+   "years": [
+    1960,
+    2023
+   ],
+   "default_year": 2023,
+   "places": 170,
+   "download": "downloads/aid_received_per_person.zip",
+   "download_kb": 110,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "external_debt",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "External debt",
+   "source": "wdi",
+   "code": "DT.DOD.DECT.GN.ZS",
+   "unit": "% of GNI",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    2.92,
+    345.0
+   ],
+   "keywords": [
+    "aid",
+    "debt",
+    "economy",
+    "external",
+    "global",
+    "gni",
+    "growth",
+    "stocks",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Total external debt stocks to gross national income. Total external debt is debt owed to nonresidents repayable in currency, goods, or services. Total external debt is the sum of public, publicly guaranteed, and private nonguaranteed long-term debt, use of IMF credit, and short-term debt. Short-term debt includes all debt having an original maturity of one year or less and interest in arrears on long-term debt.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 122,
+   "download": "downloads/external_debt.zip",
+   "download_kb": 69,
+   "unmapped": []
+  },
+  {
+   "id": "external_debt_service",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "External debt service",
+   "source": "wdi",
+   "code": "DT.TDS.DECT.EX.ZS",
+   "unit": "% of exports of goods, services and primary income",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.466,
+    67.7
+   ],
+   "keywords": [
+    "aid",
+    "debt",
+    "economy",
+    "exports",
+    "external",
+    "global",
+    "goods",
+    "growth",
+    "income",
+    "primary",
+    "service",
+    "services",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Total debt service to exports of goods, services and primary income. Total debt service is the sum of principal repayments and interest actually paid in currency, goods, or services on long-term debt, interest paid on short-term debt, and repayments (repurchases and charges) to the IMF.",
+   "years": [
+    1970,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 122,
+   "download": "downloads/external_debt_service.zip",
+   "download_kb": 60,
+   "unmapped": []
+  },
+  {
+   "id": "average_tariff_rate",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Average tariff rate",
+   "source": "wdi",
+   "code": "TM.TAX.MRCH.WM.AR.ZS",
+   "unit": "%",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    28.7
+   ],
+   "keywords": [
+    "aid",
+    "all",
+    "applied",
+    "average",
+    "global",
+    "mean",
+    "private",
+    "products",
+    "rate",
+    "sector",
+    "tariff",
+    "ties",
+    "trade",
+    "trade, aid and global ties",
+    "weighted"
+   ],
+   "description": "Weighted mean applied tariff is the average of effectively applied rates weighted by the product import shares corresponding to each partner country. Data are classified using the Harmonized System of trade at the six- or eight-digit level. Tariff line data were matched to Standard International Trade Classification (SITC) revision 3 codes to define commodity groups and import weights.",
+   "years": [
+    1988,
+    2022
+   ],
+   "default_year": 2022,
+   "places": 188,
+   "download": "downloads/average_tariff_rate.zip",
+   "download_kb": 21,
+   "unmapped": []
+  },
+  {
+   "id": "high_technology_exports",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "High-technology exports",
+   "source": "wdi",
+   "code": "TX.VAL.TECH.MF.ZS",
+   "unit": "% of manufactured exports",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.0898,
+    59.7
+   ],
+   "keywords": [
+    "aid",
+    "exports",
+    "global",
+    "high",
+    "manufactured",
+    "private",
+    "science",
+    "sector",
+    "technology",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "High-technology exports are products with high R&D intensity, such as in aerospace, computers, pharmaceuticals, scientific instruments, and electrical machinery.",
+   "years": [
+    2007,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 186,
+   "download": "downloads/high_technology_exports.zip",
+   "download_kb": 35,
+   "unmapped": []
+  },
+  {
+   "id": "fuel_exports",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Fuel exports",
+   "source": "wdi",
+   "code": "TX.VAL.FUEL.ZS.UN",
+   "unit": "% of merchandise exports",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    99.2
+   ],
+   "keywords": [
+    "aid",
+    "energy",
+    "exports",
+    "fuel",
+    "global",
+    "merchandise",
+    "mining",
+    "private",
+    "sector",
+    "ties",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "Fuels comprise the commodities in SITC (Rev. 3) section 3 (mineral fuels, lubricants and related materials). This indicator is expressed as a percentage of merchandise exports which is comprised of goods whose economic ownership is changed between a resident and a non-resident and that are not included in the following specific categories: goods under merchanting, non-monetary gold, and parts of travel, construction, and government goods and services n.i.e.",
+   "years": [
+    1962,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 197,
+   "download": "downloads/fuel_exports.zip",
+   "download_kb": 92,
+   "unmapped": []
+  },
+  {
+   "id": "international_tourist_arrivals",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "International tourist arrivals",
+   "source": "wdi",
+   "code": "ST.INT.ARVL",
+   "unit": "arrivals",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    17000.0,
+    125000000.0
+   ],
+   "keywords": [
+    "aid",
+    "arrivals",
+    "global",
+    "international",
+    "number",
+    "private",
+    "sector",
+    "ties",
+    "tourism",
+    "tourist",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "International inbound tourists (overnight visitors) are the number of tourists who travel to a country other than that in which they have their usual residence, but outside their usual environment, for a period not exceeding 12 months and whose main purpose in visiting is other than an activity remunerated from within the country visited. When data on number of tourists are not available, the number of visitors, which includes tourists, same-day visitors, cruise passengers, and crew members, is shown instead.",
+   "years": [
+    1995,
+    2020
+   ],
+   "default_year": 2020,
+   "places": 203,
+   "download": "downloads/international_tourist_arrivals.zip",
+   "download_kb": 30,
+   "unmapped": []
+  },
+  {
+   "id": "tourism_receipts",
+   "geo": "world",
+   "theme": "Trade, aid and global ties",
+   "title": "Tourism receipts",
+   "source": "wdi",
+   "code": "ST.INT.RCPT.XP.ZS",
+   "unit": "% of total exports",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.59,
+    82.5
+   ],
+   "keywords": [
+    "aid",
+    "exports",
+    "global",
+    "international",
+    "private",
+    "receipts",
+    "sector",
+    "ties",
+    "tourism",
+    "trade",
+    "trade, aid and global ties"
+   ],
+   "description": "International tourism receipts are expenditures by international inbound visitors, including payments to national carriers for international transport. These receipts include any other prepayment made for goods or services received in the destination country. They also may include receipts from same-day visitors, except when these are important enough to justify separate classification. For some countries they do not include receipts for passenger transport items.",
+   "years": [
+    1995,
+    2020
+   ],
+   "default_year": 2020,
+   "places": 191,
+   "download": "downloads/tourism_receipts.zip",
+   "download_kb": 48,
+   "unmapped": []
+  },
+  {
+   "id": "battle_related_deaths",
+   "geo": "world",
+   "theme": "Peace and security",
+   "title": "Battle-related deaths",
+   "source": "wdi",
+   "code": "VC.BTL.DETH",
+   "unit": "deaths",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    3.0,
+    35200.0
+   ],
+   "keywords": [
+    "battle",
+    "deaths",
+    "number",
+    "peace",
+    "peace and security",
+    "people",
+    "public",
+    "related",
+    "sector",
+    "security"
+   ],
+   "description": "Battle-related deaths are deaths in battle-related conflicts between warring parties in the conflict dyad (two conflict units that are parties to a conflict). Battle-related deaths refer to those deaths caused by the warring parties that can be directly related to combat. This includes battlefield fighting, guerrilla activities (e.g. hit and-run attacks/ambushes) and all kinds of bombardments of military bases, cities and villages etc.",
+   "years": [
+    1989,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 109,
+   "download": "downloads/battle_related_deaths.zip",
+   "download_kb": 8,
+   "unmapped": []
+  },
+  {
+   "id": "homicide_rate",
+   "geo": "world",
+   "theme": "Peace and security",
+   "title": "Homicide rate",
+   "source": "wdi",
+   "code": "VC.IHR.PSRC.P5",
+   "unit": "per 100,000 people",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.443,
+    61.2
+   ],
+   "keywords": [
+    "000",
+    "100",
+    "homicide",
+    "homicides",
+    "intentional",
+    "peace",
+    "peace and security",
+    "people",
+    "public",
+    "rate",
+    "sector",
+    "security"
+   ],
+   "description": "An intentional homicide is defined as an unlawful death inflicted upon a person with the intent to cause death or serious injury.",
+   "years": [
+    1990,
+    2023
+   ],
+   "default_year": 2023,
+   "places": 196,
+   "download": "downloads/homicide_rate.zip",
+   "download_kb": 51,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "people_newly_displaced_by_disasters",
+   "geo": "world",
+   "theme": "Peace and security",
+   "title": "People newly displaced by disasters",
+   "source": "wdi",
+   "code": "VC.IDP.NWDS",
+   "unit": "people",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    18.0,
+    4940000.0
+   ],
+   "keywords": [
+    "associated",
+    "cases",
+    "disasters",
+    "displaced",
+    "displacement",
+    "internally",
+    "new",
+    "newly",
+    "number",
+    "peace",
+    "peace and security",
+    "people",
+    "persons",
+    "public",
+    "sector",
+    "security"
+   ],
+   "description": "Internally displaced persons are defined according to the 1998 Guiding Principles (http://www.internal-displacement.org/publications/1998/ocha-guiding-principles-on-internal-displacement) as people or groups of people who have been forced or obliged to flee or to leave their homes or places of habitual residence, in particular as a result of armed conflict, or to avoid the effects of armed conflict, situations of generalized violence, violations of human rights, or natural or human-made disasters and who have not…",
+   "years": [
+    2008,
+    2023
+   ],
+   "default_year": 2023,
+   "places": 199,
+   "download": "downloads/people_newly_displaced_by_disasters.zip",
+   "download_kb": 12,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "voice_and_accountability",
+   "geo": "world",
+   "theme": "Governance",
+   "title": "Voice and accountability",
+   "source": "wgi",
+   "code": "GOV_WGI_VA.EST",
+   "unit": "score, -2.5 (weak) to 2.5 (strong)",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    -2.5,
+    2.5
+   ],
+   "keywords": [
+    "accountability",
+    "governance",
+    "voice"
+   ],
+   "description": "Voice and Accountability (VA) captures perceptions of the extent to which citizens can participate in selecting their government including electoral integrity, and of accountability mechanisms for citizens—reflected in the ability to access information, governmental oversight bodies, and a robust traditional/digital media landscape. Governance estimate from the aggregation model, in units of a standard normal distribution, i.e. ranging from approximately -2.5 to 2.5. Larger values correspond to better governance.",
+   "years": [
+    1996,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 207,
+   "download": "downloads/voice_and_accountability.zip",
+   "download_kb": 46,
+   "unmapped": []
+  },
+  {
+   "id": "political_stability_and_absence_of_violence",
+   "geo": "world",
+   "theme": "Governance",
+   "title": "Political stability and absence of violence",
+   "source": "wgi",
+   "code": "GOV_WGI_PV.EST",
+   "unit": "score, -2.5 (weak) to 2.5 (strong)",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    -2.5,
+    2.5
+   ],
+   "keywords": [
+    "absence",
+    "governance",
+    "political",
+    "stability",
+    "violence"
+   ],
+   "description": "Political Stability (PV) captures perceptions of the extent to which political power and governance are secure from destabilization, and of the likelihood that authority will be challenged or altered through violent, coercive, or unconstitutional means. Governance estimate from the aggregation model, in units of a standard normal distribution, i.e. ranging from approximately -2.5 to 2.5. Larger values correspond to better governance.",
+   "years": [
+    1996,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 207,
+   "download": "downloads/political_stability_and_absence_of_violence.zip",
+   "download_kb": 46,
+   "unmapped": []
+  },
+  {
+   "id": "government_effectiveness",
+   "geo": "world",
+   "theme": "Governance",
+   "title": "Government effectiveness",
+   "source": "wgi",
+   "code": "GOV_WGI_GE.EST",
+   "unit": "score, -2.5 (weak) to 2.5 (strong)",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    -2.5,
+    2.5
+   ],
+   "keywords": [
+    "effectiveness",
+    "governance",
+    "government"
+   ],
+   "description": "Government Effectiveness (GE) captures perceptions of the quality of public services, the civil service, policy formulation and implementation, and the credibility of a government’s decisions. Governance estimate from the aggregation model, in units of a standard normal distribution, i.e. ranging from approximately -2.5 to 2.5. Larger values correspond to better governance.",
+   "years": [
+    1996,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 205,
+   "download": "downloads/government_effectiveness.zip",
+   "download_kb": 44,
+   "unmapped": []
+  },
+  {
+   "id": "regulatory_quality",
+   "geo": "world",
+   "theme": "Governance",
+   "title": "Regulatory quality",
+   "source": "wgi",
+   "code": "GOV_WGI_RQ.EST",
+   "unit": "score, -2.5 (weak) to 2.5 (strong)",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    -2.5,
+    2.5
+   ],
+   "keywords": [
+    "governance",
+    "quality",
+    "regulatory"
+   ],
+   "description": "Regulatory Quality (RQ) captures perceptions of the government’s ability to design and implement policies and regulations that promote private sector development. Governance estimate from the aggregation model, in units of a standard normal distribution, i.e. ranging from approximately -2.5 to 2.5. Larger values correspond to better governance.",
+   "years": [
+    1996,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 205,
+   "download": "downloads/regulatory_quality.zip",
+   "download_kb": 45,
+   "unmapped": []
+  },
+  {
+   "id": "rule_of_law",
+   "geo": "world",
+   "theme": "Governance",
+   "title": "Rule of law",
+   "source": "wgi",
+   "code": "GOV_WGI_RL.EST",
+   "unit": "score, -2.5 (weak) to 2.5 (strong)",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    -2.5,
+    2.5
+   ],
+   "keywords": [
+    "governance",
+    "law",
+    "rule"
+   ],
+   "description": "Rule of Law (RL) captures perceptions of the extent to which agents respect and follow the rules of society, including contract enforcement, property rights, the police, courts, and the likelihood of crime and violence. Governance estimate from the aggregation model, in units of a standard normal distribution, i.e. ranging from approximately -2.5 to 2.5. Larger values correspond to better governance.",
+   "years": [
+    1996,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 207,
+   "download": "downloads/rule_of_law.zip",
+   "download_kb": 46,
+   "unmapped": []
+  },
+  {
+   "id": "control_of_corruption",
+   "geo": "world",
+   "theme": "Governance",
+   "title": "Control of corruption",
+   "source": "wgi",
+   "code": "GOV_WGI_CC.EST",
+   "unit": "score, -2.5 (weak) to 2.5 (strong)",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    -2.5,
+    2.5
+   ],
+   "keywords": [
+    "control",
+    "corruption",
+    "governance"
+   ],
+   "description": "Control of Corruption (CC) captures perceptions of the extent to which public power is used for private gain, including both petty and grand corruption, as well as capture of the state by elites and private interests. Governance estimate from the aggregation model, in units of a standard normal distribution, i.e. ranging from approximately -2.5 to 2.5. Larger values correspond to better governance.",
+   "years": [
+    1996,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 207,
+   "download": "downloads/control_of_corruption.zip",
+   "download_kb": 45,
+   "unmapped": []
+  },
+  {
+   "id": "women_in_parliament",
+   "geo": "world",
+   "theme": "Governance",
+   "title": "Women in parliament",
+   "source": "wdi",
+   "code": "SG.GEN.PARL.ZS",
+   "unit": "% of single or lower chamber seats",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    50.0
+   ],
+   "keywords": [
+    "development",
+    "gender",
+    "governance",
+    "held",
+    "national",
+    "parliament",
+    "parliaments",
+    "proportion",
+    "public",
+    "seats",
+    "sector",
+    "social",
+    "women"
+   ],
+   "description": "Women in parliaments are the percentage of parliamentary seats in a single or lower chamber held by women.",
+   "years": [
+    1997,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 193,
+   "download": "downloads/women_in_parliament.zip",
+   "download_kb": 30,
+   "unmapped": []
+  },
+  {
+   "id": "birth_registration",
+   "geo": "world",
+   "theme": "Governance",
+   "title": "Birth registration",
+   "source": "wdi",
+   "code": "SP.REG.BRTH.ZS",
+   "unit": "%",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    6.54,
+    100.0
+   ],
+   "keywords": [
+    "birth",
+    "completeness",
+    "governance",
+    "health",
+    "registration"
+   ],
+   "description": "Completeness of birth registration is the percentage of children under age 5 whose births were registered at the time of the survey. The numerator of completeness of birth registration includes children whose birth certificate was seen by the interviewer or whose mother or caretaker says the birth has been registered.",
+   "years": [
+    2000,
+    2022
+   ],
+   "default_year": 2022,
+   "places": 180,
+   "download": "downloads/birth_registration.zip",
+   "download_kb": 5,
+   "unmapped": []
+  },
+  {
+   "id": "new_businesses_registered",
+   "geo": "world",
+   "theme": "Governance",
+   "title": "New businesses registered",
+   "source": "wdi",
+   "code": "IC.BUS.NDNS.ZS",
+   "unit": "new registrations per 1,000 people ages 15-64",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.0444,
+    36.6
+   ],
+   "keywords": [
+    "000",
+    "business",
+    "businesses",
+    "density",
+    "governance",
+    "new",
+    "people",
+    "private",
+    "registered",
+    "registrations",
+    "sector"
+   ],
+   "description": "The number of newly registered firms with limited liability per 1,000 working-age people (ages 15-64) per calendar year.",
+   "years": [
+    2006,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 183,
+   "download": "downloads/new_businesses_registered.zip",
+   "download_kb": 38,
+   "unmapped": []
+  },
+  {
+   "id": "women_s_labour_force_participation_relative_to_men_s",
+   "geo": "world",
+   "theme": "Gender",
+   "title": "Women's labour force participation relative to men's",
+   "source": "wdi",
+   "code": "SL.TLF.CACT.FM.ZS",
+   "unit": "%",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    16.2,
+    100.0
+   ],
+   "keywords": [
+    "female",
+    "force",
+    "gender",
+    "ilo",
+    "labor",
+    "labour",
+    "male",
+    "men",
+    "participation",
+    "protection",
+    "rate",
+    "ratio",
+    "relative",
+    "social",
+    "women"
+   ],
+   "description": "Labor force participation rate is the proportion of the population ages 15 and older that is economically active: all people who supply labor for the production of goods and services during a specified period.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 187,
+   "download": "downloads/women_s_labour_force_participation_relative_to_men_s.zip",
+   "download_kb": 81,
+   "unmapped": [
+    "CHI"
+   ]
+  },
+  {
+   "id": "women_in_management",
+   "geo": "world",
+   "theme": "Gender",
+   "title": "Women in management",
+   "source": "wdi",
+   "code": "SL.EMP.SMGT.FE.ZS",
+   "unit": "% of total employment in senior and middle management",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    6.4,
+    57.8
+   ],
+   "keywords": [
+    "employment",
+    "female",
+    "gender",
+    "labor",
+    "management",
+    "middle",
+    "protection",
+    "senior",
+    "share",
+    "social",
+    "women"
+   ],
+   "description": "The female share of employment in senior and middle management conveys the number of women in management as a percentage of employment in management. Employment in management is defined based on the International Standard Classification of Occupations. This series refers to senior and middle management only, thus excluding junior management (category 1 in both ISCO-08 and ISCO-88 minus category 14 in ISCO-08 and minus category 13 in ISCO-88).",
+   "years": [
+    2000,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 154,
+   "download": "downloads/women_in_management.zip",
+   "download_kb": 14,
+   "unmapped": []
+  },
+  {
+   "id": "greenhouse_gas_emissions",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Greenhouse gas emissions",
+   "source": "wdi",
+   "code": "EN.GHG.ALL.MT.CE.AR5",
+   "unit": "Mt CO2e",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.0162,
+    2850.0
+   ],
+   "keywords": [
+    "co2e",
+    "emissions",
+    "energy",
+    "environment",
+    "environment and energy",
+    "excluding",
+    "gas",
+    "greenhouse",
+    "lulucf"
+   ],
+   "description": "A measure of annual emissions of the six greenhouse gases (GHG) covered by the Kyoto Protocol (carbon dioxide (CO2), methane (CH4), nitrous oxide (N2O), hydrofluorocarbons (HFCs), perfluorocarbons (PFCs), and sulphurhexafluoride (SF6)) from the energy, industry, waste, and agriculture sectors, standardized to carbon dioxide equivalent values. This measure excludes GHG fluxes caused by Land Use Land Use Change and Forestry (LULUCF), as these fluxes have larger uncertainties.",
+   "years": [
+    1970,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 203,
+   "download": "downloads/greenhouse_gas_emissions.zip",
+   "download_kb": 78,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "greenhouse_gas_emissions_per_capita",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Greenhouse gas emissions per capita",
+   "source": "wdi",
+   "code": "EN.GHG.ALL.PC.CE.AR5",
+   "unit": "t CO2e/capita",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.265,
+    64.1
+   ],
+   "keywords": [
+    "capita",
+    "co2e",
+    "emissions",
+    "energy",
+    "environment",
+    "environment and energy",
+    "excluding",
+    "gas",
+    "greenhouse",
+    "lulucf"
+   ],
+   "description": "Total annual emissions of the six greenhouse gases (GHG) covered by the Kyoto Protocol (carbon dioxide (CO2), methane (CH4), nitrous oxide (N2O), hydrofluorocarbons (HFCs), perfluorocarbons (PFCs), and sulphurhexafluoride (SF6)) from the energy, industry, waste, and agriculture sectors, standardized to carbon dioxide equivalent values divided by the economy's population. This measure excludes GHG fluxes caused by Land Use Change and Forestry (LULUCF), as these fluxes have larger uncertainties.",
+   "years": [
+    1970,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 203,
+   "download": "downloads/greenhouse_gas_emissions_per_capita.zip",
+   "download_kb": 134,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "co2_emissions",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "CO2 emissions",
+   "source": "wdi",
+   "code": "EN.GHG.CO2.MT.CE.AR5",
+   "unit": "Mt CO2e",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.0013,
+    2050.0
+   ],
+   "keywords": [
+    "carbon",
+    "co2",
+    "co2e",
+    "dioxide",
+    "emissions",
+    "energy",
+    "environment",
+    "environment and energy",
+    "excluding",
+    "lulucf"
+   ],
+   "description": "A measure of annual emissions of carbon dioxide (CO2), one of the six Kyoto greenhouse gases (GHG), from the agriculture, energy, waste, and industrial sectors, excluding LULUCF. The measure is standardized to carbon dioxide equivalent values using the Global Warming Potential (GWP) factors of IPCC's 5th Assessment Report (AR5).",
+   "years": [
+    1970,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 203,
+   "download": "downloads/co2_emissions.zip",
+   "download_kb": 75,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "renewable_energy_share",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Renewable energy share",
+   "source": "wdi",
+   "code": "EG.FEC.RNEW.ZS",
+   "unit": "% of total final energy consumption",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    95.3
+   ],
+   "keywords": [
+    "change",
+    "climate",
+    "consumption",
+    "energy",
+    "environment",
+    "environment and energy",
+    "final",
+    "mining",
+    "renewable",
+    "share"
+   ],
+   "description": "Renewable energy consumption is the share of renewable energy in total final energy consumption.",
+   "years": [
+    1990,
+    2022
+   ],
+   "default_year": 2021,
+   "places": 212,
+   "download": "downloads/renewable_energy_share.zip",
+   "download_kb": 32,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "renewable_electricity_share",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Renewable electricity share",
+   "source": "wdi",
+   "code": "EG.ELC.RNEW.ZS",
+   "unit": "% of total electricity output",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    100.0
+   ],
+   "keywords": [
+    "change",
+    "climate",
+    "electricity",
+    "energy",
+    "environment",
+    "environment and energy",
+    "mining",
+    "output",
+    "renewable",
+    "share"
+   ],
+   "description": "Renewable electricity is the share of electricity generated by renewable power plants in total electricity generated by all types of plants.",
+   "years": [
+    1990,
+    2021
+   ],
+   "default_year": 2021,
+   "places": 209,
+   "download": "downloads/renewable_electricity_share.zip",
+   "download_kb": 66,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "electricity_from_fossil_fuels",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Electricity from fossil fuels",
+   "source": "wdi",
+   "code": "EG.ELC.FOSL.ZS",
+   "unit": "% of total",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.000593,
+    100.0
+   ],
+   "keywords": [
+    "coal",
+    "electricity",
+    "energy",
+    "environment",
+    "environment and energy",
+    "fossil",
+    "fuels",
+    "gas",
+    "mining",
+    "oil",
+    "production",
+    "sources"
+   ],
+   "description": "The share of electricity production from oil, gas and coal sources of total electricity production. Sources of electricity refer to the inputs used to generate electricity. Oil refers to crude oil and petroleum products. Gas refers to natural gas but excludes natural gas liquids. Coal refers to all coal and brown coal, both primary (including hard coal and lignite-brown coal) and derived fuels (including patent fuel, coke oven coke, gas coke, coke oven gas, and blast furnace gas).",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2024,
+   "places": 209,
+   "download": "downloads/electricity_from_fossil_fuels.zip",
+   "download_kb": 73,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "energy_use_per_person",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Energy use per person",
+   "source": "wdi",
+   "code": "EG.USE.PCAP.KG.OE",
+   "unit": "kg of oil equivalent per capita",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    206.0,
+    14900.0
+   ],
+   "keywords": [
+    "capita",
+    "change",
+    "climate",
+    "energy",
+    "environment",
+    "environment and energy",
+    "equivalent",
+    "mining",
+    "oil",
+    "person",
+    "use"
+   ],
+   "description": "Energy use refers to use of primary energy before transformation to other end-use fuels, which is equal to indigenous production plus imports and stock changes, minus exports and fuels supplied to ships and aircraft engaged in international transport.",
+   "years": [
+    1990,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 179,
+   "download": "downloads/energy_use_per_person.zip",
+   "download_kb": 67,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "clean_cooking_fuels",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Clean cooking fuels",
+   "source": "wdi",
+   "code": "EG.CFT.ACCS.ZS",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    100.0
+   ],
+   "keywords": [
+    "access",
+    "clean",
+    "cooking",
+    "energy",
+    "environment",
+    "environment and energy",
+    "fuels",
+    "population",
+    "technologies"
+   ],
+   "description": "Access to clean fuels and technologies for cooking is the proportion of total population primarily using clean cooking fuels and technologies for cooking. Under WHO guidelines, kerosene is excluded from clean cooking fuels.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 192,
+   "download": "downloads/clean_cooking_fuels.zip",
+   "download_kb": 19,
+   "unmapped": []
+  },
+  {
+   "id": "rural_electricity_access",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Rural electricity access",
+   "source": "wdi",
+   "code": "EG.ELC.ACCS.RU.ZS",
+   "unit": "% of rural population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.18,
+    100.0
+   ],
+   "keywords": [
+    "access",
+    "agriculture",
+    "development",
+    "electricity",
+    "energy",
+    "environment",
+    "environment and energy",
+    "mining",
+    "population",
+    "rural"
+   ],
+   "description": "Access to electricity, rural is the percentage of rural population with access to electricity.",
+   "years": [
+    1990,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 214,
+   "download": "downloads/rural_electricity_access.zip",
+   "download_kb": 32,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "air_pollution_pm2_5",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Air pollution (PM2.5)",
+   "source": "wdi",
+   "code": "EN.ATM.PM25.MC.M3",
+   "unit": "micrograms per cubic meter",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    3.79,
+    71.5
+   ],
+   "keywords": [
+    "air",
+    "annual",
+    "cubic",
+    "development",
+    "energy",
+    "environment",
+    "environment and energy",
+    "exposure",
+    "mean",
+    "meter",
+    "micrograms",
+    "pm2",
+    "pollution",
+    "urban"
+   ],
+   "description": "Population-weighted exposure to ambient PM2.5 pollution is defined as the average level of exposure of a nation's population to concentrations of suspended particles measuring less than 2.5 microns in aerodynamic diameter, which are capable of penetrating deep into the respiratory tract and causing severe health damage. Exposure is calculated by weighting mean annual concentrations of PM2.5 by population in both urban and rural areas.",
+   "years": [
+    1990,
+    2023
+   ],
+   "default_year": 2023,
+   "places": 200,
+   "download": "downloads/air_pollution_pm2_5.zip",
+   "download_kb": 83,
+   "unmapped": []
+  },
+  {
+   "id": "forest_area",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Forest area",
+   "source": "wdi",
+   "code": "AG.LND.FRST.ZS",
+   "unit": "% of land area",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    92.2
+   ],
+   "keywords": [
+    "agriculture",
+    "area",
+    "change",
+    "climate",
+    "development",
+    "energy",
+    "environment",
+    "environment and energy",
+    "forest",
+    "land",
+    "rural"
+   ],
+   "description": "Forest area (% of land area) is the share of total land area that is under natural or planted stands of trees of at least 5 meters in situ, whether productive or not, and excludes tree stands in agricultural production systems (for example, in fruit plantations and agroforestry systems) and trees in urban parks and gardens.",
+   "years": [
+    1990,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 214,
+   "download": "downloads/forest_area.zip",
+   "download_kb": 73,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "protected_areas",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Protected areas",
+   "source": "wdi",
+   "code": "ER.PTD.TOTL.ZS",
+   "unit": "% of total territorial area",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    95.7
+   ],
+   "keywords": [
+    "area",
+    "areas",
+    "change",
+    "climate",
+    "energy",
+    "environment",
+    "environment and energy",
+    "marine",
+    "protected",
+    "terrestrial",
+    "territorial"
+   ],
+   "description": "Terrestrial protected areas are totally or partially protected areas of at least 1,000 hectares that are designated by national authorities as scientific reserves with limited public access, national parks, natural monuments, nature reserves or wildlife sanctuaries, protected landscapes, and areas managed mainly for sustainable use.",
+   "years": [
+    2013,
+    2025
+   ],
+   "default_year": 2025,
+   "places": 213,
+   "download": "downloads/protected_areas.zip",
+   "download_kb": 12,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "water_stress",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Water stress",
+   "source": "wdi",
+   "code": "ER.H2O.FWST.ZS",
+   "unit": "% of available freshwater",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.237,
+    1050.0
+   ],
+   "keywords": [
+    "available",
+    "energy",
+    "environment",
+    "environment and energy",
+    "freshwater",
+    "level",
+    "proportion",
+    "resources",
+    "stress",
+    "water",
+    "withdrawal"
+   ],
+   "description": "The level of water stress: freshwater withdrawal as a proportion of available freshwater resources is the ratio between total freshwater withdrawn by all major sectors and total renewable freshwater resources, after taking into account environmental water requirements. Main sectors, as defined by ISIC standards, include agriculture; forestry and fishing; manufacturing; electricity industry; and services. This indicator is also known as water withdrawal intensity.",
+   "years": [
+    1962,
+    2022
+   ],
+   "default_year": 2022,
+   "places": 178,
+   "download": "downloads/water_stress.zip",
+   "download_kb": 50,
+   "unmapped": []
+  },
+  {
+   "id": "renewable_freshwater_per_person",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Renewable freshwater per person",
+   "source": "wdi",
+   "code": "ER.H2O.INTR.PC",
+   "unit": "cubic metres per person",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    106.0,
+    320000.0
+   ],
+   "keywords": [
+    "capita",
+    "cubic",
+    "energy",
+    "environment",
+    "environment and energy",
+    "freshwater",
+    "infrastructure",
+    "internal",
+    "meters",
+    "person",
+    "renewable",
+    "resources"
+   ],
+   "description": "Renewable internal freshwater resources flows refer to internal renewable resources (internal river flows and groundwater from rainfall) in the country. Renewable internal freshwater resources per capita are calculated using the World Bank's population estimates.",
+   "years": [
+    1961,
+    2022
+   ],
+   "default_year": 2022,
+   "places": 183,
+   "download": "downloads/renewable_freshwater_per_person.zip",
+   "download_kb": 129,
+   "unmapped": []
+  },
+  {
+   "id": "arable_land",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Arable land",
+   "source": "wdi",
+   "code": "AG.LND.ARBL.ZS",
+   "unit": "% of land area",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0561,
+    58.1
+   ],
+   "keywords": [
+    "agriculture",
+    "arable",
+    "area",
+    "change",
+    "climate",
+    "development",
+    "energy",
+    "environment",
+    "environment and energy",
+    "land",
+    "rural"
+   ],
+   "description": "Arable land includes land defined by the FAO as land under temporary crops (double-cropped areas are counted once), temporary meadows for mowing or for pasture, land under market or kitchen gardens, and land temporarily fallow. Land abandoned as a result of shifting cultivation is excluded.",
+   "years": [
+    1961,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 206,
+   "download": "downloads/arable_land.zip",
+   "download_kb": 104,
+   "unmapped": []
+  },
+  {
+   "id": "cereal_yield",
+   "geo": "world",
+   "theme": "Environment and energy",
+   "title": "Cereal yield",
+   "source": "wdi",
+   "code": "AG.YLD.CREL.KG",
+   "unit": "kg per hectare",
+   "format": ",.0f",
+   "scale": "linear",
+   "domain": [
+    310.0,
+    9050.0
+   ],
+   "keywords": [
+    "agriculture",
+    "cereal",
+    "change",
+    "climate",
+    "development",
+    "energy",
+    "environment",
+    "environment and energy",
+    "hectare",
+    "rural",
+    "yield"
+   ],
+   "description": "Cereal yield, measured as kilograms per hectare of harvested land, includes wheat, rice, maize, barley, oats, rye, millet, sorghum, buckwheat, and mixed grains. Production data on cereals relate to crops harvested for dry grain only. Cereal crops harvested for hay or harvested green for food, feed, or silage and those used for grazing are excluded. The FAO allocates production data to the calendar year in which the bulk of the harvest took place.",
+   "years": [
+    1961,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 181,
+   "download": "downloads/cereal_yield.zip",
+   "download_kb": 64,
+   "unmapped": []
+  },
+  {
+   "id": "mobile_phone_subscriptions",
+   "geo": "world",
+   "theme": "Technology",
+   "title": "Mobile phone subscriptions",
+   "source": "wdi",
+   "code": "IT.CEL.SETS.P2",
+   "unit": "per 100 people",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0.0,
+    177.0
+   ],
+   "keywords": [
+    "100",
+    "cellular",
+    "infrastructure",
+    "mobile",
+    "people",
+    "phone",
+    "subscriptions",
+    "technology"
+   ],
+   "description": "Mobile cellular telephone subscriptions are subscriptions to a public mobile telephone service that provide access to the PSTN using cellular technology. The indicator includes (and is split into) the number of postpaid subscriptions, and the number of active prepaid accounts (i.e. that have been used during the last three months). The indicator applies to all mobile cellular subscriptions that offer voice communications.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 214,
+   "download": "downloads/mobile_phone_subscriptions.zip",
+   "download_kb": 90,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "broadband_subscriptions",
+   "geo": "world",
+   "theme": "Technology",
+   "title": "Broadband subscriptions",
+   "source": "wdi",
+   "code": "IT.NET.BBND.P2",
+   "unit": "per 100 people",
+   "format": ".1f",
+   "scale": "log",
+   "domain": [
+    0.00404,
+    47.5
+   ],
+   "keywords": [
+    "100",
+    "broadband",
+    "fixed",
+    "infrastructure",
+    "people",
+    "subscriptions",
+    "technology"
+   ],
+   "description": "Fixed broadband subscriptions refers to fixed subscriptions to high-speed access to the public Internet (a TCP/IP connection), at downstream speeds equal to, or greater than, 256 kbit/s. This includes cable modem, DSL, fiber-to-the-home/building, other fixed (wired)-broadband subscriptions, satellite broadband and terrestrial fixed wireless broadband. This total is measured irrespective of the method of payment.",
+   "years": [
+    1998,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 208,
+   "download": "downloads/broadband_subscriptions.zip",
+   "download_kb": 55,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "research_and_development_spending",
+   "geo": "world",
+   "theme": "Technology",
+   "title": "Research and development spending",
+   "source": "wdi",
+   "code": "GB.XPD.RSDV.GD.ZS",
+   "unit": "% of GDP",
+   "format": ".2f",
+   "scale": "log",
+   "domain": [
+    0.0422,
+    4.02
+   ],
+   "keywords": [
+    "development",
+    "expenditure",
+    "gdp",
+    "research",
+    "science",
+    "spending",
+    "technology"
+   ],
+   "description": "Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP. They include both capital and current expenditures in the four main sectors: Business enterprise, Government, Higher education and Private non-profit. R&D covers basic research, applied research, and experimental development.",
+   "years": [
+    1996,
+    2024
+   ],
+   "default_year": 2023,
+   "places": 156,
+   "download": "downloads/research_and_development_spending.zip",
+   "download_kb": 19,
+   "unmapped": []
+  },
+  {
+   "id": "scientific_articles",
+   "geo": "world",
+   "theme": "Technology",
+   "title": "Scientific articles",
+   "source": "wdi",
+   "code": "IP.JRN.ARTC.SC",
+   "unit": "articles",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    1.13,
+    115000.0
+   ],
+   "keywords": [
+    "articles",
+    "journal",
+    "science",
+    "scientific",
+    "technical",
+    "technology"
+   ],
+   "description": "Article counts refer to publications from a selection of conference proceedings and peer-reviewed journals from Scopus in science and engineering fields, according to the National Center for Science and Engineering Statistics Taxonomy of Disciplines.",
+   "years": [
+    1996,
+    2023
+   ],
+   "default_year": 2023,
+   "places": 197,
+   "download": "downloads/scientific_articles.zip",
+   "download_kb": 37,
+   "unmapped": []
+  },
+  {
+   "id": "patent_applications",
+   "geo": "world",
+   "theme": "Technology",
+   "title": "Patent applications",
+   "source": "wdi",
+   "code": "IP.PAT.RESD",
+   "unit": "applications",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    2.0,
+    293000.0
+   ],
+   "keywords": [
+    "applications",
+    "patent",
+    "residents",
+    "science",
+    "technology"
+   ],
+   "description": "Patent applications are worldwide patent applications filed through the Patent Cooperation Treaty procedure or with a national patent office for exclusive rights for an invention--a product or process that provides a new way of doing something or offers a new technical solution to a problem. A patent provides protection for the invention to the owner of the patent for a limited period, generally 20 years.",
+   "years": [
+    1980,
+    2024
+   ],
+   "default_year": 2024,
+   "places": 160,
+   "download": "downloads/patent_applications.zip",
+   "download_kb": 23,
+   "unmapped": []
+  },
+  {
+   "id": "air_passengers",
+   "geo": "world",
+   "theme": "Technology",
+   "title": "Air passengers",
+   "source": "wdi",
+   "code": "IS.AIR.PSGR",
+   "unit": "passengers",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    20100.0,
+    157000000.0
+   ],
+   "keywords": [
+    "air",
+    "carried",
+    "infrastructure",
+    "passengers",
+    "technology",
+    "transport"
+   ],
+   "description": "Air carrier data per country refers to passengers carried by airlines registered in that country regardless of the origin or destination of the passengers.",
+   "years": [
+    1970,
+    2023
+   ],
+   "default_year": 2023,
+   "places": 185,
+   "download": "downloads/air_passengers.zip",
+   "download_kb": 56,
+   "unmapped": []
   }
  ],
  "names": {

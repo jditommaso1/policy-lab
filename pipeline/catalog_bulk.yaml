@@ -1,0 +1,174 @@
+# World Bank indicators added in bulk, grouped by theme. Each line is `CODE: Title`.
+# Everything else comes from the World Bank's own metadata when build.py runs: unit,
+# definition, original source, license (only CC BY 4.0 series are allowed), colour scale
+# (log when values span several orders of magnitude) and number format. The id used in links
+# is the title in lower case with underscores (`Infant mortality rate` -> infant_mortality_rate).
+#
+# Source wdi = World Development Indicators; wgi = Worldwide Governance Indicators.
+# Left out on purpose: SIPRI military series (SIPRI's terms limit redistribution to under 10%
+# of a data set), and series the World Bank has moved to its archive.
+
+Population:
+  wdi:
+    SP.POP.TOTL: Population
+    SP.POP.GROW: Population growth
+    EN.POP.DNST: Population density
+    SP.URB.TOTL.IN.ZS: Urban population
+    SP.POP.65UP.TO.ZS: Population aged 65 and over
+    SP.POP.0014.TO.ZS: Population aged 0 to 14
+    SP.DYN.CBRT.IN: Birth rate
+    SP.DYN.CDRT.IN: Death rate
+    SP.POP.DPND: Age dependency ratio
+    SM.POP.NETM: Net migration
+    SM.POP.TOTL.ZS: International migrants
+    SP.ADO.TFRT: Adolescent birth rate
+Health:
+  wdi:
+    SP.DYN.LE00.FE.IN: Life expectancy of women
+    SP.DYN.LE00.MA.IN: Life expectancy of men
+    SP.DYN.IMRT.IN: Infant mortality rate
+    SH.DYN.NMRT: Neonatal mortality rate
+    SH.STA.STNT.ZS: Child stunting
+    SH.STA.WAST.ZS: Child wasting
+    SH.STA.OWGH.ZS: Overweight children
+    SN.ITK.DEFC.ZS: Undernourishment
+    SH.IMM.MEAS: Measles immunisation
+    SH.IMM.IDPT: DPT immunisation
+    SH.HIV.INCD.ZS: New HIV infections
+    SH.DYN.AIDS.ZS: HIV prevalence
+    SH.TBS.INCD: Tuberculosis incidence
+    SH.MLR.INCD.P3: Malaria incidence
+    SH.XPD.CHEX.GD.ZS: Health spending (% of GDP)
+    SH.XPD.CHEX.PC.CD: Health spending per person
+    SH.XPD.OOPC.CH.ZS: Out-of-pocket health spending
+    SH.MED.PHYS.ZS: Doctors per 1,000 people
+    SH.MED.NUMW.P3: Nurses and midwives per 1,000 people
+    SH.MED.BEDS.ZS: Hospital beds per 1,000 people
+    SH.STA.SUIC.P5: Suicide rate
+    SH.STA.TRAF.P5: Road traffic deaths
+    SH.PRV.SMOK: Smoking
+    SH.ALC.PCAP.LI: Alcohol consumption
+    SH.STA.DIAB.ZS: Diabetes prevalence
+    SH.DYN.NCOM.ZS: Early deaths from chronic disease
+    SH.DTH.NCOM.ZS: Deaths from chronic disease
+    SH.STA.AIRP.P5: Deaths from air pollution
+    SH.STA.BRTC.ZS: Births attended by skilled staff
+    SH.STA.BASS.ZS: Basic sanitation
+    SH.STA.SMSS.ZS: Safely managed sanitation
+    SH.H2O.BASW.ZS: Basic drinking water
+Education:
+  wdi:
+    SE.PRE.ENRR: Pre-primary enrolment
+    SE.PRM.ENRR: Primary enrolment (gross)
+    SE.PRM.NENR: Primary enrolment (net)
+    SE.SEC.ENRR: Secondary enrolment
+    SE.TER.ENRR: Tertiary enrolment
+    SE.PRM.CMPT.ZS: Primary completion rate
+    SE.SEC.CMPT.LO.ZS: Lower secondary completion rate
+    SE.PRM.UNER.ZS: Children out of primary school
+    SE.ADT.LITR.ZS: Adult literacy
+    SE.ADT.1524.LT.ZS: Youth literacy
+    SE.LPV.PRIM: Learning poverty
+    SE.TER.CUAT.BA.ZS: Adults with a bachelor's degree
+    SE.XPD.TOTL.GD.ZS: Education spending
+    SE.PRM.ENRL.TC.ZS: Pupils per teacher (primary)
+    SE.ENR.PRSC.FM.ZS: School enrolment gender parity
+Economy:
+  wdi:
+    NY.GDP.MKTP.CD: GDP
+    NY.GDP.PCAP.CD: GDP per capita in US dollars
+    NY.GDP.MKTP.KD.ZG: GDP growth
+    NY.GDP.PCAP.KD.ZG: GDP per capita growth
+    FP.CPI.TOTL.ZG: Inflation
+    NV.AGR.TOTL.ZS: Agriculture's share of GDP
+    NV.IND.MANF.ZS: Manufacturing's share of GDP
+    NV.SRV.TOTL.ZS: Services' share of GDP
+    NE.GDI.TOTL.ZS: Investment
+    NY.GNS.ICTR.ZS: Savings
+    GC.TAX.TOTL.GD.ZS: Tax revenue
+    GC.DOD.TOTL.GD.ZS: Government debt
+    FS.AST.PRVT.GD.ZS: Credit to the private sector
+    NY.GDP.TOTL.RT.ZS: Natural resource rents
+Poverty and inequality:
+  wdi:
+    SI.POV.LMIC: Poverty at $4.20 a day
+    SI.POV.UMIC: Poverty at $8.30 a day
+    SI.POV.NAHC: Poverty at national poverty lines
+    SI.DST.10TH.10: Income share of the richest 10%
+    SI.DST.FRST.20: Income share of the poorest 20%
+    FX.OWN.TOTL.ZS: Adults with a bank or mobile money account
+Work:
+  wdi:
+    SL.UEM.TOTL.ZS: Unemployment
+    SL.UEM.1524.ZS: Youth unemployment
+    SL.TLF.CACT.ZS: Labour force participation
+    SL.TLF.CACT.FE.ZS: Women's labour force participation
+    SL.AGR.EMPL.ZS: Jobs in agriculture
+    SL.IND.EMPL.ZS: Jobs in industry
+    SL.SRV.EMPL.ZS: Jobs in services
+    SL.EMP.VULN.ZS: Vulnerable employment
+Trade, aid and global ties:
+  wdi:
+    NE.TRD.GNFS.ZS: Trade (% of GDP)
+    NE.EXP.GNFS.ZS: Exports (% of GDP)
+    NE.IMP.GNFS.ZS: Imports (% of GDP)
+    BN.CAB.XOKA.GD.ZS: Current account balance
+    BX.KLT.DINV.WD.GD.ZS: Foreign direct investment, inflows
+    BM.KLT.DINV.WD.GD.ZS: Foreign direct investment, outflows
+    BX.TRF.PWKR.DT.GD.ZS: Remittances received
+    DT.ODA.ODAT.GN.ZS: Aid received (% of GNI)
+    DT.ODA.ODAT.PC.ZS: Aid received per person
+    DT.DOD.DECT.GN.ZS: External debt
+    DT.TDS.DECT.EX.ZS: External debt service
+    TM.TAX.MRCH.WM.AR.ZS: Average tariff rate
+    TX.VAL.TECH.MF.ZS: High-technology exports
+    TX.VAL.FUEL.ZS.UN: Fuel exports
+    ST.INT.ARVL: International tourist arrivals
+    ST.INT.RCPT.XP.ZS: Tourism receipts
+Peace and security:
+  wdi:
+    VC.BTL.DETH: Battle-related deaths
+    VC.IHR.PSRC.P5: Homicide rate
+    VC.IDP.NWDS: People newly displaced by disasters
+Governance:
+  wgi:
+    GOV_WGI_VA.EST: Voice and accountability
+    GOV_WGI_PV.EST: Political stability and absence of violence
+    GOV_WGI_GE.EST: Government effectiveness
+    GOV_WGI_RQ.EST: Regulatory quality
+    GOV_WGI_RL.EST: Rule of law
+    GOV_WGI_CC.EST: Control of corruption
+  wdi:
+    SG.GEN.PARL.ZS: Women in parliament
+    SP.REG.BRTH.ZS: Birth registration
+    IC.BUS.NDNS.ZS: New businesses registered
+Gender:
+  wdi:
+    SL.TLF.CACT.FM.ZS: Women's labour force participation relative to men's
+    SL.EMP.SMGT.FE.ZS: Women in management
+Environment and energy:
+  wdi:
+    EN.GHG.ALL.MT.CE.AR5: Greenhouse gas emissions
+    EN.GHG.ALL.PC.CE.AR5: Greenhouse gas emissions per capita
+    EN.GHG.CO2.MT.CE.AR5: CO2 emissions
+    EG.FEC.RNEW.ZS: Renewable energy share
+    EG.ELC.RNEW.ZS: Renewable electricity share
+    EG.ELC.FOSL.ZS: Electricity from fossil fuels
+    EG.USE.PCAP.KG.OE: Energy use per person
+    EG.CFT.ACCS.ZS: Clean cooking fuels
+    EG.ELC.ACCS.RU.ZS: Rural electricity access
+    EN.ATM.PM25.MC.M3: Air pollution (PM2.5)
+    AG.LND.FRST.ZS: Forest area
+    ER.PTD.TOTL.ZS: Protected areas
+    ER.H2O.FWST.ZS: Water stress
+    ER.H2O.INTR.PC: Renewable freshwater per person
+    AG.LND.ARBL.ZS: Arable land
+    AG.YLD.CREL.KG: Cereal yield
+Technology:
+  wdi:
+    IT.CEL.SETS.P2: Mobile phone subscriptions
+    IT.NET.BBND.P2: Broadband subscriptions
+    GB.XPD.RSDV.GD.ZS: Research and development spending
+    IP.JRN.ARTC.SC: Scientific articles
+    IP.PAT.RESD: Patent applications
+    IS.AIR.PSGR: Air passengers

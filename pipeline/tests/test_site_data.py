@@ -52,6 +52,7 @@ def test_catalog_matches_yaml(site_catalog):
         assert lo < hi and (ind["scale"] == "linear" or lo > 0), ind["id"]
         assert ind["years"][0] <= ind["default_year"] <= ind["years"][1]
         assert ind["geo"] in PLACES
+        assert ind["theme"] and ind["unit"] is not None, ind["id"]
 
 
 @pytest.mark.parametrize("ind", load_catalog()["indicators"], ids=lambda i: i["id"])

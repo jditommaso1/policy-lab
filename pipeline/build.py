@@ -21,6 +21,7 @@ import csv
 import io
 import json
 import math
+import re
 import zipfile
 
 import numpy as np
@@ -75,7 +76,77 @@ def wdi_series(code: str, aggregates: set[str]) -> tuple[pd.DataFrame, dict]:
              "year": int(r["date"]), "value": r["value"]}
             for r in raw["data"]
             if r["value"] is not None and r["countryiso3code"] and r["countryiso3code"] not in aggregates]
-    return pd.DataFrame(rows), raw["meta"]
+    return pd.DataFrame(rows), wb_meta(raw)
+
+
+OPEN_LICENSES = {"CC BY-4.0", "CC BY 4.0"}
+
+
+def wb_meta(raw: dict) -> dict:
+    """One metadata dict for a World Bank series, from the indicator record and the series
+    metadata (WGI series only have the latter)."""
+    meta, series = raw.get("meta") or {}, raw.get("series") or {}
+    return {
+        "name": meta.get("name") or series.get("IndicatorName", ""),
+        "sourceOrganization": meta.get("sourceOrganization") or series.get("Source", ""),
+        "sourceNote": meta.get("sourceNote") or series.get("Longdefinition", ""),
+        "unit": series.get("Unitofmeasure", ""),
+        "license": series.get("License_Type", ""),
+        "license_url": series.get("License_URL", ""),
+        "topic": (meta.get("topics") and "; ".join(t.get("value", "") for t in meta["topics"])) or series.get("Topic", ""),
+    }
+
+
+# Bulk indicators: everything but the title is worked out here from the World Bank metadata.
+UNIT_FIXES = {   # where the name carries no usable unit
+    "SP.POP.TOTL": "people", "SM.POP.NETM": "people", "ST.INT.ARVL": "arrivals",
+    "VC.BTL.DETH": "deaths", "VC.IDP.NWDS": "people", "IP.PAT.RESD": "applications",
+    "IP.JRN.ARTC.SC": "articles", "IS.AIR.PSGR": "passengers",
+    "SE.PRM.ENRL.TC.ZS": "pupils per teacher", "SH.ALC.PCAP.LI": "litres of pure alcohol per person aged 15+",
+    "ER.H2O.FWST.ZS": "% of available freshwater", "SH.DYN.NCOM.ZS": "% chance of dying between ages 30 and 70",
+    "ER.H2O.INTR.PC": "cubic metres per person",
+}
+NOT_UNITS = re.compile(r"estimate|cumulative", re.I)   # parentheses that qualify the data, not its unit
+STOPWORDS = set("a an and the of in to for by at on or per with from as is are be total approx estimate estimates modeled current ages".split())
+
+
+def unit_from(name: str, meta: dict, code: str) -> str:
+    if code in UNIT_FIXES:
+        return UNIT_FIXES[code]
+    parts = [p.strip() for p in re.findall(r"\(([^()]*)\)", name) if not NOT_UNITS.search(p)]
+    unit = parts[-1] if parts else (meta.get("unit") or "")
+    if unit == "%" and (meta.get("unit") or "").startswith("% "):   # "%" alone: the metadata says of what
+        unit = meta["unit"]
+    unit = re.sub(r"^annual %$", "% a year", unit)
+    unit = re.sub(r"^(.*) %$", r"% \1", unit) if not unit.startswith("%") and unit.endswith(" %") else unit
+    return unit
+
+
+def short_description(text: str, limit: int = 520) -> str:
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind(".) "))
+    return cut[:end + 1] if end > 120 else cut.rsplit(" ", 1)[0] + "…"
+
+
+def complete_bulk(ind: dict, meta: dict, df: pd.DataFrame) -> None:
+    name = meta["name"]
+    v = df["value"]
+    ind["unit"] = unit_from(name, meta, ind["code"])
+    # Log colours only for data bunched near zero with a long tail (population, GDP, HIV...):
+    # positive, spanning orders of magnitude, with the median far below the top.
+    positive = (v > 0).mean() > 0.98
+    lo, med, hi = np.percentile(v[v > 0], [3, 50, 99]) if positive else (0, 0, 0)
+    ind["scale"] = "log" if positive and lo > 0 and hi / lo > 50 and med / hi < 0.15 else "linear"
+    mid = float(np.median(v.abs()))
+    ind["format"] = ",.0f" if mid >= 100 else ".1f" if mid >= 1 else ".2f"
+    if ind["source"] == "wgi":   # Worldwide Governance Indicators: a fixed, symmetric scale
+        ind.update(unit="score, -2.5 (weak) to 2.5 (strong)", format=".2f", scale="linear", domain=[-2.5, 2.5])
+    words = re.findall(r"[a-z0-9$%]+", " ".join([name, ind["title"], ind["theme"], meta["topic"]]).lower())
+    ind["keywords"] = sorted({w for w in words if w not in STOPWORDS and len(w) > 2} | {ind["theme"].lower()})
+    ind["description"] = short_description(meta["sourceNote"]) or name
 
 
 def wdi_aggregates() -> set[str]:
@@ -118,8 +189,8 @@ def colour_domain(values: pd.Series, ind: dict) -> list[float]:
     if "domain" in ind:
         return ind["domain"]
     lo, hi = np.percentile(values, [1, 99])
-    if ind["scale"] == "log":
-        lo = max(lo, values[values > 0].min())
+    if ind["scale"] == "log":   # a few near-zero values would otherwise take most of the colours
+        lo = max(np.percentile(values[values > 0], 3), values[values > 0].min())
     return [sig(lo, 3), sig(hi, 3)]
 
 
@@ -148,13 +219,14 @@ def readme(ind: dict, src: dict, df: pd.DataFrame, fetched: str, meta) -> str:
     else:
         lines += ["    year          year the value refers to"]
     lines += ["    value         the value, as published by the source", "", "Source", "------", src["name"]]
-    if ind["source"] == "wdi":
+    if ind["source"] in ("wdi", "wgi"):
         lines += [f"Indicator: {ind['code']} - {meta['name']}"]
         if meta.get("sourceOrganization"):
             lines += ["", "Original source (as credited by the World Bank):", meta["sourceOrganization"].strip()]
         if meta.get("sourceNote"):
             lines += ["", "World Bank definition:", meta["sourceNote"].strip()]
-        lines += ["", f"Indicator page: https://data.worldbank.org/indicator/{ind['code']}"]
+        if ind["source"] == "wdi":
+            lines += ["", f"Indicator page: https://data.worldbank.org/indicator/{ind['code']}"]
     elif ind["source"] == "nfhs":
         lines += [f"Fact-sheet indicator {ind['code']}: {meta}", f"File: {src['file']}",
                   "The compilation was made from the official PDF fact sheets; spot-check values",
@@ -230,9 +302,13 @@ def main() -> None:
         src = cat["sources"][ind["source"]]
         if ind["source"] == "hdr":
             df, meta, when = hdr_series(hdr, ind["code"]), None, fetched["hdr"]
-        elif ind["source"] == "wdi":
+        elif ind["source"] in ("wdi", "wgi"):
             df, meta = wdi_series(ind["code"], aggregates)
             when = fetched[f"wdi:{ind['code']}"]
+            if meta["license"]:   # only openly licensed series may be shared in the downloads
+                assert meta["license"] in OPEN_LICENSES, f"{ind['code']} is licensed {meta['license']}"
+            if ind.get("bulk"):
+                complete_bulk(ind, meta, df)
         elif ind["source"] == "nfhs":
             df, meta = nfhs_series(nfhs, int(ind["code"]), states)
             when = fetched["nfhs"]
@@ -266,7 +342,7 @@ def main() -> None:
 
         unmapped = sorted(set(values) - ids[ind["geo"]])
         entry = {
-            "id": ind["id"], "geo": ind["geo"], "title": ind["title"], "source": ind["source"],
+            "id": ind["id"], "geo": ind["geo"], "theme": ind["theme"], "title": ind["title"], "source": ind["source"],
             "code": str(ind["code"]), "unit": ind["unit"], "format": ind["format"], "scale": ind["scale"],
             "domain": colour_domain(df["value"], ind), "keywords": ind["keywords"],
             "description": " ".join(ind["description"].split()),

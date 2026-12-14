@@ -202,6 +202,13 @@ a:hover { color: var(--accent-hover); }
   padding: 3px 10px; margin: 3px 2px;
 }
 .try button:hover { border-color: var(--accent); color: var(--ink); }
+.try .browse { border-style: dashed; }
+.results .r-group {
+  position: sticky; top: -6px; z-index: 1; padding: 8px 14px 6px; margin: 0 -6px;
+  font: 600 .8rem/1.2 var(--sans); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink-3); background: var(--surface-2); border-bottom: 1px solid var(--line);
+}
+.results .r-group span { font-weight: 400; letter-spacing: 0; margin-left: 4px; }
 
 /* Map card */
 .card {
