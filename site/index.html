@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Policy Lab</title>
-<meta name="description" content="Search a topic and see it mapped for every country, year by year. Human development and international data from UNDP and the World Bank, with the data to download.">
+<meta name="description" content="Search a topic and see it mapped for every country, or for India's states, year by year. Human development data from UNDP, the World Bank and India's National Family Health Survey, with the data to download.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D97757'/%3E%3Cpath d='M2 16h28M16 2c5 4 5 24 0 28M16 2c-5 4-5 24 0 28' stroke='%23FAF9F5' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script>
@@ -25,29 +25,28 @@
 
 <main class="wrap">
   <section class="search" aria-label="Find a topic">
+    <div class="views-row">
+      <span class="views-label" id="views-label">Map</span>
+      <div id="views" class="views" role="group" aria-labelledby="views-label"></div>
+    </div>
     <div class="search-box">
       <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="text" role="combobox" autocomplete="off" spellcheck="false"
              aria-label="Search a topic" aria-autocomplete="list" aria-expanded="false" aria-controls="results"
-             placeholder="Search a topic: human development, child mortality, internet…">
+             placeholder="Search a topic">
       <button id="clear" class="icon-btn clear" type="button" aria-label="Clear search" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <ul id="results" class="results" role="listbox" aria-label="Matching topics" hidden></ul>
-    <p class="try" id="try">Try
-      <button type="button" data-id="hdi">Human Development Index</button>
-      <button type="button" data-id="child_mortality">Under-5 mortality</button>
-      <button type="button" data-id="internet_users">Internet users</button>
-      <button type="button" data-id="co2_per_capita">CO2 per capita</button>
-    </p>
+    <p class="try" id="try"></p>
   </section>
 
   <section class="card" aria-label="Map">
     <div class="card-head">
       <div class="heading">
         <h1 id="title">Pick a topic to colour the map</h1>
-        <p id="subtitle" class="muted">33 indicators from UNDP, the World Bank and India&rsquo;s National Family Health Survey.</p>
+        <p id="subtitle" class="muted">&nbsp;</p>
       </div>
       <div id="legend" class="legend" aria-hidden="true"></div>
     </div>
@@ -60,7 +59,6 @@
       <button type="button" data-region="middle_east" aria-pressed="false">Middle East</button>
       <button type="button" data-region="north_america" aria-pressed="false">North &amp; Central America</button>
       <button type="button" data-region="south_america" aria-pressed="false">South America</button>
-      <button type="button" data-region="india" aria-pressed="false" class="geo-switch" title="Switch to a map of India's states and union territories">India: states</button>
     </div>
 
     <div id="map" class="map">
@@ -72,14 +70,14 @@
         <button id="zoom-out" class="icon-btn" type="button" aria-label="Zoom out" title="Zoom out" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
         </button>
-        <button id="zoom-reset" class="icon-btn" type="button" aria-label="Show the whole world" title="Whole world" disabled>
+        <button id="zoom-reset" class="icon-btn" type="button" aria-label="Reset zoom" title="Reset zoom" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
         </button>
       </div>
       <div id="zoom-hint" class="zoom-hint" hidden></div>
     </div>
 
-    <p id="map-source" class="map-source" hidden>Boundaries: Survey of India, showing India&rsquo;s official boundaries. Hatched areas are disputed between states.</p>
+    <p id="map-source" class="map-source" hidden></p>
 
     <div class="timeline" id="timeline" aria-disabled="true">
       <button id="play" class="icon-btn play" type="button" aria-label="Play through the years" disabled>

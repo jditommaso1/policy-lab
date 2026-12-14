@@ -163,3 +163,16 @@ def test_nfhs_indicator_numbers():
         assert (float(row["nfhs5_total"]), float(row["nfhs4_total"])) == (float(nfhs5), float(nfhs4)), number
     codes = {int(i["code"]) for i in load_catalog()["indicators"] if i["source"] == "nfhs"}
     assert codes <= set(india_row.index)
+
+
+def test_map_views(site_catalog):
+    """Every view has outlines, topics and valid suggestions; every topic belongs to a view."""
+    maps = site_catalog["maps"]
+    assert set(maps) == set(PLACES)
+    geo_of = {i["id"]: i["geo"] for i in site_catalog["indicators"]}
+    assert set(geo_of.values()) == set(maps)
+    for key, m in maps.items():
+        assert (SITE_DATA.parent / m["file"]).exists(), m["file"]
+        assert m["topics"] == sum(g == key for g in geo_of.values()) > 0
+        assert m["suggestions"] and all(geo_of[s] == key for s in m["suggestions"])
+        assert m["projection"] in ("equal-earth", "conic")

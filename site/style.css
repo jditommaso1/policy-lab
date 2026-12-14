@@ -172,6 +172,21 @@ a:hover { color: var(--accent-hover); }
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .results .r-empty { cursor: default; color: var(--ink-3); display: block; }
 .results mark { background: none; color: var(--accent); font-weight: 650; }
+.views-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.views-label { color: var(--ink-3); font-size: .867rem; }
+.views { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.views button {
+  font: inherit; font-size: .933rem; padding: 5px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--ink-2);
+}
+.views button:hover { color: var(--ink); }
+.views button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 550; }
+.views button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.results .r-empty button {
+  font: inherit; margin: 8px 6px 0 0; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.results .r-empty button:hover { border-color: var(--accent); }
 .try { margin: 10px 0 0; text-align: center; color: var(--ink-3); font-size: .867rem; }
 .try button {
   font: inherit; color: var(--ink-2); cursor: pointer;
@@ -235,7 +250,6 @@ h1 { font: 600 1.6rem/1.25 var(--serif); margin: 0 0 4px; letter-spacing: -.01em
 }
 .regions button:hover { border-color: var(--line-strong); color: var(--ink); }
 .regions button[aria-pressed="true"] { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink); font-weight: 550; }
-.regions .geo-switch { margin-left: auto; border-color: var(--line-strong); }
 .map .country.disputed { fill: url(#nodata-map) !important; stroke-dasharray: 2 2; }
 .map-source { margin: 4px 0 0; font-size: 12px; color: var(--ink-3); }
 
@@ -319,7 +333,6 @@ td.nodata { color: var(--ink-3); }
   .card { padding: 12px 12px 10px; }
   .year { font-size: 1.3rem; }
   .legend { width: 100%; }
-  .regions .geo-switch { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

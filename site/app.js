@@ -3,8 +3,10 @@
    download the data. Everything is static: data/catalog.json lists the indicators,
    data/ind/<id>.json holds the values, downloads/<id>.zip is the dataset download.
    The current topic and year live in the URL (?i=hdi&y=2020) so links can be shared.
-   Two maps: the world (countries) and India (states and union territories, drawn with the
-   Survey of India's official boundaries). Each indicator belongs to one of them (`geo`). */
+   Map views: the world (countries) and India (states and union territories, drawn with the
+   Survey of India's official boundaries), listed under `maps` in data/catalog.json. Each
+   indicator belongs to one view (`geo`); search and suggestions show the current view's topics.
+   With no topic chosen, ?v=india keeps the view in the URL. */
 (() => {
   "use strict";
 
@@ -20,14 +22,7 @@
     tableWrap: $("#table-wrap"), table: $("#table tbody"), tableYear: $("#table-year"),
     tooltip: $("#tooltip"), themeToggle: $("#theme-toggle"),
     zoomIn: $("#zoom-in"), zoomOut: $("#zoom-out"), zoomReset: $("#zoom-reset"),
-    regions: $("#regions"), zoomHint: $("#zoom-hint"), mapSource: $("#map-source"),
-  };
-
-  // The two maps. India uses an equal-area conic projection centred on India; the world map
-  // uses Equal Earth (see layout()).
-  const GEOS = {
-    world: { file: "data/world.json", object: "countries", noun: "countries" },
-    india: { file: "data/india.json", object: "regions", noun: "states and union territories" },
+    regions: $("#regions"), zoomHint: $("#zoom-hint"), mapSource: $("#map-source"), views: $("#views"),
   };
 
   const state = {
@@ -52,6 +47,8 @@
     if (!ind.unit) return { num, unit: "" };
     return ind.unit.startsWith("%") ? { num: num + "%", unit: ind.unit.slice(1).trim() } : { num, unit: ind.unit };
   }
+  const mapOf = (geo = state.geo) => state.catalog.maps[geo];
+  const inText = (geo = state.geo) => mapOf(geo).in_text || mapOf(geo).label;   // "world", "India"
   const fmtPlain = (ind, v) => { const f = fmtValue(ind, v); return f.unit ? `${f.num} ${f.unit}` : f.num; };
   // Survey indicators label each round by its fieldwork years ("2019–21"); others by the year.
   const yearLabel = (idx) => (state.data.labels ? state.data.labels[idx] : String(state.data.years[idx]));
@@ -72,10 +69,10 @@
     return 0;
   }
 
-  function search(text) {
+  function search(text, geo = state.geo) {
     const q = norm(text);
-    const all = state.catalog.indicators;
-    if (!q) return all.slice().sort((a, b) => (a.geo !== state.geo) - (b.geo !== state.geo));
+    const all = state.catalog.indicators.filter((ind) => ind.geo === geo);
+    if (!q) return all;
     const tokens = q.split(" ").filter(Boolean);
     return all.map((ind) => ({ ind, s: score(ind, q, tokens) }))
       .filter((r) => r.s > 0)
@@ -100,11 +97,23 @@
       ? state.matches.map((ind, i) => `
         <li role="option" id="opt-${ind.id}" data-id="${ind.id}" aria-selected="${i === state.active}">
           <span class="r-title">${highlight(ind.title, text)}</span>
-          <span class="r-meta">${ind.geo === "india" ? "India states · " : ""}${esc(src[ind.source].short)} · ${esc(spanLabel(ind))}</span>
+          <span class="r-meta">${esc(src[ind.source].short)} · ${esc(spanLabel(ind))}</span>
           <span class="r-desc">${esc(ind.description)}</span>
         </li>`).join("")
-      : `<li class="r-empty">No topic matches “${esc(text)}” yet. Try “health”, “income”, “education” or “climate”.</li>`;
+      : noMatches(text);
     openResults(true);
+  }
+
+  // Nothing in this view: say which other views have matching topics, with a button to switch.
+  function noMatches(text) {
+    const view = mapOf();
+    const elsewhere = Object.keys(state.catalog.maps).filter((g) => g !== state.geo)
+      .map((g) => ({ g, n: search(text, g).length })).filter((x) => x.n);
+    const buttons = elsewhere.map(({ g, n }) =>
+      `<button type="button" data-view="${g}">See ${n} ${esc(inText(g))} topic${n > 1 ? "s" : ""}</button>`).join("");
+    const examples = view.examples.split(",").map((w) => `“${esc(w.trim())}”`).join(", ");
+    return `<li class="r-empty">No ${esc(inText())} topic matches “${esc(text)}”.`
+      + (buttons ? `<br>${buttons}` : ` Try ${examples}.`) + `</li>`;
   }
 
   function openResults(open) {
@@ -142,7 +151,18 @@
         openResults(false);
       }
     });
-    el.results.addEventListener("pointerdown", (e) => {
+    el.results.addEventListener("pointerdown", async (e) => {
+      const view = e.target.closest("button[data-view]");
+      if (view) {   // switch view, keep the search text and show that view's matches
+        e.preventDefault();
+        const text = el.q.value;
+        await switchView(view.dataset.view);
+        el.q.value = text;
+        el.clear.hidden = !text;
+        el.q.focus();
+        renderResults();
+        return;
+      }
       const li = e.target.closest("li[data-id]");
       if (li) { e.preventDefault(); choose(li.dataset.id); }
     });
@@ -224,10 +244,9 @@
     north_america: [-170, 7, -50, 75],   // Alaska to Greenland's west coast, down to Panama
     south_america: [-82, -56, -34, 13],
   };
-  const INDIA_DEFAULT = "in_stunting";
 
   function zoomToRegion(name, animate = true) {
-    const box = state.geo === "world" ? REGIONS[name] : null;
+    const box = mapOf().regions ? REGIONS[name] : null;
     let t = d3.zoomIdentity;
     if (box && projection) {
       const [w, s, e, n] = box;
@@ -245,27 +264,16 @@
   }
 
   function markRegion(name) {
-    const current = state.geo === "india" ? "india" : name;
-    el.regions.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.region === current)));
+    el.regions.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.region === name)));
   }
 
   function setupZoomControls() {
     el.zoomIn.addEventListener("click", () => { markRegion(null); svg.transition().duration(300).call(zoom.scaleBy, 1.6); });
     el.zoomOut.addEventListener("click", () => { markRegion(null); svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6); });
     el.zoomReset.addEventListener("click", () => zoomToRegion("world"));
-    el.regions.addEventListener("click", async (e) => {
+    el.regions.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-region]");
-      if (!b) return;
-      const region = b.dataset.region;
-      if (region === "india") {
-        if (state.geo !== "india") await loadIndicator(state.last.india || INDIA_DEFAULT);
-        return;
-      }
-      if (state.geo !== "world") {
-        if (state.last.world) await loadIndicator(state.last.world);
-        else { await setGeo("world"); clearIndicator(); }
-      }
-      zoomToRegion(region);
+      if (b) zoomToRegion(b.dataset.region);
     });
     // Plain scrolling over the map scrolls the page; say how to zoom instead.
     let hintTimer;
@@ -284,11 +292,12 @@
     if (!w || (w === width && !force)) return;
     width = w;
     const land = { type: "FeatureCollection", features: state.features };
-    if (state.geo === "india") {
-      // Equal-area conic centred on India (standard parallels 12°N and 28°N). India is about
-      // as tall as it is wide, so cap the height to keep the map on screen.
+    const view = mapOf();
+    if (view.projection === "conic") {
+      // Equal-area conic centred on the country (parallels and meridian from the catalog).
+      // A country map is about as tall as it is wide, so cap the height to keep it on screen.
       height = Math.min(Math.round(width * 1.05), Math.max(420, Math.round(window.innerHeight * 0.72)));
-      projection = d3.geoConicEqualArea().parallels([12, 28]).rotate([-80, 0])
+      projection = d3.geoConicEqualArea().parallels(view.parallels).rotate([-view.central_meridian, 0])
         .fitExtent([[0, 4], [width, height - 4]], land);
       path = d3.geoPath(projection);
     } else {
@@ -376,7 +385,7 @@
     const f = fmtValue(ind, v);
     const rank = 1 + state.ranked.filter((x) => x > v).length;
     return `<strong>${name}</strong><span class="tt-val">${esc(f.num)}</span> <span class="tt-unit">${esc(f.unit)}</span>`
-      + `<span class="tt-note">${ordinal(rank)} highest of ${state.ranked.length} ${GEOS[state.geo].noun} in ${year}</span>${extra}`;
+      + `<span class="tt-note">${ordinal(rank)} highest of ${state.ranked.length} ${mapOf().noun} in ${year}</span>${extra}`;
   }
 
   function placeTooltip(x, y) {
@@ -471,7 +480,6 @@
     }
     state.ind = ind;
     state.data = data;
-    state.last[ind.geo] = id;
     el.q.value = ind.title;
     el.clear.hidden = false;
     state.color = makeColor(ind);
@@ -480,13 +488,12 @@
 
     const src = state.catalog.sources[ind.source];
     el.title.textContent = ind.title;
-    el.subtitle.innerHTML = `${ind.unit ? esc(ind.unit) + " · " : ""}<a href="${esc(src.url)}">${esc(src.short)}</a> · ${esc(spanLabel(ind))} · ${ind.places} ${GEOS[ind.geo].noun}`;
+    el.subtitle.innerHTML = `${ind.unit ? esc(ind.unit) + " · " : ""}<a href="${esc(src.url)}">${esc(src.short)}</a> · ${esc(spanLabel(ind))} · ${ind.places} ${esc(mapOf(ind.geo).noun)}`;
     el.description.textContent = ind.description;
     el.sourceLine.innerHTML = `Source: <a href="${esc(src.url)}">${esc(src.name)}</a>`
       + (ind.source === "wdi" ? ` (indicator <a href="https://data.worldbank.org/indicator/${esc(ind.code)}">${esc(ind.code)}</a>)` : "")
       + ` · License: <a href="${esc(src.license_url)}">${esc(src.license)}</a>`
-      + `. Colours use the same scale in every year, so changes over time are real changes.`
-      + (ind.geo === "india" ? ` Map: state and union territory boundaries from the Survey of India, showing India's official boundaries.` : "");
+      + `. Colours use the same scale in every year, so changes over time are real changes.`;
     el.about.hidden = false;
     el.hint.hidden = true;
     el.download.href = ind.download;
@@ -502,7 +509,7 @@
     el.slider.max = data.years.length - 1;
     el.y0.textContent = yearLabel(0);
     el.y1.textContent = yearLabel(data.years.length - 1);
-    document.title = `${ind.title} · Policy Lab`;
+    document.title = `${ind.title}${ind.geo === "world" ? "" : " · " + mapOf(ind.geo).label} · Policy Lab`;
     renderLegend();
     setYearIdx(state.yearIdx, false);
   }
@@ -510,19 +517,21 @@
   function setYearIdx(idx, animate = true) {
     const years = state.data.years;
     state.yearIdx = Math.max(0, Math.min(years.length - 1, idx));
-    const year = years[state.yearIdx], label = yearLabel(state.yearIdx), noun = GEOS[state.geo].noun;
+    const year = years[state.yearIdx], label = yearLabel(state.yearIdx), noun = mapOf().noun;
     state.ranked = Object.values(state.data.values).map((r) => r[state.yearIdx]).filter((v) => v != null).sort((a, b) => b - a);
     el.slider.value = state.yearIdx;
     el.slider.setAttribute("aria-valuetext", label);
     el.year.textContent = label;
     el.coverage.textContent = `${state.ranked.length} of ${state.ind.places} ${noun} have data for ${label}.`
       + (state.ranked.length < 0.5 * state.ind.places ? ` Surveys are not run every year, so many ${noun} are blank.` : "");
-    svg.attr("aria-label", `${state.geo === "india" ? "Map of India" : "World map"}: ${state.ind.title}, ${label}`);
+    svg.attr("aria-label", `${state.geo === "world" ? "World map" : "Map of " + mapOf().label}: ${state.ind.title}, ${label}`);
     paint(animate);
     refreshTooltip();
     if (el.tableWrap.open) renderTable();
     el.tableYear.textContent = label;
     const url = new URL(location.href);
+    state.last[state.geo] = { id: state.ind.id, year };   // the view switch comes back here
+    url.searchParams.delete("v");
     url.searchParams.set("i", state.ind.id);
     url.searchParams.set("y", year);
     history.replaceState(null, "", url);
@@ -545,8 +554,8 @@
   // ---------- switching maps ----------
   async function loadGeo(geo) {
     if (!state.geoCache[geo]) {
-      state.geoCache[geo] = fetch(GEOS[geo].file).then((r) => r.json()).then((topo) => {
-        const features = topojson.feature(topo, topo.objects[GEOS[geo].object]).features;
+      state.geoCache[geo] = fetch(mapOf(geo).file).then((r) => r.json()).then((topo) => {
+        const features = topojson.feature(topo, topo.objects[mapOf(geo).object]).features;
         features.forEach(rewind);
         return features;
       });
@@ -563,9 +572,32 @@
     features.forEach((f) => { if (!f.properties.disputed) state.names[f.id] = f.properties.name; });
     hideHover();
     state.data = null;          // until the new indicator arrives: no stale colours
+    const view = mapOf(geo);
+    el.views.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === geo)));
+    el.regions.hidden = !view.regions;
+    el.mapSource.textContent = view.map_note;
+    el.mapSource.hidden = !view.map_note;
+    el.q.placeholder = `Search ${inText(geo)} topics: ${view.examples}…`;
+    el.tryRow.innerHTML = "Try " + view.suggestions.map((id) =>
+      `<button type="button" data-id="${id}">${esc(state.byId.get(id).title)}</button>`).join(" ");
     layout(true);
     markRegion("world");
-    el.mapSource.hidden = geo !== "india";
+  }
+
+  // The view switch: go to the topic and year last shown in that view, or to its empty map.
+  async function switchView(geo) {
+    if (geo === state.geo) return;
+    if (state.last[geo]) await loadIndicator(state.last[geo].id, state.last[geo].year);
+    else { await setGeo(geo); clearIndicator(); }
+  }
+
+  function setupViews() {
+    el.views.innerHTML = Object.entries(state.catalog.maps).map(([geo, m]) =>
+      `<button type="button" data-view="${geo}" aria-pressed="false">${esc(m.label)}</button>`).join("");
+    el.views.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-view]");
+      if (b) switchView(b.dataset.view);
+    });
   }
 
   function clearIndicator() {
@@ -574,7 +606,7 @@
     state.data = null;
     paint(false);
     el.title.textContent = "Pick a topic to colour the map";
-    el.subtitle.textContent = `${state.catalog.indicators.length} indicators from UNDP, the World Bank and India's National Family Health Survey.`;
+    el.subtitle.textContent = mapOf().intro;
     el.legend.innerHTML = "";
     el.hint.hidden = false;
     [el.about, el.download, el.copy, el.tableWrap].forEach((n) => { n.hidden = true; });
@@ -584,10 +616,12 @@
     el.y0.textContent = el.y1.textContent = el.coverage.textContent = "";
     el.q.value = "";
     el.clear.hidden = true;
-    document.title = "Policy Lab";
+    document.title = state.geo === "world" ? "Policy Lab" : `${mapOf().label} · Policy Lab`;
+    svg.attr("aria-label", state.geo === "world" ? "World map" : "Map of " + mapOf().label);
     const url = new URL(location.href);
     url.searchParams.delete("i");
     url.searchParams.delete("y");
+    if (state.geo === "world") url.searchParams.delete("v"); else url.searchParams.set("v", state.geo);
     history.replaceState(null, "", url);
   }
 
@@ -650,7 +684,9 @@
     state.catalog = catalog;
     catalog.indicators.forEach((ind) => state.byId.set(ind.id, ind));
     const start = id && state.byId.has(id) ? state.byId.get(id) : null;
-    await setGeo(start ? start.geo : "world");
+    const v = params.get("v");
+    setupViews();
+    await setGeo(start ? start.geo : v in catalog.maps ? v : "world");
 
     setupSearch();
     setupMapEvents();
@@ -668,6 +704,7 @@
     });
 
     if (start) loadIndicator(start.id, +params.get("y") || null);
+    else clearIndicator();
   }
 
   init().catch((err) => {

@@ -9,10 +9,49 @@
 # domain      optional [low, high] for the colour scale; otherwise the 1st-99th percentile
 #             of all years, so colours mean the same thing in every year
 # keywords    extra words people might type to find this indicator
-# geo         world (countries, the default) or india (India's states and union territories)
+# geo         which map it belongs to, a key under `maps` below (default: world)
 #
 # NFHS indicators: code is the indicator's number in the NFHS-5 state fact sheets. Each has two
 # survey rounds, mapped as years 2016 (NFHS-4, 2015-16) and 2021 (NFHS-5, 2019-21).
+
+# The map views the reader can switch between. Each view has its own outlines and topics;
+# search and suggestions only show the topics of the current view. To add a country: build
+# its outlines into site/data/<file>, add a view here, and give its indicators `geo: <key>`.
+#   label        shown on the view switch (in_text: the same word inside a sentence, if different)
+#   file/object  TopoJSON file under site/ and the object in it holding the shapes
+#   noun         what the shapes are, in the plural ("countries")
+#   projection   equal-earth, or conic with parallels and a central meridian (equal-area)
+#   regions      true to show the world's region zoom buttons
+#   suggestions  indicator ids shown under the search box
+#   examples     words suggested when a search finds nothing
+#   intro        shown above the map before a topic is chosen
+#   map_note     optional line shown under the map (sources of the boundaries)
+maps:
+  world:
+    label: World
+    in_text: world
+    file: data/world.json
+    object: countries
+    noun: countries
+    projection: equal-earth
+    regions: true
+    suggestions: [hdi, child_mortality, internet_users, co2_per_capita]
+    examples: human development, child mortality, internet
+    intro: Topics from UNDP and the World Bank, for every country and year they cover.
+  india:
+    label: India
+    file: data/india.json
+    object: regions
+    noun: states and union territories
+    projection: conic
+    parallels: [12, 28]
+    central_meridian: 80
+    suggestions: [in_stunting, in_child_anaemia, in_vaccination, in_child_marriage]
+    examples: stunting, anaemia, vaccination
+    intro: Topics from India's National Family Health Survey, for every state and union territory.
+    map_note: >-
+      Boundaries: Survey of India, showing India's official boundaries. Hatched areas are
+      disputed between states.
 
 sources:
   hdr:
@@ -289,7 +328,7 @@ indicators:
     geo: india
     source: nfhs
     code: 81
-    title: Child stunting (India states)
+    title: Child stunting
     unit: "% of children under 5"
     format: ".1f"
     scale: linear
@@ -302,7 +341,7 @@ indicators:
     geo: india
     source: nfhs
     code: 82
-    title: Child wasting (India states)
+    title: Child wasting
     unit: "% of children under 5"
     format: ".1f"
     scale: linear
@@ -315,7 +354,7 @@ indicators:
     geo: india
     source: nfhs
     code: 84
-    title: Underweight children (India states)
+    title: Underweight children
     unit: "% of children under 5"
     format: ".1f"
     scale: linear
@@ -327,7 +366,7 @@ indicators:
     geo: india
     source: nfhs
     code: 92
-    title: Anaemia in children (India states)
+    title: Anaemia in children
     unit: "% of children 6-59 months"
     format: ".1f"
     scale: linear
@@ -339,7 +378,7 @@ indicators:
     geo: india
     source: nfhs
     code: 95
-    title: Anaemia in women (India states)
+    title: Anaemia in women
     unit: "% of women 15-49"
     format: ".1f"
     scale: linear
@@ -351,7 +390,7 @@ indicators:
     geo: india
     source: nfhs
     code: 57
-    title: Fully vaccinated children (India states)
+    title: Fully vaccinated children
     unit: "% of children 12-23 months"
     format: ".1f"
     scale: linear
@@ -366,7 +405,7 @@ indicators:
     geo: india
     source: nfhs
     code: 50
-    title: Institutional births (India states)
+    title: Institutional births
     unit: "% of births"
     format: ".1f"
     scale: linear
@@ -379,7 +418,7 @@ indicators:
     geo: india
     source: nfhs
     code: 27
-    title: Under-5 mortality rate (India states)
+    title: Under-5 mortality rate
     unit: deaths per 1,000 live births
     format: ".1f"
     scale: linear
@@ -392,7 +431,7 @@ indicators:
     geo: india
     source: nfhs
     code: 22
-    title: Fertility rate (India states)
+    title: Fertility rate
     unit: children per woman
     format: ".2f"
     scale: linear
@@ -404,7 +443,7 @@ indicators:
     geo: india
     source: nfhs
     code: 20
-    title: Child marriage (India states)
+    title: Child marriage
     unit: "% of women 20-24"
     format: ".1f"
     scale: linear
@@ -416,7 +455,7 @@ indicators:
     geo: india
     source: nfhs
     code: 9
-    title: Improved sanitation (India states)
+    title: Improved sanitation
     unit: "% of population"
     format: ".1f"
     scale: linear
@@ -429,7 +468,7 @@ indicators:
     geo: india
     source: nfhs
     code: 10
-    title: Clean cooking fuel (India states)
+    title: Clean cooking fuel
     unit: "% of households"
     format: ".1f"
     scale: linear
@@ -442,7 +481,7 @@ indicators:
     geo: india
     source: nfhs
     code: 122
-    title: Women with a bank account (India states)
+    title: Women with a bank account
     unit: "% of women 15-49"
     format: ".1f"
     scale: linear
@@ -455,7 +494,7 @@ indicators:
     geo: india
     source: nfhs
     code: 125
-    title: Spousal violence (India states)
+    title: Spousal violence
     unit: "% of ever-married women 18-49"
     format: ".1f"
     scale: linear

@@ -26,10 +26,12 @@ Pages serves `site/`.
   encourages. To see small countries, zoom in with the region buttons (Africa, Asia,
   Europe, Middle East, North & Central America, South America), the + / − buttons, double-click, trackpad pinch or Ctrl/⌘ +
   scroll, and drag to move around. Plain scrolling still scrolls the page.
-- **India: states** switches to a map of India's 28 states and 8 union territories, drawn
-  with the Survey of India's boundaries (India's official depiction), coloured by data from
-  the National Family Health Survey. Choosing any world topic, or a region button, switches
-  back. Each map remembers its last topic.
+- **Map views**: the World / India switch above the search box changes both the map and
+  the topics. The India view shows India's 28 states and 8 union territories, drawn with the
+  Survey of India's boundaries (India's official depiction), coloured by data from the
+  National Family Health Survey. Search and suggestions only show the current view's topics;
+  if a search has no match there, it offers the matching topics in the other view. Each view
+  remembers its last topic and year.
 - **Downloads** (`site/downloads/<id>.zip`) contain a tidy CSV (country or state code,
   name, year, value) exactly as the source published it, plus a README with the definition,
   source, citation, license and the list of changes made.
@@ -75,6 +77,15 @@ Pushing to `main` deploys `site/` through `.github/workflows/pages.yml`
    India indicator from NFHS, set `geo: india`, `source: nfhs` and the indicator's number in
    the NFHS-5 state fact sheet (for example `81` for child stunting).
 2. Run `fetch.py`, `build.py` and `pytest`, check it in the preview, and commit.
+
+### Adding a country view
+
+1. Write its state or province outlines to `site/data/<country>.json` as TopoJSON, with
+   one shape per region and its `name` as a property (see `build_india_geo.py`).
+2. Add a view under `maps:` in `pipeline/catalog.yaml` (label, file, projection,
+   suggestions), and the place codes it uses to `PLACES` in `build.py`.
+3. Add its indicators with `geo: <view key>`. The site needs no code changes: the switch,
+   search and suggestions come from the catalog.
 
 ## Data sources and attribution
 

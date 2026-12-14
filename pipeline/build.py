@@ -40,7 +40,7 @@ PLACES = {
     "world": {"code": "country_code", "name": "country", "noun": "countries",
               "code_help": "ISO 3166-1 alpha-3 code (XKX = Kosovo, World Bank code)",
               "dropped": "Regional, income-group and world aggregates were removed; only countries remain."},
-    "india": {"code": "state_code", "name": "state", "noun": "states and union territories",
+    "india": {"code": "state_code", "name": "state", "noun": "states and union territories of India",
               "code_help": "Local Government Directory (LGD) code of the state or union territory, "
                             "as used by the Government of India",
               "dropped": "The all-India row was removed; only states and union territories remain."},
@@ -218,7 +218,9 @@ def main() -> None:
     fetched = json.loads((RAW / "fetched.json").read_text(encoding="utf-8"))
     hdr, aggregates = read_hdr(), wdi_aggregates()
     nfhs, states = read_nfhs(), india_states()
-    ids = {"world": map_ids("world.json", "countries"), "india": map_ids("india.json", "regions")}
+    maps = cat["maps"]
+    assert set(maps) == set(PLACES), "every map view needs an entry in PLACES"
+    ids = {k: map_ids(m["file"].removeprefix("data/"), m["object"]) for k, m in maps.items()}
 
     (SITE_DATA / "ind").mkdir(parents=True, exist_ok=True)
     entries, names = [], {}
@@ -280,8 +282,14 @@ def main() -> None:
 
     sources = {k: {f: v[f] for f in ("name", "short", "url", "license", "license_url", "citation")}
                for k, v in cat["sources"].items()}
+    geo_of = {e["id"]: e["geo"] for e in entries}
+    for key, m in maps.items():
+        for sid in m["suggestions"]:
+            assert geo_of.get(sid) == key, f"suggestion {sid} is not an indicator of the {key} map"
+        m["topics"] = sum(g == key for g in geo_of.values())
+        m["map_note"] = " ".join(m.get("map_note", "").split())
     (SITE_DATA / "catalog.json").write_text(json.dumps(
-        {"sources": sources, "indicators": entries, "names": dict(sorted(names.items()))},
+        {"maps": maps, "sources": sources, "indicators": entries, "names": dict(sorted(names.items()))},
         indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"wrote catalog.json with {len(entries)} indicators")
 

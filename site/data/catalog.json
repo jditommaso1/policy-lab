@@ -1,4 +1,47 @@
 {
+ "maps": {
+  "world": {
+   "label": "World",
+   "in_text": "world",
+   "file": "data/world.json",
+   "object": "countries",
+   "noun": "countries",
+   "projection": "equal-earth",
+   "regions": true,
+   "suggestions": [
+    "hdi",
+    "child_mortality",
+    "internet_users",
+    "co2_per_capita"
+   ],
+   "examples": "human development, child mortality, internet",
+   "intro": "Topics from UNDP and the World Bank, for every country and year they cover.",
+   "topics": 19,
+   "map_note": ""
+  },
+  "india": {
+   "label": "India",
+   "file": "data/india.json",
+   "object": "regions",
+   "noun": "states and union territories",
+   "projection": "conic",
+   "parallels": [
+    12,
+    28
+   ],
+   "central_meridian": 80,
+   "suggestions": [
+    "in_stunting",
+    "in_child_anaemia",
+    "in_vaccination",
+    "in_child_marriage"
+   ],
+   "examples": "stunting, anaemia, vaccination",
+   "intro": "Topics from India's National Family Health Survey, for every state and union territory.",
+   "map_note": "Boundaries: Survey of India, showing India's official boundaries. Hatched areas are disputed between states.",
+   "topics": 14
+  }
+ },
  "sources": {
   "hdr": {
    "name": "UNDP Human Development Report 2026",
@@ -665,7 +708,7 @@
   {
    "id": "in_stunting",
    "geo": "india",
-   "title": "Child stunting (India states)",
+   "title": "Child stunting",
    "source": "nfhs",
    "code": "81",
    "unit": "% of children under 5",
@@ -703,7 +746,7 @@
   {
    "id": "in_wasting",
    "geo": "india",
-   "title": "Child wasting (India states)",
+   "title": "Child wasting",
    "source": "nfhs",
    "code": "82",
    "unit": "% of children under 5",
@@ -741,7 +784,7 @@
   {
    "id": "in_underweight",
    "geo": "india",
-   "title": "Underweight children (India states)",
+   "title": "Underweight children",
    "source": "nfhs",
    "code": "84",
    "unit": "% of children under 5",
@@ -778,7 +821,7 @@
   {
    "id": "in_child_anaemia",
    "geo": "india",
-   "title": "Anaemia in children (India states)",
+   "title": "Anaemia in children",
    "source": "nfhs",
    "code": "92",
    "unit": "% of children 6-59 months",
@@ -816,7 +859,7 @@
   {
    "id": "in_women_anaemia",
    "geo": "india",
-   "title": "Anaemia in women (India states)",
+   "title": "Anaemia in women",
    "source": "nfhs",
    "code": "95",
    "unit": "% of women 15-49",
@@ -854,7 +897,7 @@
   {
    "id": "in_vaccination",
    "geo": "india",
-   "title": "Fully vaccinated children (India states)",
+   "title": "Fully vaccinated children",
    "source": "nfhs",
    "code": "57",
    "unit": "% of children 12-23 months",
@@ -891,7 +934,7 @@
   {
    "id": "in_institutional_births",
    "geo": "india",
-   "title": "Institutional births (India states)",
+   "title": "Institutional births",
    "source": "nfhs",
    "code": "50",
    "unit": "% of births",
@@ -927,7 +970,7 @@
   {
    "id": "in_u5_mortality",
    "geo": "india",
-   "title": "Under-5 mortality rate (India states)",
+   "title": "Under-5 mortality rate",
    "source": "nfhs",
    "code": "27",
    "unit": "deaths per 1,000 live births",
@@ -964,7 +1007,7 @@
   {
    "id": "in_fertility",
    "geo": "india",
-   "title": "Fertility rate (India states)",
+   "title": "Fertility rate",
    "source": "nfhs",
    "code": "22",
    "unit": "children per woman",
@@ -1001,7 +1044,7 @@
   {
    "id": "in_child_marriage",
    "geo": "india",
-   "title": "Child marriage (India states)",
+   "title": "Child marriage",
    "source": "nfhs",
    "code": "20",
    "unit": "% of women 20-24",
@@ -1038,7 +1081,7 @@
   {
    "id": "in_sanitation",
    "geo": "india",
-   "title": "Improved sanitation (India states)",
+   "title": "Improved sanitation",
    "source": "nfhs",
    "code": "9",
    "unit": "% of population",
@@ -1075,7 +1118,7 @@
   {
    "id": "in_clean_fuel",
    "geo": "india",
-   "title": "Clean cooking fuel (India states)",
+   "title": "Clean cooking fuel",
    "source": "nfhs",
    "code": "10",
    "unit": "% of households",
@@ -1112,7 +1155,7 @@
   {
    "id": "in_women_bank_account",
    "geo": "india",
-   "title": "Women with a bank account (India states)",
+   "title": "Women with a bank account",
    "source": "nfhs",
    "code": "122",
    "unit": "% of women 15-49",
@@ -1149,7 +1192,7 @@
   {
    "id": "in_spousal_violence",
    "geo": "india",
-   "title": "Spousal violence (India states)",
+   "title": "Spousal violence",
    "source": "nfhs",
    "code": "125",
    "unit": "% of ever-married women 18-49",
