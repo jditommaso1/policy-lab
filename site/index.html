@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Lab</title>
+<meta name="description" content="Search a topic and see it mapped for every country, year by year. Human development and international data from UNDP and the World Bank, with the data to download.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23D97757'/%3E%3Cpath d='M2 16h28M16 2c5 4 5 24 0 28M16 2c-5 4-5 24 0 28' stroke='%23FAF9F5' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Apply a saved light/dark choice before first paint (otherwise the system setting is used).
+  try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./">Policy Lab</a>
+    <p class="tagline">Human development and international data, country by country, year by year.</p>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch between light and dark theme" title="Switch theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="search" aria-label="Find a topic">
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="text" role="combobox" autocomplete="off" spellcheck="false"
+             aria-label="Search a topic" aria-autocomplete="list" aria-expanded="false" aria-controls="results"
+             placeholder="Search a topic: human development, child mortality, internet…">
+      <button id="clear" class="icon-btn clear" type="button" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul id="results" class="results" role="listbox" aria-label="Matching topics" hidden></ul>
+    <p class="try" id="try">Try
+      <button type="button" data-id="hdi">Human Development Index</button>
+      <button type="button" data-id="child_mortality">Under-5 mortality</button>
+      <button type="button" data-id="internet_users">Internet users</button>
+      <button type="button" data-id="co2_per_capita">CO2 per capita</button>
+    </p>
+  </section>
+
+  <section class="card" aria-label="Map">
+    <div class="card-head">
+      <div class="heading">
+        <h1 id="title">Pick a topic to colour the map</h1>
+        <p id="subtitle" class="muted">19 indicators from UNDP and the World Bank, for every country and year they cover.</p>
+      </div>
+      <div id="legend" class="legend" aria-hidden="true"></div>
+    </div>
+
+    <div id="map" class="map">
+      <div id="map-hint" class="map-hint">Search above, or pick one of the suggestions.</div>
+    </div>
+
+    <div class="timeline" id="timeline" aria-disabled="true">
+      <button id="play" class="icon-btn play" type="button" aria-label="Play through the years" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <output id="year" class="year" for="slider">----</output>
+      <div class="slider-wrap">
+        <input id="slider" type="range" min="0" max="1" value="1" step="1" aria-label="Year" disabled>
+        <div class="slider-ends"><span id="y0"></span><span id="y1"></span></div>
+      </div>
+    </div>
+
+    <div class="card-foot">
+      <p id="coverage" class="muted small"></p>
+      <div class="actions">
+        <a id="download" class="btn primary" href="#" download hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+          <span>Download data</span><span id="dl-size" class="btn-note"></span>
+        </a>
+        <button id="copy" class="btn" type="button" hidden>Copy link</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about" hidden>
+    <p id="description"></p>
+    <p class="small muted" id="source-line"></p>
+  </section>
+
+  <details id="table-wrap" class="table-wrap" hidden>
+    <summary>Table of every country for <span id="table-year"></span></summary>
+    <div class="table-scroll">
+      <table id="table">
+        <thead><tr><th scope="col" class="num">Rank</th><th scope="col">Country</th><th scope="col" class="num">Value</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+</main>
+
+<footer class="wrap foot small muted">
+  <p>
+    Data: <a href="https://hdr.undp.org/data-center/documentation-and-downloads">UNDP Human Development Report 2026</a>
+    (CC BY 3.0 IGO) and <a href="https://databank.worldbank.org/source/world-development-indicators">World Bank World Development Indicators</a>
+    (CC BY 4.0). Every download includes the citation, license and a list of changes made.
+  </p>
+  <p>
+    Map outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain), with Crimea drawn as part
+    of Ukraine as both data sources count it. Borders shown do not imply any judgement on legal status.
+    Source code and data pipeline: <a href="https://github.com/jditommaso1/policy-lab">github.com/jditommaso1/policy-lab</a>.
+  </p>
+</footer>
+
+<div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+
+<script src="vendor/d3.v7.9.0.min.js"></script>
+<script src="vendor/topojson-client.v3.1.0.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

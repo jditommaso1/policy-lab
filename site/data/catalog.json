@@ -1,0 +1,858 @@
+{
+ "sources": {
+  "hdr": {
+   "name": "UNDP Human Development Report 2026",
+   "short": "UNDP HDR",
+   "url": "https://hdr.undp.org/data-center/documentation-and-downloads",
+   "license": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/igo/",
+   "citation": "United Nations Development Programme (2026). Human Development Report 2026, composite indices complete time series (1990-2025). New York. https://hdr.undp.org/data-center/documentation-and-downloads"
+  },
+  "wdi": {
+   "name": "World Bank World Development Indicators",
+   "short": "World Bank WDI",
+   "url": "https://databank.worldbank.org/source/world-development-indicators",
+   "license": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "World Bank (2026). World Development Indicators. Washington, DC. https://databank.worldbank.org/source/world-development-indicators"
+  }
+ },
+ "indicators": [
+  {
+   "id": "hdi",
+   "title": "Human Development Index",
+   "source": "hdr",
+   "code": "hdi",
+   "unit": "",
+   "format": ".3f",
+   "scale": "linear",
+   "domain": [
+    0.308,
+    0.955
+   ],
+   "keywords": [
+    "hdi",
+    "human development",
+    "undp",
+    "development",
+    "wellbeing",
+    "well-being",
+    "quality of life"
+   ],
+   "description": "A summary of three dimensions of human development: a long and healthy life (life expectancy), knowledge (years of schooling) and a decent standard of living (GNI per person). Runs from 0 to 1; higher is better.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 193,
+   "download": "downloads/hdi.zip",
+   "download_kb": 33,
+   "unmapped": []
+  },
+  {
+   "id": "ihdi",
+   "title": "Inequality-adjusted Human Development Index",
+   "source": "hdr",
+   "code": "ihdi",
+   "unit": "",
+   "format": ".3f",
+   "scale": "linear",
+   "domain": [
+    0.224,
+    0.896
+   ],
+   "keywords": [
+    "ihdi",
+    "inequality",
+    "inequality-adjusted",
+    "human development",
+    "undp"
+   ],
+   "description": "The HDI discounted for how unequally health, education and income are shared within a country. Equals the HDI when there is no inequality. Available from 2010.",
+   "years": [
+    2010,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 177,
+   "download": "downloads/ihdi.zip",
+   "download_kb": 14,
+   "unmapped": []
+  },
+  {
+   "id": "life_expectancy_undp",
+   "title": "Life expectancy at birth (UNDP)",
+   "source": "hdr",
+   "code": "le",
+   "unit": "years",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    44.5,
+    84.1
+   ],
+   "keywords": [
+    "life expectancy",
+    "longevity",
+    "health",
+    "mortality",
+    "lifespan",
+    "how long people live"
+   ],
+   "description": "The number of years a newborn would live if death rates at each age stayed as they are in that year. The HDI's health component.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 195,
+   "download": "downloads/life_expectancy_undp.zip",
+   "download_kb": 45,
+   "unmapped": []
+  },
+  {
+   "id": "expected_schooling",
+   "title": "Expected years of schooling",
+   "source": "hdr",
+   "code": "eys",
+   "unit": "years",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    3.42,
+    19.5
+   ],
+   "keywords": [
+    "education",
+    "schooling",
+    "school",
+    "enrolment",
+    "enrollment",
+    "years of school",
+    "children"
+   ],
+   "description": "Years of schooling a child entering school can expect to receive if current enrolment rates persist. Part of the HDI's education component.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 195,
+   "download": "downloads/expected_schooling.zip",
+   "download_kb": 59,
+   "unmapped": []
+  },
+  {
+   "id": "mean_schooling",
+   "title": "Mean years of schooling",
+   "source": "hdr",
+   "code": "mys",
+   "unit": "years",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    1.34,
+    13.7
+   ],
+   "keywords": [
+    "education",
+    "schooling",
+    "school",
+    "attainment",
+    "adults",
+    "years of school"
+   ],
+   "description": "Average years of education received by people aged 25 and older. Part of the HDI's education component.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 193,
+   "download": "downloads/mean_schooling.zip",
+   "download_kb": 58,
+   "unmapped": []
+  },
+  {
+   "id": "gni_per_capita",
+   "title": "GNI per capita (UNDP)",
+   "source": "hdr",
+   "code": "gnipc",
+   "unit": "international $ (2021 prices, PPP)",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    865.0,
+    107000.0
+   ],
+   "keywords": [
+    "gni",
+    "income",
+    "gross national income",
+    "wealth",
+    "economy",
+    "standard of living",
+    "per capita",
+    "ppp"
+   ],
+   "description": "Gross national income per person, in constant 2021 international dollars adjusted for differences in prices between countries (PPP). The HDI's income component.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 193,
+   "download": "downloads/gni_per_capita.zip",
+   "download_kb": 65,
+   "unmapped": []
+  },
+  {
+   "id": "gender_inequality",
+   "title": "Gender Inequality Index",
+   "source": "hdr",
+   "code": "gii",
+   "unit": "",
+   "format": ".3f",
+   "scale": "linear",
+   "domain": [
+    0.0247,
+    0.787
+   ],
+   "keywords": [
+    "gii",
+    "gender",
+    "women",
+    "inequality",
+    "equality",
+    "female",
+    "sexism",
+    "maternal"
+   ],
+   "description": "Gender gaps in reproductive health, empowerment (parliamentary seats, secondary education) and labour-force participation. Runs from 0 (women and men fare equally) to 1; lower is better.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 181,
+   "download": "downloads/gender_inequality.zip",
+   "download_kb": 26,
+   "unmapped": []
+  },
+  {
+   "id": "maternal_mortality",
+   "title": "Maternal mortality ratio",
+   "source": "hdr",
+   "code": "mmr",
+   "unit": "deaths per 100,000 live births",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    2.94,
+    1410.0
+   ],
+   "keywords": [
+    "maternal mortality",
+    "maternal health",
+    "childbirth",
+    "pregnancy",
+    "mothers",
+    "women",
+    "health"
+   ],
+   "description": "Deaths of women from pregnancy-related causes per 100,000 live births.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 193,
+   "download": "downloads/maternal_mortality.zip",
+   "download_kb": 65,
+   "unmapped": []
+  },
+  {
+   "id": "planetary_hdi",
+   "title": "Planetary pressures-adjusted HDI",
+   "source": "hdr",
+   "code": "phdi",
+   "unit": "",
+   "format": ".3f",
+   "scale": "linear",
+   "domain": [
+    0.277,
+    0.797
+   ],
+   "keywords": [
+    "phdi",
+    "planetary",
+    "environment",
+    "sustainability",
+    "carbon",
+    "climate",
+    "human development"
+   ],
+   "description": "The HDI adjusted downward for each country's carbon dioxide emissions and material footprint per person.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 156,
+   "download": "downloads/planetary_hdi.zip",
+   "download_kb": 26,
+   "unmapped": []
+  },
+  {
+   "id": "gdp_per_capita",
+   "title": "GDP per capita, PPP",
+   "source": "wdi",
+   "code": "NY.GDP.PCAP.PP.KD",
+   "unit": "international $ (2021 prices, PPP)",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    978.0,
+    114000.0
+   ],
+   "keywords": [
+    "gdp",
+    "income",
+    "economy",
+    "wealth",
+    "economic growth",
+    "per capita",
+    "ppp",
+    "rich",
+    "poor"
+   ],
+   "description": "Gross domestic product per person, in constant 2021 international dollars adjusted for differences in prices between countries (PPP).",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2025,
+   "countries": 199,
+   "download": "downloads/gdp_per_capita.zip",
+   "download_kb": 87,
+   "unmapped": []
+  },
+  {
+   "id": "child_mortality",
+   "title": "Under-5 mortality rate",
+   "source": "wdi",
+   "code": "SH.DYN.MORT",
+   "unit": "deaths per 1,000 live births",
+   "format": ",.0f",
+   "scale": "log",
+   "domain": [
+    2.7,
+    331.0
+   ],
+   "keywords": [
+    "child mortality",
+    "infant mortality",
+    "under-5",
+    "under five",
+    "children",
+    "health",
+    "deaths",
+    "babies"
+   ],
+   "description": "The probability that a newborn dies before reaching age five, per 1,000 live births.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "countries": 196,
+   "download": "downloads/child_mortality.zip",
+   "download_kb": 62,
+   "unmapped": []
+  },
+  {
+   "id": "extreme_poverty",
+   "title": "Extreme poverty ($3.00 a day)",
+   "source": "wdi",
+   "code": "SI.POV.DDAY",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0,
+    100
+   ],
+   "keywords": [
+    "poverty",
+    "extreme poverty",
+    "poor",
+    "income",
+    "$3",
+    "international poverty line",
+    "headcount"
+   ],
+   "description": "Share of people living on less than $3.00 a day (2021 PPP), the World Bank's international poverty line. Comes from household surveys, so most countries have data only in survey years.",
+   "years": [
+    1963,
+    2025
+   ],
+   "default_year": 2023,
+   "countries": 171,
+   "download": "downloads/extreme_poverty.zip",
+   "download_kb": 13,
+   "unmapped": []
+  },
+  {
+   "id": "gini",
+   "title": "Income inequality (Gini index)",
+   "source": "wdi",
+   "code": "SI.POV.GINI",
+   "unit": "",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    24.1,
+    59.5
+   ],
+   "keywords": [
+    "gini",
+    "inequality",
+    "income inequality",
+    "distribution",
+    "rich and poor"
+   ],
+   "description": "How unequally income or consumption is shared: 0 means everyone has the same, 100 means one person has everything. From household surveys, so most countries have data only in survey years.",
+   "years": [
+    1963,
+    2025
+   ],
+   "default_year": 2023,
+   "countries": 171,
+   "download": "downloads/gini.zip",
+   "download_kb": 14,
+   "unmapped": []
+  },
+  {
+   "id": "life_expectancy_wb",
+   "title": "Life expectancy at birth (World Bank)",
+   "source": "wdi",
+   "code": "SP.DYN.LE00.IN",
+   "unit": "years",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    36.3,
+    83.2
+   ],
+   "keywords": [
+    "life expectancy",
+    "longevity",
+    "health",
+    "mortality",
+    "lifespan",
+    "how long people live"
+   ],
+   "description": "The number of years a newborn would live if death rates at each age stayed as they are in that year. World Bank series, from UN Population Division estimates; starts in 1960.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "countries": 217,
+   "download": "downloads/life_expectancy_wb.zip",
+   "download_kb": 93,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "fertility",
+   "title": "Fertility rate",
+   "source": "wdi",
+   "code": "SP.DYN.TFRT.IN",
+   "unit": "births per woman",
+   "format": ".2f",
+   "scale": "linear",
+   "domain": [
+    1.15,
+    7.82
+   ],
+   "keywords": [
+    "fertility",
+    "births",
+    "birth rate",
+    "children per woman",
+    "population",
+    "demography"
+   ],
+   "description": "The number of children a woman would have if she lived through her childbearing years and had children at that year's age-specific rates.",
+   "years": [
+    1960,
+    2024
+   ],
+   "default_year": 2024,
+   "countries": 217,
+   "download": "downloads/fertility.zip",
+   "download_kb": 77,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "electricity_access",
+   "title": "Access to electricity",
+   "source": "wdi",
+   "code": "EG.ELC.ACCS.ZS",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0,
+    100
+   ],
+   "keywords": [
+    "electricity",
+    "energy",
+    "power",
+    "infrastructure",
+    "access"
+   ],
+   "description": "Share of people with access to electricity.",
+   "years": [
+    1990,
+    2024
+   ],
+   "default_year": 2024,
+   "countries": 216,
+   "download": "downloads/electricity_access.zip",
+   "download_kb": 34,
+   "unmapped": [
+    "CHI",
+    "GIB"
+   ]
+  },
+  {
+   "id": "safe_water",
+   "title": "Safely managed drinking water",
+   "source": "wdi",
+   "code": "SH.H2O.SMDW.ZS",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0,
+    100
+   ],
+   "keywords": [
+    "water",
+    "drinking water",
+    "sanitation",
+    "wash",
+    "clean water",
+    "infrastructure"
+   ],
+   "description": "Share of people using drinking water from a source on their premises, available when needed and free from contamination.",
+   "years": [
+    2000,
+    2024
+   ],
+   "default_year": 2024,
+   "countries": 151,
+   "download": "downloads/safe_water.zip",
+   "download_kb": 44,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "internet_users",
+   "title": "Internet users",
+   "source": "wdi",
+   "code": "IT.NET.USER.ZS",
+   "unit": "% of population",
+   "format": ".1f",
+   "scale": "linear",
+   "domain": [
+    0,
+    100
+   ],
+   "keywords": [
+    "internet",
+    "online",
+    "digital",
+    "technology",
+    "connectivity",
+    "ict"
+   ],
+   "description": "Share of people who used the internet in the last three months.",
+   "years": [
+    1990,
+    2025
+   ],
+   "default_year": 2024,
+   "countries": 213,
+   "download": "downloads/internet_users.zip",
+   "download_kb": 53,
+   "unmapped": [
+    "GIB"
+   ]
+  },
+  {
+   "id": "co2_per_capita",
+   "title": "CO2 emissions per capita",
+   "source": "wdi",
+   "code": "EN.GHG.CO2.PC.CE.AR5",
+   "unit": "tonnes CO2 per person",
+   "format": ",.1f",
+   "scale": "log",
+   "domain": [
+    0.000991,
+    42.6
+   ],
+   "keywords": [
+    "co2",
+    "carbon",
+    "emissions",
+    "climate",
+    "climate change",
+    "greenhouse gas",
+    "pollution",
+    "environment"
+   ],
+   "description": "Carbon dioxide emissions per person, excluding land use, land-use change and forestry. The World Bank takes this series from the EDGAR database.",
+   "years": [
+    1970,
+    2024
+   ],
+   "default_year": 2024,
+   "countries": 203,
+   "download": "downloads/co2_per_capita.zip",
+   "download_kb": 134,
+   "unmapped": [
+    "GIB"
+   ]
+  }
+ ],
+ "names": {
+  "ABW": "Aruba",
+  "AFG": "Afghanistan",
+  "AGO": "Angola",
+  "ALB": "Albania",
+  "AND": "Andorra",
+  "ARE": "United Arab Emirates",
+  "ARG": "Argentina",
+  "ARM": "Armenia",
+  "ASM": "American Samoa",
+  "ATG": "Antigua and Barbuda",
+  "AUS": "Australia",
+  "AUT": "Austria",
+  "AZE": "Azerbaijan",
+  "BDI": "Burundi",
+  "BEL": "Belgium",
+  "BEN": "Benin",
+  "BFA": "Burkina Faso",
+  "BGD": "Bangladesh",
+  "BGR": "Bulgaria",
+  "BHR": "Bahrain",
+  "BHS": "Bahamas",
+  "BIH": "Bosnia and Herzegovina",
+  "BLR": "Belarus",
+  "BLZ": "Belize",
+  "BMU": "Bermuda",
+  "BOL": "Bolivia (Plurinational State of)",
+  "BRA": "Brazil",
+  "BRB": "Barbados",
+  "BRN": "Brunei Darussalam",
+  "BTN": "Bhutan",
+  "BWA": "Botswana",
+  "CAF": "Central African Republic",
+  "CAN": "Canada",
+  "CHE": "Switzerland",
+  "CHI": "Channel Islands",
+  "CHL": "Chile",
+  "CHN": "China",
+  "CIV": "Côte d'Ivoire",
+  "CMR": "Cameroon",
+  "COD": "Congo (Democratic Republic of the)",
+  "COG": "Congo",
+  "COL": "Colombia",
+  "COM": "Comoros",
+  "CPV": "Cabo Verde",
+  "CRI": "Costa Rica",
+  "CUB": "Cuba",
+  "CUW": "Curacao",
+  "CYM": "Cayman Islands",
+  "CYP": "Cyprus",
+  "CZE": "Czechia",
+  "DEU": "Germany",
+  "DJI": "Djibouti",
+  "DMA": "Dominica",
+  "DNK": "Denmark",
+  "DOM": "Dominican Republic",
+  "DZA": "Algeria",
+  "ECU": "Ecuador",
+  "EGY": "Egypt",
+  "ERI": "Eritrea",
+  "ESP": "Spain",
+  "EST": "Estonia",
+  "ETH": "Ethiopia",
+  "FIN": "Finland",
+  "FJI": "Fiji",
+  "FRA": "France",
+  "FRO": "Faroe Islands",
+  "FSM": "Micronesia (Federated States of)",
+  "GAB": "Gabon",
+  "GBR": "United Kingdom",
+  "GEO": "Georgia",
+  "GHA": "Ghana",
+  "GIB": "Gibraltar",
+  "GIN": "Guinea",
+  "GMB": "Gambia",
+  "GNB": "Guinea-Bissau",
+  "GNQ": "Equatorial Guinea",
+  "GRC": "Greece",
+  "GRD": "Grenada",
+  "GRL": "Greenland",
+  "GTM": "Guatemala",
+  "GUM": "Guam",
+  "GUY": "Guyana",
+  "HKG": "Hong Kong, China (SAR)",
+  "HND": "Honduras",
+  "HRV": "Croatia",
+  "HTI": "Haiti",
+  "HUN": "Hungary",
+  "IDN": "Indonesia",
+  "IMN": "Isle of Man",
+  "IND": "India",
+  "IRL": "Ireland",
+  "IRN": "Iran (Islamic Republic of)",
+  "IRQ": "Iraq",
+  "ISL": "Iceland",
+  "ISR": "Israel",
+  "ITA": "Italy",
+  "JAM": "Jamaica",
+  "JOR": "Jordan",
+  "JPN": "Japan",
+  "KAZ": "Kazakhstan",
+  "KEN": "Kenya",
+  "KGZ": "Kyrgyzstan",
+  "KHM": "Cambodia",
+  "KIR": "Kiribati",
+  "KNA": "Saint Kitts and Nevis",
+  "KOR": "Korea (Republic of)",
+  "KWT": "Kuwait",
+  "LAO": "Lao People's Democratic Republic",
+  "LBN": "Lebanon",
+  "LBR": "Liberia",
+  "LBY": "Libya",
+  "LCA": "Saint Lucia",
+  "LIE": "Liechtenstein",
+  "LKA": "Sri Lanka",
+  "LSO": "Lesotho",
+  "LTU": "Lithuania",
+  "LUX": "Luxembourg",
+  "LVA": "Latvia",
+  "MAC": "Macao SAR, China",
+  "MAF": "St. Martin (French part)",
+  "MAR": "Morocco",
+  "MCO": "Monaco",
+  "MDA": "Moldova (Republic of)",
+  "MDG": "Madagascar",
+  "MDV": "Maldives",
+  "MEX": "Mexico",
+  "MHL": "Marshall Islands",
+  "MKD": "North Macedonia",
+  "MLI": "Mali",
+  "MLT": "Malta",
+  "MMR": "Myanmar",
+  "MNE": "Montenegro",
+  "MNG": "Mongolia",
+  "MNP": "Northern Mariana Islands",
+  "MOZ": "Mozambique",
+  "MRT": "Mauritania",
+  "MUS": "Mauritius",
+  "MWI": "Malawi",
+  "MYS": "Malaysia",
+  "NAM": "Namibia",
+  "NCL": "New Caledonia",
+  "NER": "Niger",
+  "NGA": "Nigeria",
+  "NIC": "Nicaragua",
+  "NLD": "Netherlands",
+  "NOR": "Norway",
+  "NPL": "Nepal",
+  "NRU": "Naoero",
+  "NZL": "New Zealand",
+  "OMN": "Oman",
+  "PAK": "Pakistan",
+  "PAN": "Panama",
+  "PER": "Peru",
+  "PHL": "Philippines",
+  "PLW": "Palau",
+  "PNG": "Papua New Guinea",
+  "POL": "Poland",
+  "PRI": "Puerto Rico (US)",
+  "PRK": "Korea (Democratic People's Rep. of)",
+  "PRT": "Portugal",
+  "PRY": "Paraguay",
+  "PSE": "Palestine, State of",
+  "PYF": "French Polynesia",
+  "QAT": "Qatar",
+  "ROU": "Romania",
+  "RUS": "Russian Federation",
+  "RWA": "Rwanda",
+  "SAU": "Saudi Arabia",
+  "SDN": "Sudan",
+  "SEN": "Senegal",
+  "SGP": "Singapore",
+  "SLB": "Solomon Islands",
+  "SLE": "Sierra Leone",
+  "SLV": "El Salvador",
+  "SMR": "San Marino",
+  "SOM": "Somalia",
+  "SRB": "Serbia",
+  "SSD": "South Sudan",
+  "STP": "Sao Tome and Principe",
+  "SUR": "Suriname",
+  "SVK": "Slovakia",
+  "SVN": "Slovenia",
+  "SWE": "Sweden",
+  "SWZ": "Eswatini (Kingdom of)",
+  "SXM": "Sint Maarten (Dutch part)",
+  "SYC": "Seychelles",
+  "SYR": "Syrian Arab Republic",
+  "TCA": "Turks and Caicos Islands",
+  "TCD": "Chad",
+  "TGO": "Togo",
+  "THA": "Thailand",
+  "TJK": "Tajikistan",
+  "TKM": "Turkmenistan",
+  "TLS": "Timor-Leste",
+  "TON": "Tonga",
+  "TTO": "Trinidad and Tobago",
+  "TUN": "Tunisia",
+  "TUR": "Türkiye",
+  "TUV": "Tuvalu",
+  "TZA": "Tanzania (United Republic of)",
+  "UGA": "Uganda",
+  "UKR": "Ukraine",
+  "URY": "Uruguay",
+  "USA": "United States",
+  "UZB": "Uzbekistan",
+  "VCT": "Saint Vincent and the Grenadines",
+  "VEN": "Venezuela (Bolivarian Republic of)",
+  "VGB": "British Virgin Islands",
+  "VIR": "Virgin Islands (U.S.)",
+  "VNM": "Viet Nam",
+  "VUT": "Vanuatu",
+  "WSM": "Samoa",
+  "XKX": "Kosovo",
+  "YEM": "Yemen",
+  "ZAF": "South Africa",
+  "ZMB": "Zambia",
+  "ZWE": "Zimbabwe"
+ }
+}
