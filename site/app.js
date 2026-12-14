@@ -17,6 +17,8 @@
     about: $("#about"), description: $("#description"), sourceLine: $("#source-line"),
     tableWrap: $("#table-wrap"), table: $("#table tbody"), tableYear: $("#table-year"),
     tooltip: $("#tooltip"), themeToggle: $("#theme-toggle"),
+    zoomIn: $("#zoom-in"), zoomOut: $("#zoom-out"), zoomReset: $("#zoom-reset"),
+    regions: $("#regions"), zoomHint: $("#zoom-hint"),
   };
 
   const state = {
@@ -156,32 +158,122 @@
   // ---------- map ----------
   const svg = d3.select(el.map).append("svg").attr("role", "img").attr("aria-label", "World map");
   const defs = svg.append("defs");
-  const pattern = defs.append("pattern").attr("id", "nodata").attr("width", 5).attr("height", 5)
-    .attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
-  pattern.append("rect").attr("width", 5).attr("height", 5).style("fill", "var(--nodata-bg)");
-  pattern.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 5).style("stroke", "var(--nodata-line)").attr("stroke-width", 1.4);
-  const gLand = svg.append("g");
-  const gDots = svg.append("g");
-  const hl = svg.append("path").attr("class", "hl");
-  const hlDot = svg.append("circle").attr("class", "hl").attr("r", 4.5).style("display", "none");
-  let projection, path, width = 0;
+  // Hatching for "no data": one copy for the legend, one for the map that is rescaled on zoom
+  // so its lines keep the same on-screen spacing.
+  const makePattern = (id) => {
+    const p = defs.append("pattern").attr("id", id).attr("width", 5).attr("height", 5)
+      .attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
+    p.append("rect").attr("width", 5).attr("height", 5).style("fill", "var(--nodata-bg)");
+    p.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 5).style("stroke", "var(--nodata-line)").attr("stroke-width", 1.4);
+    return p;
+  };
+  makePattern("nodata");
+  const mapPattern = makePattern("nodata-map");
+  const gZoom = svg.append("g");
+  const gLand = gZoom.append("g");
+  const gDots = gZoom.append("g");
+  const hl = gZoom.append("path").attr("class", "hl");
+  const hlDot = gZoom.append("circle").attr("class", "hl").style("display", "none");
+  let projection, path, width = 0, height = 0, zoomK = 1;
+
+  // Zoom: buttons, region presets, drag to pan, double-click, trackpad pinch, Ctrl/Cmd + scroll,
+  // and two-finger pinch on touch screens. Plain scrolling and one-finger swipes still scroll
+  // the page, so the map never traps the reader.
+  const DOT_R = () => (width < 600 ? 2.4 : 3.2);
+  const zoom = d3.zoom().scaleExtent([1, 14])
+    .filter((event) => {
+      if (event.type === "wheel") return event.ctrlKey || event.metaKey;
+      if (event.type === "touchstart") return event.touches.length > 1;
+      return !event.ctrlKey && !event.button;
+    })
+    .on("zoom", (event) => {
+      const t = event.transform;
+      zoomK = t.k;
+      gZoom.attr("transform", t);
+      mapPattern.attr("patternTransform", `rotate(45) scale(${1 / t.k})`);
+      gDots.selectAll("circle").attr("r", DOT_R() / Math.sqrt(t.k));
+      hlDot.attr("r", (DOT_R() + 1.3) / Math.sqrt(t.k));
+      el.zoomReset.disabled = t.k === 1 && t.x === 0 && t.y === 0;
+      el.zoomOut.disabled = t.k <= 1;
+      el.zoomIn.disabled = t.k >= 14;
+      if (event.sourceEvent) markRegion(null);   // dragged or pinched by hand
+    });
+  svg.call(zoom).on("dblclick.zoom", null)
+    .on("dblclick", (event) => svg.transition().duration(350).call(zoom.scaleBy, 2, d3.pointer(event)))
+    .style("touch-action", "pan-y");
+
+  // Regions as [west, south, east, north] in degrees.
+  const REGIONS = {
+    world: null,
+    europe: [-12, 35, 42, 71],
+    africa: [-19, -35, 52, 38],
+    middle_east: [25, 12, 63, 42],
+    asia: [60, -11, 150, 55],
+    americas: [-125, -56, -34, 50],
+  };
+
+  function zoomToRegion(name, animate = true) {
+    const box = REGIONS[name];
+    let t = d3.zoomIdentity;
+    if (box && projection) {
+      const [w, s, e, n] = box;
+      const edge = [];
+      for (let i = 0; i <= 20; i++) {
+        const lon = w + ((e - w) * i) / 20, lat = s + ((n - s) * i) / 20;
+        edge.push(projection([lon, s]), projection([lon, n]), projection([w, lat]), projection([e, lat]));
+      }
+      const [x0, x1] = d3.extent(edge, (p) => p[0]), [y0, y1] = d3.extent(edge, (p) => p[1]);
+      const k = Math.min(14, 0.96 / Math.max((x1 - x0) / width, (y1 - y0) / height));
+      t = d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    }
+    (animate ? svg.transition().duration(600) : svg).call(zoom.transform, t);
+    markRegion(name);
+  }
+
+  function markRegion(name) {
+    el.regions.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.region === name)));
+  }
+
+  function setupZoomControls() {
+    el.zoomIn.addEventListener("click", () => { markRegion(null); svg.transition().duration(300).call(zoom.scaleBy, 1.6); });
+    el.zoomOut.addEventListener("click", () => { markRegion(null); svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6); });
+    el.zoomReset.addEventListener("click", () => zoomToRegion("world"));
+    el.regions.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-region]");
+      if (b) zoomToRegion(b.dataset.region);
+    });
+    // Plain scrolling over the map scrolls the page; say how to zoom instead.
+    let hintTimer;
+    const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl";
+    el.zoomHint.textContent = `Hold ${mod} and scroll to zoom, or use the + button`;
+    svg.on("wheel.hint", (event) => {
+      if (event.ctrlKey || event.metaKey) return;
+      el.zoomHint.hidden = false;
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => { el.zoomHint.hidden = true; }, 1400);
+    });
+  }
 
   function layout() {
     const w = Math.round(el.map.clientWidth);
     if (!w || w === width) return;
     width = w;
     const land = { type: "FeatureCollection", features: state.features };
-    projection = d3.geoEqualEarth().fitWidth(width, land);
+    // Natural Earth projection: a compromise (like the Robinson projection) that gives
+    // mid- and high-latitude countries, e.g. in Europe, more room than an equal-area map.
+    projection = d3.geoNaturalEarth1().fitWidth(width, land);
     path = d3.geoPath(projection);
     const [[, y0], [, y1]] = path.bounds(land);
     projection.translate([projection.translate()[0], projection.translate()[1] - y0 + 2]);
-    const height = Math.ceil(y1 - y0 + 4);
+    height = Math.ceil(y1 - y0 + 4);
     svg.attr("viewBox", `0 0 ${width} ${height}`);
+    zoom.extent([[0, 0], [width, height]]).translateExtent([[0, 0], [width, height]]);
     gLand.selectAll("path").data(state.features, (d) => d.id).join("path")
       .attr("class", "country").attr("d", path);
     gDots.selectAll("circle").data(state.features.filter((d) => d.properties.dot), (d) => d.id).join("circle")
-      .attr("class", "dot").attr("r", width < 600 ? 2.4 : 3.2)
+      .attr("class", "dot")
       .attr("cx", (d) => projection(d.properties.dot)[0]).attr("cy", (d) => projection(d.properties.dot)[1]);
+    zoomToRegion("world", false);
     paint(false);
     if (state.hoverId) showHighlight(state.hoverId);
   }
@@ -206,7 +298,7 @@
       nodes.classed("empty", true).style("fill", null);
       return;
     }
-    const fill = (d) => { const v = valueOf(d.id); return v == null ? "url(#nodata)" : state.color(v); };
+    const fill = (d) => { const v = valueOf(d.id); return v == null ? "url(#nodata-map)" : state.color(v); };
     nodes.classed("empty", false);
     (animate ? nodes.transition().duration(state.playTimer ? 220 : 320) : nodes).style("fill", fill);
   }
@@ -474,6 +566,7 @@
 
     setupSearch();
     setupMapEvents();
+    setupZoomControls();
     setupTheme();
     layout();
     new ResizeObserver(() => { layout(); if (state.ind) renderLegend(); }).observe(el.map);

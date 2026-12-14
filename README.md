@@ -19,6 +19,10 @@ Pages serves `site/`.
   over time is a real change. Indicators spread over several orders of magnitude (income,
   mortality, CO2) use a log scale. Countries without data for the chosen year are hatched;
   hovering shows their most recent earlier value.
+- **Map** uses the Natural Earth projection, a compromise like the Robinson projection,
+  which gives mid-latitude countries more room than an equal-area map. Region buttons
+  (Africa, Americas, Asia, Europe, Middle East), the + / − buttons, dragging, double-click,
+  trackpad pinch and Ctrl/⌘ + scroll all zoom; plain scrolling still scrolls the page.
 - **Downloads** (`site/downloads/<id>.zip`) contain a tidy CSV (country code, country,
   year, value) exactly as the source published it, plus a README with the definition,
   source, citation, license and the list of changes made.

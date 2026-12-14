@@ -52,8 +52,29 @@
       <div id="legend" class="legend" aria-hidden="true"></div>
     </div>
 
+    <div id="regions" class="regions" role="group" aria-label="Zoom to a region">
+      <button type="button" data-region="world" aria-pressed="true">World</button>
+      <button type="button" data-region="africa" aria-pressed="false">Africa</button>
+      <button type="button" data-region="americas" aria-pressed="false">Americas</button>
+      <button type="button" data-region="asia" aria-pressed="false">Asia</button>
+      <button type="button" data-region="europe" aria-pressed="false">Europe</button>
+      <button type="button" data-region="middle_east" aria-pressed="false">Middle East</button>
+    </div>
+
     <div id="map" class="map">
       <div id="map-hint" class="map-hint">Search above, or pick one of the suggestions.</div>
+      <div class="zoom-ctrl" role="group" aria-label="Zoom">
+        <button id="zoom-in" class="icon-btn" type="button" aria-label="Zoom in" title="Zoom in">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button id="zoom-out" class="icon-btn" type="button" aria-label="Zoom out" title="Zoom out" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <button id="zoom-reset" class="icon-btn" type="button" aria-label="Show the whole world" title="Whole world" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+      <div id="zoom-hint" class="zoom-hint" hidden></div>
     </div>
 
     <div class="timeline" id="timeline" aria-disabled="true">
