@@ -1,34 +1,38 @@
-/* Policy Lab: warm ivory / clay palette, light and dark.
+/* Policy Lab: "Atlas" palette. Paper and navy ink by day, deep navy by night.
    Every colour is a custom property so the two themes swap in one place.
-   The map's sequential ramp (--ramp-0..6) is one hue, light->dark on the light theme and
-   dark->light on the dark theme, so small values always recede toward the page. */
+   The map's sequential ramp (--ramp-0..6) is ColorBrewer's yellow-green-blue (YlGnBu),
+   chosen to stay readable for colour-blind readers and in greyscale print. It runs
+   light->dark on the light theme and dark->light on the dark theme, so small values always
+   recede toward the page. */
 
 :root {
   color-scheme: light;
-  --page: #faf9f5;
+  --page: #f7f5f0;
   --surface: #ffffff;
-  --surface-2: #f3f1ea;
-  --ink: #141413;
-  --ink-2: #4d4c48;
-  --ink-3: #73726c;
-  --line: #e6e3d8;
-  --line-strong: #cfccc0;
-  --accent: #c6613f;        /* links, focus, primary button */
-  --accent-hover: #ad5032;
+  --surface-2: #efece4;
+  --ink: #1b2430;
+  --ink-2: #3e4856;
+  --ink-3: #5b6472;
+  --line: #e3ded3;
+  --line-strong: #c9c2b3;
+  --accent: #1f3a5f;        /* navy: links, focus, primary button, selected view */
+  --accent-hover: #2b4c7a;
   --accent-ink: #ffffff;
-  --land-empty: #e4e1d6;
-  --nodata-bg: #efede6;
-  --nodata-line: #c9c5b8;
-  --border: #faf9f5;         /* country borders: a gap in the page colour */
-  --hover: #141413;
-  --shadow: 0 1px 2px rgba(20, 20, 19, .06), 0 4px 16px rgba(20, 20, 19, .06);
-  --ramp-0: #f9ede6;
-  --ramp-1: #f2cdb9;
-  --ramp-2: #e9a98b;
-  --ramp-3: #d97757;
-  --ramp-4: #b4552f;
-  --ramp-5: #85391d;
-  --ramp-6: #521f0e;
+  --land-empty: #e9e5dc;
+  --nodata-bg: #efece4;
+  --nodata-line: #c4bdae;
+  --border: #ffffff;         /* country borders: a gap in the card colour */
+  --hover: #1b2430;
+  --tip-bg: rgba(27, 36, 48, .9);
+  --tip-ink: #f7f5f0;
+  --shadow: 0 1px 2px rgba(27, 36, 48, .06), 0 4px 16px rgba(27, 36, 48, .06);
+  --ramp-0: #edf8b1;
+  --ramp-1: #c7e9b4;
+  --ramp-2: #7fcdbb;
+  --ramp-3: #41b6c4;
+  --ramp-4: #1d91c0;
+  --ramp-5: #225ea8;
+  --ramp-6: #0c2c84;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 12px;
@@ -37,58 +41,62 @@
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --page: #262624;
-    --surface: #30302e;
-    --surface-2: #3a3936;
-    --ink: #f5f4ef;
-    --ink-2: #c8c6bc;
-    --ink-3: #9c9a92;
-    --line: #42413c;
-    --line-strong: #5a5953;
-    --accent: #d97757;
-    --accent-hover: #e48b6d;
-    --accent-ink: #1f1e1d;
-    --land-empty: #45443f;
-    --nodata-bg: #3a3936;
-    --nodata-line: #5f5d56;
-    --border: #30302e;
-    --hover: #f5f4ef;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
-    --ramp-0: #4a2a1f;
-    --ramp-1: #723a26;
-    --ramp-2: #a04e30;
-    --ramp-3: #d06b47;
-    --ramp-4: #e7987a;
-    --ramp-5: #f4c4ae;
-    --ramp-6: #fbe7dc;
+    --page: #0f1620;
+    --surface: #17202c;
+    --surface-2: #1f2a38;
+    --ink: #e8ecf1;
+    --ink-2: #bac3cf;
+    --ink-3: #8f9bab;
+    --line: #263243;
+    --line-strong: #3a485b;
+    --accent: #8dbbe8;
+    --accent-hover: #b0d0f0;
+    --accent-ink: #0f1620;
+    --land-empty: #253142;
+    --nodata-bg: #1f2a38;
+    --nodata-line: #43526a;
+    --border: #17202c;
+    --hover: #e8ecf1;
+    --tip-bg: rgba(232, 236, 241, .94);
+    --tip-ink: #0f1620;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 16px rgba(0, 0, 0, .3);
+    --ramp-0: #142f6e;
+    --ramp-1: #225ea8;
+    --ramp-2: #1d91c0;
+    --ramp-3: #41b6c4;
+    --ramp-4: #7fcdbb;
+    --ramp-5: #c7e9b4;
+    --ramp-6: #edf8b1;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #262624;
-  --surface: #30302e;
-  --surface-2: #3a3936;
-  --ink: #f5f4ef;
-  --ink-2: #c8c6bc;
-  --ink-3: #9c9a92;
-  --line: #42413c;
-  --line-strong: #5a5953;
-  --accent: #d97757;
-  --accent-hover: #e48b6d;
-  --accent-ink: #1f1e1d;
-  --land-empty: #45443f;
-  --nodata-bg: #3a3936;
-  --nodata-line: #5f5d56;
-  --border: #30302e;
-  --hover: #f5f4ef;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
-  --ramp-0: #4a2a1f;
-  --ramp-1: #723a26;
-  --ramp-2: #a04e30;
-  --ramp-3: #d06b47;
-  --ramp-4: #e7987a;
-  --ramp-5: #f4c4ae;
-  --ramp-6: #fbe7dc;
+  --page: #0f1620;
+  --surface: #17202c;
+  --surface-2: #1f2a38;
+  --ink: #e8ecf1;
+  --ink-2: #bac3cf;
+  --ink-3: #8f9bab;
+  --line: #263243;
+  --line-strong: #3a485b;
+  --accent: #8dbbe8;
+  --accent-hover: #b0d0f0;
+  --accent-ink: #0f1620;
+  --land-empty: #253142;
+  --nodata-bg: #1f2a38;
+  --nodata-line: #43526a;
+  --border: #17202c;
+  --hover: #e8ecf1;
+  --tip-bg: rgba(232, 236, 241, .94);
+  --tip-ink: #0f1620;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 16px rgba(0, 0, 0, .3);
+  --ramp-0: #142f6e;
+  --ramp-1: #225ea8;
+  --ramp-2: #1d91c0;
+  --ramp-3: #41b6c4;
+  --ramp-4: #7fcdbb;
+  --ramp-5: #c7e9b4;
+  --ramp-6: #edf8b1;
 }
 
 * { box-sizing: border-box; }
@@ -240,7 +248,7 @@ h1 { font: 600 1.6rem/1.25 var(--serif); margin: 0 0 4px; letter-spacing: -.01em
 .zoom-ctrl .icon-btn svg { width: 16px; height: 16px; }
 .zoom-hint {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
-  background: rgba(20, 20, 19, .78); color: #faf9f5; border-radius: 8px;
+  background: var(--tip-bg); color: var(--tip-ink); border-radius: 8px;
   padding: 8px 14px; font-size: .933rem; pointer-events: none;
 }
 .regions { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 0; }
