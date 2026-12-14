@@ -23,8 +23,8 @@ Pages serves `site/`.
   projection, which shows every country at its true relative size, so no country's colour
   gets extra visual weight from being stretched. Equal-area maps such as Equal Earth are what
   the UN General Assembly's non-binding "Correct the Map" resolution (4 September 2026)
-  encourages. To see small countries, zoom in with the region buttons (Africa, Americas,
-  Asia, Europe, Middle East), the + / − buttons, double-click, trackpad pinch or Ctrl/⌘ +
+  encourages. To see small countries, zoom in with the region buttons (Africa, Asia,
+  Europe, Middle East, North & Central America, South America), the + / − buttons, double-click, trackpad pinch or Ctrl/⌘ +
   scroll, and drag to move around. Plain scrolling still scrolls the page.
 - **Downloads** (`site/downloads/<id>.zip`) contain a tidy CSV (country code, country,
   year, value) exactly as the source published it, plus a README with the definition,

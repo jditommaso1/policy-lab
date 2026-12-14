@@ -209,7 +209,8 @@
     africa: [-19, -35, 52, 38],
     middle_east: [25, 12, 63, 42],
     asia: [60, -11, 150, 55],
-    americas: [-125, -56, -34, 50],
+    north_america: [-170, 7, -50, 75],   // Alaska to Greenland's west coast, down to Panama
+    south_america: [-82, -56, -34, 13],
   };
 
   function zoomToRegion(name, animate = true) {
