@@ -259,9 +259,10 @@
     if (!w || w === width) return;
     width = w;
     const land = { type: "FeatureCollection", features: state.features };
-    // Natural Earth projection: a compromise (like the Robinson projection) that gives
-    // mid- and high-latitude countries, e.g. in Europe, more room than an equal-area map.
-    projection = d3.geoNaturalEarth1().fitWidth(width, land);
+    // Equal Earth: an equal-area projection, so every country's colour covers its true share
+    // of the map. It is the projection the UN General Assembly's "Correct the Map" resolution
+    // (4 September 2026) encourages. Small countries are reached with the zoom controls.
+    projection = d3.geoEqualEarth().fitWidth(width, land);
     path = d3.geoPath(projection);
     const [[, y0], [, y1]] = path.bounds(land);
     projection.translate([projection.translate()[0], projection.translate()[1] - y0 + 2]);
