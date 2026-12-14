@@ -26,6 +26,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 
+from stamp import stamp
 from common import DOWNLOADS, RAW, ROOT, SITE_DATA, load_catalog, wdi_raw_path
 
 ZIP_DATE = (2020, 1, 1, 0, 0, 0)   # fixed timestamp so unchanged data gives identical zips
@@ -292,6 +293,7 @@ def main() -> None:
         {"maps": maps, "sources": sources, "indicators": entries, "names": dict(sorted(names.items()))},
         indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"wrote catalog.json with {len(entries)} indicators")
+    print(f"stamped index.html with site version {stamp()}")
 
 
 if __name__ == "__main__":

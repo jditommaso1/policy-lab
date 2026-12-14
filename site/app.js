@@ -31,6 +31,10 @@
     ranked: null, playTimer: null, hoverId: null, active: -1, matches: [],
   };
   const dataCache = new Map();
+  // Data files carry the site version (set by pipeline/stamp.py) so a cached old copy is never
+  // mixed with new code.
+  const VERSION = document.querySelector('meta[name="version"]')?.content;
+  const versioned = (url) => (VERSION ? `${url}?v=${VERSION}` : url);
 
   // ---------- helpers ----------
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
@@ -454,7 +458,7 @@
   // ---------- indicator + year ----------
   async function fetchData(id) {
     if (!dataCache.has(id)) {
-      dataCache.set(id, fetch(`data/ind/${id}.json`).then((r) => {
+      dataCache.set(id, fetch(versioned(`data/ind/${id}.json`)).then((r) => {
         if (!r.ok) throw new Error(`${r.status} loading ${id}`);
         return r.json();
       }));
@@ -554,7 +558,7 @@
   // ---------- switching maps ----------
   async function loadGeo(geo) {
     if (!state.geoCache[geo]) {
-      state.geoCache[geo] = fetch(mapOf(geo).file).then((r) => r.json()).then((topo) => {
+      state.geoCache[geo] = fetch(versioned(mapOf(geo).file)).then((r) => r.json()).then((topo) => {
         const features = topojson.feature(topo, topo.objects[mapOf(geo).object]).features;
         features.forEach(rewind);
         return features;
@@ -680,7 +684,7 @@
   async function init() {
     const params = new URLSearchParams(location.search);
     const id = params.get("i");
-    const catalog = await fetch("data/catalog.json").then((r) => r.json());
+    const catalog = await fetch(versioned("data/catalog.json")).then((r) => r.json());
     state.catalog = catalog;
     catalog.indicators.forEach((ind) => state.byId.set(ind.id, ind));
     const start = id && state.byId.has(id) ? state.byId.get(id) : null;

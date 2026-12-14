@@ -61,10 +61,13 @@ uv sync
 uv run python pipeline/fetch.py          # add --refresh to download everything again
 uv run python pipeline/build_geo.py
 uv run python pipeline/build_india_geo.py
-uv run python pipeline/build.py
+uv run python pipeline/build.py          # also stamps index.html with a site version
 uv run pytest
 uv run python -m http.server 8001 -d site   # preview at http://localhost:8001
 ```
+
+After editing `site/app.js` or `site/style.css` by hand, run `uv run python pipeline/stamp.py`
+so returning visitors get the new files instead of a cached mix (the tests check this).
 
 Pushing to `main` deploys `site/` through `.github/workflows/pages.yml`
 (repository Settings -> Pages -> Source: GitHub Actions).

@@ -18,7 +18,8 @@ from shapely.geometry import Point
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from build import PLACES, colour_domain, india_states, read_nfhs, sig  # noqa: E402
-from common import DOWNLOADS, RAW, SITE_DATA, load_catalog  # noqa: E402
+from common import DOWNLOADS, RAW, SITE, SITE_DATA, load_catalog  # noqa: E402
+from stamp import site_version  # noqa: E402
 
 # Places the World Bank reports on but Natural Earth's 1:50m map has no outline for.
 ALLOWED_UNMAPPED = {"CHI", "GIB"}
@@ -176,3 +177,12 @@ def test_map_views(site_catalog):
         assert m["topics"] == sum(g == key for g in geo_of.values()) > 0
         assert m["suggestions"] and all(geo_of[s] == key for s in m["suggestions"])
         assert m["projection"] in ("equal-earth", "conic")
+
+
+def test_site_version_stamp_is_current():
+    """index.html must name the current version of app.js, style.css and the data, or
+    returning visitors can get a mix of old and new files. Fix: uv run python pipeline/stamp.py"""
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    v = site_version()
+    for needed in (f'"app.js?v={v}"', f'"style.css?v={v}"', f'<meta name="version" content="{v}">'):
+        assert needed in html, needed
