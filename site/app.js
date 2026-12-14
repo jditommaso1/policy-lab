@@ -353,7 +353,11 @@
   }
 
   function makeColor(ind) {
-    const ramp = d3.range(7).map((i) => cssVar(`--ramp-${i}`));
+    // Blue marks the better end: the ramp runs worse -> better, so it is flipped where lower is
+    // better. Topics with no better end get the neutral (purple) ramp, low -> high.
+    const name = ind.better === "neutral" ? "--neutral" : "--ramp";
+    const ramp = d3.range(7).map((i) => cssVar(`${name}-${i}`));
+    if (ind.better === "low") ramp.reverse();
     const interp = d3.piecewise(d3.interpolateLab, ramp);
     const [lo, hi] = ind.domain;
     if (ind.scale !== "log") return d3.scaleSequential(interp).domain([lo, hi]).clamp(true);
@@ -462,6 +466,8 @@
     return { x, ticks, tickFmt };
   }
 
+  const betterNote = (ind) => ({ high: "higher is better", low: "lower is better" })[ind.better] || "";
+
   function renderLegend() {
     const ind = state.ind;
     if (!ind) { el.legend.innerHTML = ""; return; }
@@ -480,7 +486,7 @@
         ${ticks.map((t) => `<g class="tick" transform="translate(${x(t).toFixed(1)},0)"><line y1="${top + barH}" y2="${top + barH + 4}"/><text y="${top + barH + 16}" text-anchor="middle">${tickFmt(t)}</text></g>`).join("")}
         <rect x="${w + 18}" y="${top}" width="16" height="${barH}" rx="2" fill="url(#nodata)" stroke="var(--line-strong)" stroke-width=".5"/>
         <text x="${w + 38}" y="${top + barH - 1}">No data</text>
-        <text x="0" y="${top + barH + 32}">${unit}${ind.scale === "log" ? " · log scale" : ""}</text>
+        <text x="0" y="${top + barH + 32}">${unit}${ind.scale === "log" ? " · log scale" : ""}${betterNote(ind) ? " · " + betterNote(ind) : ""}</text>
       </svg>`;
   }
 
@@ -678,7 +684,7 @@
 
     // header
     const titleY = 62, subY = 92;
-    const sub = [ind.unit || "Index", `${src.short}`, label, state.geo === "world" ? "" : `${state.ind.places} ${view.noun}`]
+    const sub = [ind.unit || "Index", betterNote(ind), `${src.short}`, label, state.geo === "world" ? "" : `${state.ind.places} ${view.noun}`]
       .filter(Boolean).join("  ·  ");
     // legend
     const legW = 340, legX = pad, legY = 118, barH = 12;

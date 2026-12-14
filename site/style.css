@@ -1,9 +1,11 @@
 /* Policy Lab: "Atlas" palette. Paper and navy ink by day, deep navy by night.
    Every colour is a custom property so the two themes swap in one place.
-   The map's sequential ramp (--ramp-0..6) is ColorBrewer's yellow-green-blue (YlGnBu),
-   chosen to stay readable for colour-blind readers and in greyscale print. It runs
-   light->dark on the light theme and dark->light on the dark theme, so small values always
-   recede toward the page. */
+   The map's main ramp (--ramp-0..6) is ColorBrewer's yellow-green-blue (YlGnBu), chosen to
+   stay readable for colour-blind readers and in greyscale print. --ramp-0 is the worse end
+   and --ramp-6 the better end, which is always blue: app.js reverses the ramp for topics
+   where lower is better (child mortality, poverty...). On the dark theme the blue end is
+   lightened so it stays clear of the background. Topics with no better end (population,
+   trade...) use the purple --neutral-0..6 ramp instead, low to high. */
 
 :root {
   color-scheme: light;
@@ -33,6 +35,13 @@
   --ramp-4: #1d91c0;
   --ramp-5: #225ea8;
   --ramp-6: #0c2c84;
+  --neutral-0: #f2f0f7;
+  --neutral-1: #dadaeb;
+  --neutral-2: #bcbddc;
+  --neutral-3: #9e9ac8;
+  --neutral-4: #807dba;
+  --neutral-5: #6a51a3;
+  --neutral-6: #4a1486;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 12px;
@@ -60,13 +69,20 @@
     --tip-bg: rgba(232, 236, 241, .94);
     --tip-ink: #0f1620;
     --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 16px rgba(0, 0, 0, .3);
-    --ramp-0: #142f6e;
-    --ramp-1: #225ea8;
-    --ramp-2: #1d91c0;
+    --ramp-0: #edf8b1;
+    --ramp-1: #c7e9b4;
+    --ramp-2: #7fcdbb;
     --ramp-3: #41b6c4;
-    --ramp-4: #7fcdbb;
-    --ramp-5: #c7e9b4;
-    --ramp-6: #edf8b1;
+    --ramp-4: #1d91c0;
+    --ramp-5: #2b7fd4;
+    --ramp-6: #4a6fe3;
+    --neutral-0: #4b3a7a;
+    --neutral-1: #5f4c94;
+    --neutral-2: #7663ad;
+    --neutral-3: #8f7fc2;
+    --neutral-4: #ab9dd6;
+    --neutral-5: #c9bfe8;
+    --neutral-6: #e8e2f5;
   }
 }
 :root[data-theme="dark"] {
@@ -90,13 +106,20 @@
   --tip-bg: rgba(232, 236, 241, .94);
   --tip-ink: #0f1620;
   --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 16px rgba(0, 0, 0, .3);
-  --ramp-0: #142f6e;
-  --ramp-1: #225ea8;
-  --ramp-2: #1d91c0;
+  --ramp-0: #edf8b1;
+  --ramp-1: #c7e9b4;
+  --ramp-2: #7fcdbb;
   --ramp-3: #41b6c4;
-  --ramp-4: #7fcdbb;
-  --ramp-5: #c7e9b4;
-  --ramp-6: #edf8b1;
+  --ramp-4: #1d91c0;
+  --ramp-5: #2b7fd4;
+  --ramp-6: #4a6fe3;
+  --neutral-0: #4b3a7a;
+  --neutral-1: #5f4c94;
+  --neutral-2: #7663ad;
+  --neutral-3: #8f7fc2;
+  --neutral-4: #ab9dd6;
+  --neutral-5: #c9bfe8;
+  --neutral-6: #e8e2f5;
 }
 
 * { box-sizing: border-box; }

@@ -20,6 +20,10 @@ Pages serves `site/`.
   over time is a real change. Indicators spread over several orders of magnitude (income,
   mortality, CO2) use a log scale. Countries without data for the chosen year are hatched;
   hovering shows their most recent earlier value.
+- **Blue means better.** Each indicator says which end is better (`better: high` or
+  `low` in the catalog), and that end is drawn blue, so low child mortality and a high HDI
+  are both blue. The legend says "higher is better" or "lower is better". Indicators where
+  neither end is better (`better: neutral`: population, GDP, trade...) use a purple scale.
 - **Map** uses the [Equal Earth](https://en.wikipedia.org/wiki/Equal_Earth_projection)
   projection, which shows every country at its true relative size, so no country's colour
   gets extra visual weight from being stretched. Equal-area maps such as Equal Earth are what

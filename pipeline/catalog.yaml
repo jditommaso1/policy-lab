@@ -11,6 +11,8 @@
 #             of all years, so colours mean the same thing in every year
 # keywords    extra words people might type to find this indicator
 # theme       the group it is listed under when browsing topics
+# better      high, low or neutral: which end is better. The better end is drawn blue;
+#             neutral topics (population, trade share...) use a separate purple scale.
 # geo         which map it belongs to, a key under `maps` below (default: world)
 #
 # NFHS indicators: code is the indicator's number in the NFHS-5 state fact sheets. Each has two
@@ -105,6 +107,7 @@ sources:
 indicators:
   - id: hdi
     theme: Human development
+    better: high
     source: hdr
     code: hdi
     title: Human Development Index
@@ -119,6 +122,7 @@ indicators:
 
   - id: ihdi
     theme: Human development
+    better: high
     source: hdr
     code: ihdi
     title: Inequality-adjusted Human Development Index
@@ -132,6 +136,7 @@ indicators:
 
   - id: life_expectancy_undp
     theme: Health
+    better: high
     source: hdr
     code: le
     title: Life expectancy at birth (UNDP)
@@ -145,6 +150,7 @@ indicators:
 
   - id: expected_schooling
     theme: Education
+    better: high
     source: hdr
     code: eys
     title: Expected years of schooling
@@ -158,6 +164,7 @@ indicators:
 
   - id: mean_schooling
     theme: Education
+    better: high
     source: hdr
     code: mys
     title: Mean years of schooling
@@ -171,6 +178,7 @@ indicators:
 
   - id: gni_per_capita
     theme: Economy
+    better: high
     source: hdr
     code: gnipc
     title: GNI per capita (UNDP)
@@ -184,6 +192,7 @@ indicators:
 
   - id: gender_inequality
     theme: Gender
+    better: low
     source: hdr
     code: gii
     title: Gender Inequality Index
@@ -198,6 +207,7 @@ indicators:
 
   - id: maternal_mortality
     theme: Health
+    better: low
     source: hdr
     code: mmr
     title: Maternal mortality ratio
@@ -210,6 +220,7 @@ indicators:
 
   - id: planetary_hdi
     theme: Human development
+    better: high
     source: hdr
     code: phdi
     title: Planetary pressures-adjusted HDI
@@ -223,6 +234,7 @@ indicators:
 
   - id: gender_development
     theme: Gender
+    better: high
     source: hdr
     code: gdi
     title: Gender Development Index
@@ -236,6 +248,7 @@ indicators:
 
   - id: human_inequality
     theme: Poverty and inequality
+    better: low
     source: hdr
     code: coef_ineq
     title: Coefficient of human inequality
@@ -249,6 +262,7 @@ indicators:
 
   - id: income_inequality_undp
     theme: Poverty and inequality
+    better: low
     source: hdr
     code: ineq_inc
     title: Inequality in income
@@ -262,6 +276,7 @@ indicators:
 
   - id: material_footprint
     theme: Environment and energy
+    better: low
     source: hdr
     code: mf
     title: Material footprint per capita
@@ -275,6 +290,7 @@ indicators:
 
   - id: gdp_per_capita
     theme: Economy
+    better: high
     source: wdi
     code: NY.GDP.PCAP.PP.KD
     title: GDP per capita, PPP
@@ -288,6 +304,7 @@ indicators:
 
   - id: child_mortality
     theme: Health
+    better: low
     source: wdi
     code: SH.DYN.MORT
     title: Under-5 mortality rate
@@ -300,6 +317,7 @@ indicators:
 
   - id: extreme_poverty
     theme: Poverty and inequality
+    better: low
     source: wdi
     code: SI.POV.DDAY
     title: Extreme poverty ($3.00 a day)
@@ -315,6 +333,7 @@ indicators:
 
   - id: gini
     theme: Poverty and inequality
+    better: low
     source: wdi
     code: SI.POV.GINI
     title: Income inequality (Gini index)
@@ -329,6 +348,7 @@ indicators:
 
   - id: life_expectancy_wb
     theme: Health
+    better: high
     source: wdi
     code: SP.DYN.LE00.IN
     title: Life expectancy at birth (World Bank)
@@ -343,6 +363,7 @@ indicators:
 
   - id: fertility
     theme: Population
+    better: neutral
     source: wdi
     code: SP.DYN.TFRT.IN
     title: Fertility rate
@@ -356,6 +377,7 @@ indicators:
 
   - id: electricity_access
     theme: Environment and energy
+    better: high
     source: wdi
     code: EG.ELC.ACCS.ZS
     title: Access to electricity
@@ -369,6 +391,7 @@ indicators:
 
   - id: safe_water
     theme: Health
+    better: high
     source: wdi
     code: SH.H2O.SMDW.ZS
     title: Safely managed drinking water
@@ -383,6 +406,7 @@ indicators:
 
   - id: internet_users
     theme: Technology
+    better: high
     source: wdi
     code: IT.NET.USER.ZS
     title: Internet users
@@ -396,6 +420,7 @@ indicators:
 
   - id: co2_per_capita
     theme: Environment and energy
+    better: low
     source: wdi
     code: EN.GHG.CO2.PC.CE.AR5
     title: CO2 emissions per capita
@@ -411,6 +436,7 @@ indicators:
 
   - id: in_stunting
     theme: Health
+    better: low
     geo: india
     source: nfhs
     code: 81
@@ -425,6 +451,7 @@ indicators:
 
   - id: in_wasting
     theme: Health
+    better: low
     geo: india
     source: nfhs
     code: 82
@@ -439,6 +466,7 @@ indicators:
 
   - id: in_underweight
     theme: Health
+    better: low
     geo: india
     source: nfhs
     code: 84
@@ -452,6 +480,7 @@ indicators:
 
   - id: in_child_anaemia
     theme: Health
+    better: low
     geo: india
     source: nfhs
     code: 92
@@ -465,6 +494,7 @@ indicators:
 
   - id: in_women_anaemia
     theme: Health
+    better: low
     geo: india
     source: nfhs
     code: 95
@@ -478,6 +508,7 @@ indicators:
 
   - id: in_vaccination
     theme: Health
+    better: high
     geo: india
     source: nfhs
     code: 57
@@ -494,6 +525,7 @@ indicators:
 
   - id: in_institutional_births
     theme: Health
+    better: high
     geo: india
     source: nfhs
     code: 50
@@ -508,6 +540,7 @@ indicators:
 
   - id: in_u5_mortality
     theme: Health
+    better: low
     geo: india
     source: nfhs
     code: 27
@@ -522,6 +555,7 @@ indicators:
 
   - id: in_fertility
     theme: Population
+    better: neutral
     geo: india
     source: nfhs
     code: 22
@@ -535,6 +569,7 @@ indicators:
 
   - id: in_child_marriage
     theme: Gender
+    better: low
     geo: india
     source: nfhs
     code: 20
@@ -548,6 +583,7 @@ indicators:
 
   - id: in_sanitation
     theme: Living conditions
+    better: high
     geo: india
     source: nfhs
     code: 9
@@ -562,6 +598,7 @@ indicators:
 
   - id: in_clean_fuel
     theme: Living conditions
+    better: high
     geo: india
     source: nfhs
     code: 10
@@ -576,6 +613,7 @@ indicators:
 
   - id: in_women_bank_account
     theme: Gender
+    better: high
     geo: india
     source: nfhs
     code: 122
@@ -590,6 +628,7 @@ indicators:
 
   - id: in_spousal_violence
     theme: Gender
+    better: low
     geo: india
     source: nfhs
     code: 125

@@ -342,7 +342,7 @@ def main() -> None:
 
         unmapped = sorted(set(values) - ids[ind["geo"]])
         entry = {
-            "id": ind["id"], "geo": ind["geo"], "theme": ind["theme"], "title": ind["title"], "source": ind["source"],
+            "id": ind["id"], "geo": ind["geo"], "theme": ind["theme"], "better": ind["better"], "title": ind["title"], "source": ind["source"],
             "code": str(ind["code"]), "unit": ind["unit"], "format": ind["format"], "scale": ind["scale"],
             "domain": colour_domain(df["value"], ind), "keywords": ind["keywords"],
             "description": " ".join(ind["description"].split()),

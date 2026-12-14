@@ -35,12 +35,15 @@ def load_catalog() -> dict:
         cat = yaml.safe_load(f)
     with open(ROOT / "pipeline" / "catalog_bulk.yaml", encoding="utf-8") as f:
         bulk = yaml.safe_load(f)
+    better = {code: side for side, codes in bulk.pop("better").items() for code in codes.split()}
     for theme, by_source in bulk.items():
         for source, entries in by_source.items():
             assert source in WB_SOURCES, f"bulk source must be one of {list(WB_SOURCES)}"
             for code, title in entries.items():
                 cat["indicators"].append({"id": slug(title), "theme": theme, "source": source,
-                                          "code": code, "title": title, "bulk": True})
+                                          "code": code, "title": title, "bulk": True,
+                                          "better": better.pop(code, "high")})
+    assert not better, f"better: codes not in the list: {sorted(better)}"
     ids = [i["id"] for i in cat["indicators"]]
     dupes = {i for i in ids if ids.count(i) > 1}
     assert not dupes, f"duplicate indicator ids: {dupes}"
