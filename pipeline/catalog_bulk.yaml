@@ -8,8 +8,8 @@
 # Left out on purpose: SIPRI military series (SIPRI's terms limit redistribution to under 10%
 # of a data set), and series the World Bank has moved to its archive.
 #
-# `better` says which end of each scale is better; it is drawn gold. Codes not listed are
-# better when high. Neutral topics, where neither end is better, use a separate warm grey scale.
+# `better` says which end of each scale is better; it is drawn bright cyan. Codes not listed are
+# better when high. Neutral topics, where neither end is better, use a separate cool grey scale.
 
 better:
   low: >-

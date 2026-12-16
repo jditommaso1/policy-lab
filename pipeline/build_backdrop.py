@@ -1,7 +1,7 @@
 """The animated hexagon backdrop, written inline into site/index.html.
 
-A port of the "Backdrop" scene from the author's Orange HUD theme for the Claude desktop
-app: a dim hex grid on near-black, two ember glows, orange traces that walk the hexagon
+A port of the "Backdrop" scene from the author's HUD theme for the Claude desktop app
+(recoloured cyan): a dim hex grid on near-black, two soft glows, traces that walk the hexagon
 edges (each carrying a slow travelling pulse) and lit cells that breathe, denser toward the
 lower right. It is built once from a fixed seed, so it is the same on every build.
 

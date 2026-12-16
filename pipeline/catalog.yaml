@@ -11,8 +11,8 @@
 #             of all years, so colours mean the same thing in every year
 # keywords    extra words people might type to find this indicator
 # theme       the group it is listed under when browsing topics
-# better      high, low or neutral: which end is better. The better end is drawn gold;
-#             neutral topics (population, trade share...) use a separate warm grey scale.
+# better      high, low or neutral: which end is better. The better end is drawn bright cyan;
+#             neutral topics (population, trade share...) use a separate cool grey scale.
 # geo         which map it belongs to, a key under `maps` below (default: world)
 #
 # NFHS indicators: code is the indicator's number in the NFHS-5 state fact sheets. Each has two

@@ -20,14 +20,15 @@ Pages serves `site/`.
   over time is a real change. Indicators spread over several orders of magnitude (income,
   mortality, CO2) use a log scale. Countries without data for the chosen year are hatched;
   hovering shows their most recent earlier value.
-- **Gold means better.** The map scale runs from ember red (worse) through orange to gold
-  (better). Each indicator says which end is better (`better: high` or `low` in the
-  catalog), and that end is drawn gold, so low child mortality and a high HDI are both gold.
-  The legend says "higher is better" or "lower is better". Indicators where neither end is
-  better (`better: neutral`: population, GDP, trade...) use a warm grey scale.
-- **Look**: one dark theme, the author's "Orange HUD" theme for the Claude desktop app:
-  ember-dark frosted panels, warm off-white text and orange accents (`site/style.css`).
-  Behind everything is its animated backdrop, a hexagon grid with orange traces. `pipeline/build_backdrop.py` writes it
+- **Bright cyan means better.** The map scale runs from violet (worse) through blue and cyan
+  to a bright ice-cyan (better), getting steadily lighter. Each indicator says which end is
+  better (`better: high` or `low` in the catalog), and that end is drawn bright, so low child
+  mortality and a high HDI are both ice-cyan. The legend says "higher is better" or "lower is
+  better". Indicators where neither end is better (`better: neutral`: population, GDP,
+  trade...) use a cool grey scale.
+- **Look**: one dark theme, "Cyan HUD", a cyan recolouring of the author's HUD theme for the
+  Claude desktop app: teal-black frosted panels, cool off-white text and cyan accents
+  (`site/style.css`). Behind everything is its animated backdrop, a hexagon grid with cyan traces. `pipeline/build_backdrop.py` writes it
   into `index.html` as one inline SVG; CSS in `style.css` animates it, with no script running
   per frame. It never catches clicks, pauses while the map is in use (animating it made
   zooming noticeably less smooth), and stays still for readers who ask for reduced motion.

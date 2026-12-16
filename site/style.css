@@ -1,53 +1,54 @@
-/* Policy Lab: the "Orange HUD" palette, matching the author's theme for the Claude desktop
-   app. One dark theme: ember-dark panels and warm off-white text over an animated hexagon
-   backdrop, with orange (#ff7d26) for links, focus, buttons and selected controls.
-   Panels are frosted glass (--glass, the app's tint #120a06 at 74%) so the backdrop shows
+/* Policy Lab: the "Cyan HUD" palette. One dark theme: deep teal-black panels and cool
+   off-white text over an animated hexagon backdrop, with cyan (#22d3e6) for links, focus,
+   buttons and selected controls. (It began as the author's orange theme for the Claude desktop
+   app; every colour kept its lightness and moved to a cyan hue, so contrast is unchanged.)
+   Panels are frosted glass (--glass, the tint #040e0f at 74%) so the backdrop shows
    through; --surface stays solid for dropdowns, tooltips and exported map images.
-   The map's main ramp (--ramp-0..6) is the upper part of matplotlib's "inferno" (sampled
-   0.48 to 0.98): ember red -> orange -> gold, perceptually even and readable for colour-blind
-   readers, and it matches the ember backdrop. --ramp-0 is the worse end and --ramp-6 the
-   better end, which is always gold: app.js reverses the ramp for topics where lower is
-   better (child mortality, poverty...). Every step is at least 3:1 against the panel.
-   Topics with no better end (population, trade...) use the warm grey "ash" --neutral-0..6
-   ramp, low to high, also at least 3:1 so low values don't vanish into the ocean. */
+   The map's main ramp (--ramp-0..6) runs violet -> blue -> cyan -> ice, rising steadily in
+   lightness (OKLCH L 0.56 to 0.955), so it reads in order for colour-blind readers too and
+   matches the cyan backdrop. --ramp-0 is the worse end and --ramp-6 the better end, which is
+   always bright ice-cyan: app.js reverses the ramp for topics where lower is better (child
+   mortality, poverty...). Every step is at least 3.7:1 against the panel.
+   Topics with no better end (population, trade...) use the cool grey "slate" --neutral-0..6
+   ramp, low to high, also at least 3.9:1 so low values don't vanish into the ocean. */
 
 :root {
   color-scheme: dark;
-  --page: #0d0704;
-  --surface: #180e08;
-  --surface-2: #24160d;
-  --glass: rgba(18, 10, 6, .74);
-  --ink: #fbeee4;
-  --ink-2: #e0c9b8;
-  --ink-3: #bfa391;
-  --heading: #ffb27a;
-  --line: #3a2414;
-  --line-strong: #5c3b22;
-  --accent: #ff7d26;        /* orange: links, focus, primary button, selected view */
-  --accent-hover: #ff9a55;
-  --accent-ink: #120a06;
-  --land-empty: #3b2717;
-  --nodata-bg: #24160d;
-  --nodata-line: #5c3b22;
-  --border: #120a06;         /* country borders */
-  --hover: #fbeee4;
-  --tip-bg: rgba(251, 238, 228, .94);
-  --tip-ink: #120a06;
+  --page: #030a0b;
+  --surface: #051315;
+  --surface-2: #071d20;
+  --glass: rgba(4, 14, 15, .74);
+  --ink: #e3f5f7;
+  --ink-2: #b5d5d9;
+  --ink-3: #8bb1b6;
+  --heading: #57dbe9;
+  --line: #083034;
+  --line-strong: #0e4d53;
+  --accent: #22d3e6;        /* cyan: links, focus, primary button, selected view */
+  --accent-hover: #67e8f9;
+  --accent-ink: #040e0f;
+  --land-empty: #0f3236;
+  --nodata-bg: #071d20;
+  --nodata-line: #0e4d53;
+  --border: #040e0f;         /* country borders */
+  --hover: #e3f5f7;
+  --tip-bg: rgba(227, 245, 247, .94);
+  --tip-ink: #040e0f;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35);
-  --ramp-0: #b3325a;
-  --ramp-1: #d24644;
-  --ramp-2: #e9612b;
-  --ramp-3: #f78410;
-  --ramp-4: #fcac11;
-  --ramp-5: #f6d543;
-  --ramp-6: #f5f992;
-  --neutral-0: #7b6f67;
-  --neutral-1: #8e837a;
-  --neutral-2: #a2978f;
-  --neutral-3: #b5aca4;
-  --neutral-4: #cac1b9;
-  --neutral-5: #ded7cf;
-  --neutral-6: #f3ede6;
+  --ramp-0: #8459c3;
+  --ramp-1: #797adf;
+  --ramp-2: #6a9af2;
+  --ramp-3: #5db9fc;
+  --ramp-4: #5fd6fe;
+  --ramp-5: #77f0fc;
+  --ramp-6: #c1fff6;
+  --neutral-0: #67747a;
+  --neutral-1: #7b878e;
+  --neutral-2: #8f9ca2;
+  --neutral-3: #a3b0b7;
+  --neutral-4: #b8c5cd;
+  --neutral-5: #cddbe2;
+  --neutral-6: #e3f1f8;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 12px;
@@ -184,7 +185,7 @@ h1 { font: 600 1.6rem/1.25 var(--serif); margin: 0 0 4px; letter-spacing: -.01em
 .map svg:active { cursor: grabbing; }
 .map .country.empty, .map .dot.empty { fill: var(--land-empty); }
 .map .dot { stroke: var(--border); stroke-width: 1; }
-/* A light outline with a dark edge, so it shows on both the dark and the gold end of the ramp. */
+/* A light outline with a dark edge, so it shows on both the dark and the bright end of the ramp. */
 .map .hl { fill: none; stroke: var(--hover); stroke-width: 1.6; pointer-events: none; filter: drop-shadow(0 0 1.2px #000) drop-shadow(0 0 .6px #000); }
 .map-hint {
   position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
@@ -306,26 +307,26 @@ td.nodata { color: var(--ink-3); }
 .foot p { margin: 0 0 6px; max-width: 900px; }
 .foot a { color: inherit; }
 
-/* Backdrop: the animated hexagon scene from the author's Orange HUD theme for the Claude app
+/* Backdrop: the animated hexagon scene from the author's HUD theme for the Claude app, in cyan
    (markup written into index.html by pipeline/build_backdrop.py). Shown on the dark theme,
    fixed behind everything and never catching clicks; content sits on frosted panels over it.
    CSS animation only. Readers who ask for reduced motion get the still grid. */
 .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .backdrop svg { display: block; width: 100%; height: 100%; }
-.bd-base { fill: #0d0704; }
-.bd-grid { fill: none; stroke: #2b170b; stroke-width: 1.2; }
-.bd-ember-in { stop-color: #5a2a0c; stop-opacity: .55; }
-.bd-ember-out { stop-color: #5a2a0c; stop-opacity: 0; }
-.bd-ember2-in { stop-color: #3a1a08; stop-opacity: .45; }
-.bd-ember2-out { stop-color: #3a1a08; stop-opacity: 0; }
-.bd-trace { fill: none; stroke: #ff7d26; stroke-width: 1.6; stroke-opacity: .38; stroke-linejoin: round; }
-.bd-glow { fill: none; stroke: #ff7d26; stroke-width: 7; stroke-opacity: .22; stroke-linecap: round; stroke-dasharray: 9 100; stroke-dashoffset: 9; animation: bd-run 14s linear infinite; }
-.bd-pulse { fill: none; stroke: #ffd6a8; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 103; stroke-dashoffset: 6; animation: bd-run 14s linear infinite; }
+.bd-base { fill: #030a0b; }
+.bd-grid { fill: none; stroke: #002225; stroke-width: 1.2; }
+.bd-ember-in { stop-color: #054247; stop-opacity: .55; }
+.bd-ember-out { stop-color: #054247; stop-opacity: 0; }
+.bd-ember2-in { stop-color: #022a2e; stop-opacity: .45; }
+.bd-ember2-out { stop-color: #022a2e; stop-opacity: 0; }
+.bd-trace { fill: none; stroke: #22d3e6; stroke-width: 1.6; stroke-opacity: .38; stroke-linejoin: round; }
+.bd-glow { fill: none; stroke: #22d3e6; stroke-width: 7; stroke-opacity: .22; stroke-linecap: round; stroke-dasharray: 9 100; stroke-dashoffset: 9; animation: bd-run 14s linear infinite; }
+.bd-pulse { fill: none; stroke: #a1edf6; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 6 103; stroke-dashoffset: 6; animation: bd-run 14s linear infinite; }
 .bd-s1 { animation-duration: 18s; animation-delay: -6s; }
 .bd-s2 { animation-duration: 22s; animation-delay: -11s; }
 .bd-s3 { animation-duration: 16s; animation-delay: -3s; }
-.bd-tip { fill: #ffd6a8; opacity: .7; }
-.bd-cell { fill: #ff7d26; fill-opacity: .07; stroke: #ff7d26; stroke-opacity: .25; stroke-width: 1; animation: bd-breathe 9s ease-in-out infinite alternate; }
+.bd-tip { fill: #a1edf6; opacity: .7; }
+.bd-cell { fill: #22d3e6; fill-opacity: .07; stroke: #22d3e6; stroke-opacity: .25; stroke-width: 1; animation: bd-breathe 9s ease-in-out infinite alternate; }
 .bd-b1 { animation-duration: 12s; animation-delay: -4s; }
 .bd-b2 { animation-duration: 15s; animation-delay: -9s; }
 .backdrop.paused :is(.bd-glow, .bd-pulse, .bd-cell) { animation-play-state: paused; }
@@ -352,7 +353,7 @@ td.nodata { color: var(--ink-3); }
 /* ...and the credits are its bottom band: no gap, the card's bottom border as the divider, and the
    same width as the card (which sits inside main's 20px padding). */
 .foot { max-width: none; margin: 0 max(20px, calc(50% - 640px)) 24px; border-top: 0; border-radius: 0 0 var(--radius) var(--radius); }
-/* Headings in the HUD's warm orange */
+/* Headings in the HUD's light cyan */
 .brand, h1 { color: var(--heading); }
 
 @media (max-width: 640px) {
