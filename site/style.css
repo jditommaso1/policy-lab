@@ -4,8 +4,9 @@
    app; every colour kept its lightness and moved to a cyan hue, so contrast is unchanged.)
    Panels are frosted glass (--glass, the tint #040e0f at 74%) so the backdrop shows
    through; --surface stays solid for dropdowns, tooltips and exported map images.
-   The map's main ramp (--ramp-0..6) runs violet -> blue -> cyan -> ice, rising steadily in
-   lightness (OKLCH L 0.56 to 0.955), so it reads in order for colour-blind readers too and
+   The map's main ramp (--ramp-0..6) runs red -> magenta -> violet -> blue -> cyan -> ice,
+   rising steadily in lightness (OKLCH L 0.56 to 0.955, hue turning from 25 down through 360
+   to 185), so it reads in order for colour-blind readers too and
    matches the cyan backdrop. --ramp-0 is the worse end and --ramp-6 the better end, which is
    always bright ice-cyan: app.js reverses the ramp for topics where lower is better (child
    mortality, poverty...). Every step is at least 3.7:1 against the panel.
@@ -35,12 +36,12 @@
   --tip-bg: rgba(227, 245, 247, .94);
   --tip-ink: #040e0f;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35);
-  --ramp-0: #8459c3;
-  --ramp-1: #797adf;
-  --ramp-2: #6a9af2;
-  --ramp-3: #5db9fc;
-  --ramp-4: #5fd6fe;
-  --ramp-5: #77f0fc;
+  --ramp-0: #cc3336;
+  --ramp-1: #d25293;
+  --ramp-2: #c578db;
+  --ramp-3: #a8a4fc;
+  --ramp-4: #9acaff;
+  --ramp-5: #9ce8fe;
   --ramp-6: #c1fff6;
   --neutral-0: #67747a;
   --neutral-1: #7b878e;
