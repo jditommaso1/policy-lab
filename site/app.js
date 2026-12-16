@@ -20,7 +20,7 @@
     download: $("#download"), dlSize: $("#dl-size"), copy: $("#copy"), mapMenu: $("#map-menu"),
     about: $("#about"), description: $("#description"), sourceLine: $("#source-line"),
     tableWrap: $("#table-wrap"), table: $("#table tbody"), tableYear: $("#table-year"),
-    tooltip: $("#tooltip"), themeToggle: $("#theme-toggle"),
+    tooltip: $("#tooltip"),
     zoomIn: $("#zoom-in"), zoomOut: $("#zoom-out"), zoomReset: $("#zoom-reset"),
     regions: $("#regions"), zoomHint: $("#zoom-hint"), mapSource: $("#map-source"), views: $("#views"),
   };
@@ -668,7 +668,7 @@
 
   // ---------- map download ----------
   // Rebuilds the current view (topic, year, map, zoom) as a standalone SVG with title, legend
-  // and credits, in the current theme's colours. PNG is the same SVG drawn on a canvas at 2x.
+  // and credits, in the site's colours. PNG is the same SVG drawn on a canvas at 2x.
   const EXPORT_W = 1200;
 
   function mapSvgMarkup() {
@@ -784,7 +784,7 @@
 
   // ---------- playback ----------
   // ---------- backdrop ----------
-  // The animated backdrop (dark theme) costs frame time, enough to make zooming noticeably less
+  // The animated backdrop costs frame time, enough to make zooming noticeably less
   // smooth, so it pauses while the map is in use: pointer or keyboard focus on the map card, or
   // the years playing. Event-driven only; nothing runs per frame.
   const backdropUse = { hover: false, focus: false };
@@ -824,24 +824,6 @@
   }
 
   // ---------- theme ----------
-  function setupTheme() {
-    el.themeToggle.addEventListener("click", () => {
-      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-      const now = document.documentElement.dataset.theme || (dark ? "dark" : "light");
-      const next = now === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) { /* private mode */ }
-      recolor();
-    });
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolor);
-  }
-
-  function recolor() {
-    if (!state.ind) return;
-    state.color = makeColor(state.ind);
-    renderLegend();
-    paint(false);
-  }
 
   // d3-geo draws on the sphere, where a ring running the "wrong" way encloses the rest of the
   // globe. Simplification can flip a few rings, so turn any polygon covering more than half
@@ -870,7 +852,6 @@
     setupSearch();
     setupMapEvents();
     setupZoomControls();
-    setupTheme();
     setupMapMenu();
     setupBackdrop();
     new ResizeObserver(() => { layout(); if (state.ind) renderLegend(); }).observe(el.map);

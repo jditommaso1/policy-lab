@@ -24,8 +24,9 @@ Pages serves `site/`.
   `low` in the catalog), and that end is drawn blue, so low child mortality and a high HDI
   are both blue. The legend says "higher is better" or "lower is better". Indicators where
   neither end is better (`better: neutral`: population, GDP, trade...) use a purple scale.
-- **Backdrop** (dark theme only): an animated hexagon grid with orange traces, from the
-  author's Orange HUD theme for the Claude desktop app. `pipeline/build_backdrop.py` writes it
+- **Look**: one dark theme, the author's "Orange HUD" theme for the Claude desktop app:
+  ember-dark frosted panels, warm off-white text and orange accents (`site/style.css`).
+  Behind everything is its animated backdrop, a hexagon grid with orange traces. `pipeline/build_backdrop.py` writes it
   into `index.html` as one inline SVG; CSS in `style.css` animates it, with no script running
   per frame. It never catches clicks, pauses while the map is in use (animating it made
   zooming noticeably less smooth), and stays still for readers who ask for reduced motion.
@@ -47,7 +48,7 @@ Pages serves `site/`.
   name, year, value) exactly as the source published it, plus a README with the definition,
   source, citation, license and the list of changes made.
 - **Map images**: "Download map" saves exactly what is on screen (topic, year, view and
-  zoom, in the current light or dark theme) as a PNG image (2400 px wide, for slides) or an
+  zoom, in the site's colours) as a PNG image (2400 px wide, for slides) or an
   SVG vector file (for print and editing). Each image carries its title, legend, data source
   and license, boundary credit, and a link back to the same view. They are drawn in the
   browser, so nothing is stored on a server.
@@ -63,7 +64,7 @@ pipeline/
   fetch.py       downloads raw inputs into data/raw/ (not committed)
   build_geo.py   Natural Earth outlines -> site/data/world.json
   build_india_geo.py   Survey of India state/UT outlines -> site/data/india.json
-  build_backdrop.py    the dark theme's animated hexagon backdrop -> inline SVG in site/index.html
+  build_backdrop.py    the animated hexagon backdrop -> inline SVG in site/index.html
   india_states.csv     the 36 states/UTs: LGD code, name, NFHS code, history notes for tooltips
   build.py       raw data -> site/data/catalog.json, site/data/ind/<id>.json, site/downloads/<id>.zip
   tests/         checks on everything written to site/

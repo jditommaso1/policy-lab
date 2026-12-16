@@ -1,113 +1,38 @@
-/* Policy Lab: "Atlas" palette. Paper and navy ink by day, deep navy by night.
-   Every colour is a custom property so the two themes swap in one place.
+/* Policy Lab: the "Orange HUD" palette, matching the author's theme for the Claude desktop
+   app. One dark theme: ember-dark panels and warm off-white text over an animated hexagon
+   backdrop, with orange (#ff7d26) for links, focus, buttons and selected controls.
+   Panels are frosted glass (--glass, the app's tint #120a06 at 74%) so the backdrop shows
+   through; --surface stays solid for dropdowns, tooltips and exported map images.
    The map's main ramp (--ramp-0..6) is ColorBrewer's yellow-green-blue (YlGnBu), chosen to
-   stay readable for colour-blind readers and in greyscale print. --ramp-0 is the worse end
-   and --ramp-6 the better end, which is always blue: app.js reverses the ramp for topics
-   where lower is better (child mortality, poverty...). On the dark theme the blue end is
-   lightened so it stays clear of the background. Topics with no better end (population,
-   trade...) use the purple --neutral-0..6 ramp instead, low to high. */
+   stay readable for colour-blind readers. --ramp-0 is the worse end and --ramp-6 the better
+   end, which is always blue: app.js reverses the ramp for topics where lower is better
+   (child mortality, poverty...). The blue end is lightened to stay clear of the dark panel.
+   Topics with no better end (population, trade...) use the purple --neutral-0..6 ramp, low
+   to high, starting light enough (3:1) that low values don't vanish into the ocean. */
 
 :root {
-  color-scheme: light;
-  --page: #f7f5f0;
-  --surface: #ffffff;
-  --surface-2: #efece4;
-  --ink: #1b2430;
-  --ink-2: #3e4856;
-  --ink-3: #5b6472;
-  --line: #e3ded3;
-  --line-strong: #c9c2b3;
-  --accent: #1f3a5f;        /* navy: links, focus, primary button, selected view */
-  --accent-hover: #2b4c7a;
-  --accent-ink: #ffffff;
-  --land-empty: #e9e5dc;
-  --nodata-bg: #efece4;
-  --nodata-line: #c4bdae;
-  --border: #ffffff;         /* country borders: a gap in the card colour */
-  --hover: #1b2430;
-  --tip-bg: rgba(27, 36, 48, .9);
-  --tip-ink: #f7f5f0;
-  --shadow: 0 1px 2px rgba(27, 36, 48, .06), 0 4px 16px rgba(27, 36, 48, .06);
-  --ramp-0: #edf8b1;
-  --ramp-1: #c7e9b4;
-  --ramp-2: #7fcdbb;
-  --ramp-3: #41b6c4;
-  --ramp-4: #1d91c0;
-  --ramp-5: #225ea8;
-  --ramp-6: #0c2c84;
-  --neutral-0: #f2f0f7;
-  --neutral-1: #dadaeb;
-  --neutral-2: #bcbddc;
-  --neutral-3: #9e9ac8;
-  --neutral-4: #807dba;
-  --neutral-5: #6a51a3;
-  --neutral-6: #4a1486;
-  --glass: var(--surface);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --radius: 12px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) {
-    color-scheme: dark;
-    --page: #0f1620;
-    --surface: #17202c;
-    --surface-2: #1f2a38;
-    --ink: #e8ecf1;
-    --ink-2: #bac3cf;
-    --ink-3: #8f9bab;
-    --line: #263243;
-    --line-strong: #3a485b;
-    --accent: #8dbbe8;
-    --accent-hover: #b0d0f0;
-    --accent-ink: #0f1620;
-    --land-empty: #253142;
-    --nodata-bg: #1f2a38;
-    --nodata-line: #43526a;
-    --border: #17202c;
-    --hover: #e8ecf1;
-    --tip-bg: rgba(232, 236, 241, .94);
-    --tip-ink: #0f1620;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 16px rgba(0, 0, 0, .3);
-    --ramp-0: #edf8b1;
-    --ramp-1: #c7e9b4;
-    --ramp-2: #7fcdbb;
-    --ramp-3: #41b6c4;
-    --ramp-4: #1d91c0;
-    --ramp-5: #2b7fd4;
-    --ramp-6: #4a6fe3;
-    --neutral-0: #4b3a7a;
-    --neutral-1: #5f4c94;
-    --neutral-2: #7663ad;
-    --neutral-3: #8f7fc2;
-    --neutral-4: #ab9dd6;
-    --neutral-5: #c9bfe8;
-    --neutral-6: #e8e2f5;
-    --glass: rgba(23, 32, 44, .8);
-  }
-}
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0f1620;
-  --surface: #17202c;
-  --surface-2: #1f2a38;
-  --ink: #e8ecf1;
-  --ink-2: #bac3cf;
-  --ink-3: #8f9bab;
-  --line: #263243;
-  --line-strong: #3a485b;
-  --accent: #8dbbe8;
-  --accent-hover: #b0d0f0;
-  --accent-ink: #0f1620;
-  --land-empty: #253142;
-  --nodata-bg: #1f2a38;
-  --nodata-line: #43526a;
-  --border: #17202c;
-  --hover: #e8ecf1;
-  --tip-bg: rgba(232, 236, 241, .94);
-  --tip-ink: #0f1620;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 16px rgba(0, 0, 0, .3);
+  --page: #0d0704;
+  --surface: #180e08;
+  --surface-2: #24160d;
+  --glass: rgba(18, 10, 6, .74);
+  --ink: #fbeee4;
+  --ink-2: #e0c9b8;
+  --ink-3: #bfa391;
+  --heading: #ffb27a;
+  --line: #3a2414;
+  --line-strong: #5c3b22;
+  --accent: #ff7d26;        /* orange: links, focus, primary button, selected view */
+  --accent-hover: #ff9a55;
+  --accent-ink: #120a06;
+  --land-empty: #3b2717;
+  --nodata-bg: #24160d;
+  --nodata-line: #5c3b22;
+  --border: #120a06;         /* country borders */
+  --hover: #fbeee4;
+  --tip-bg: rgba(251, 238, 228, .94);
+  --tip-ink: #120a06;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35);
   --ramp-0: #edf8b1;
   --ramp-1: #c7e9b4;
   --ramp-2: #7fcdbb;
@@ -115,14 +40,16 @@
   --ramp-4: #1d91c0;
   --ramp-5: #2b7fd4;
   --ramp-6: #4a6fe3;
-  --neutral-0: #4b3a7a;
-  --neutral-1: #5f4c94;
-  --neutral-2: #7663ad;
-  --neutral-3: #8f7fc2;
-  --neutral-4: #ab9dd6;
-  --neutral-5: #c9bfe8;
+  --neutral-0: #6b58a8;
+  --neutral-1: #7f6bbb;
+  --neutral-2: #9282c8;
+  --neutral-3: #a698d4;
+  --neutral-4: #bbb0e0;
+  --neutral-5: #d2caec;
   --neutral-6: #e8e2f5;
-  --glass: rgba(23, 32, 44, .8);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 12px;
 }
 
 * { box-sizing: border-box; }
@@ -161,11 +88,6 @@ a:hover { color: var(--accent-hover); }
 .icon-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); }
 .icon-btn:disabled { opacity: .4; cursor: default; }
 .icon-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#theme-toggle { align-self: center; }
-#theme-toggle .moon { display: none; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) #theme-toggle .moon { display: inline; } :root:where(:not([data-theme="light"])) #theme-toggle .sun { display: none; } }
-:root[data-theme="dark"] #theme-toggle .moon { display: inline; }
-:root[data-theme="dark"] #theme-toggle .sun { display: none; }
 
 /* Search */
 .search { position: relative; margin: 22px auto 14px; max-width: 720px; }
@@ -385,7 +307,7 @@ td.nodata { color: var(--ink-3); }
    (markup written into index.html by pipeline/build_backdrop.py). Shown on the dark theme,
    fixed behind everything and never catching clicks; content sits on frosted panels over it.
    CSS animation only. Readers who ask for reduced motion get the still grid. */
-.backdrop { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .backdrop svg { display: block; width: 100%; height: 100%; }
 .bd-base { fill: #0d0704; }
 .bd-grid { fill: none; stroke: #2b170b; stroke-width: 1.2; }
@@ -410,19 +332,14 @@ td.nodata { color: var(--ink-3); }
   .bd-glow, .bd-pulse { display: none; }
   .bd-cell { animation: none; }
 }
-:root[data-theme="dark"] .backdrop { display: block; }
-:root[data-theme="dark"] :is(.top, .search-box, .views, .try button, .card, .foot) { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+/* Frosted panels over the backdrop */
+:is(.top, .search-box, .views, .try button, .card, .foot) { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.foot { border-radius: var(--radius); padding: 18px 20px; margin-top: 24px; margin-bottom: 24px; border: 1px solid var(--line); }
 /* Labels that sit straight on the backdrop get a dark halo, so a trace behind them can't wash them out */
-:root[data-theme="dark"] :is(.views-label, .try) { text-shadow: 0 0 2px #0d0704, 0 0 4px #0d0704, 0 0 8px #0d0704; }
-:root[data-theme="dark"] .try button { text-shadow: none; }
-:root[data-theme="dark"] .foot { border-radius: var(--radius); padding: 18px 20px; margin-top: 24px; margin-bottom: 24px; border: 1px solid var(--line); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .backdrop { display: block; }
-  :root:not([data-theme="light"]) :is(.top, .search-box, .views, .try button, .card, .foot) { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-  :root:not([data-theme="light"]) :is(.views-label, .try) { text-shadow: 0 0 2px #0d0704, 0 0 4px #0d0704, 0 0 8px #0d0704; }
-  :root:not([data-theme="light"]) .try button { text-shadow: none; }
-  :root:not([data-theme="light"]) .foot { border-radius: var(--radius); padding: 18px 20px; margin-top: 24px; margin-bottom: 24px; border: 1px solid var(--line); }
-}
+:is(.views-label, .try) { text-shadow: 0 0 2px #0d0704, 0 0 4px #0d0704, 0 0 8px #0d0704; }
+.try button { text-shadow: none; }
+/* Headings in the HUD's warm orange */
+.brand, h1 { color: var(--heading); }
 
 @media (max-width: 640px) {
   .tagline { display: none; }
