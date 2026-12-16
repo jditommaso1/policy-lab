@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="version" content="0cc1c2dc0f">
+<meta name="version" content="54b26cac61">
 <title>Policy Lab</title>
 <meta name="description" content="Search a topic and see it mapped for every country, or for India's states, year by year. Human development data from UNDP, the World Bank and India's National Family Health Survey, with the data to download.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23120A06' stroke='%23FF7D26' stroke-width='1.5'/%3E%3Cpath d='M2 16h28M16 2c5 4 5 24 0 28M16 2c-5 4-5 24 0 28' stroke='%23FF7D26' stroke-width='2' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=0cc1c2dc0f">
+<link rel="stylesheet" href="style.css?v=54b26cac61">
 </head>
 <body>
 <!-- backdrop:start -->
@@ -199,22 +199,21 @@
         <button id="copy" class="btn" type="button" hidden>Copy link</button>
       </div>
     </div>
-  </section>
-
-  <section id="about" class="about" hidden>
-    <p id="description"></p>
-    <p class="small muted" id="source-line"></p>
-  </section>
-
-  <details id="table-wrap" class="table-wrap" hidden>
-    <summary>Table of every country for <span id="table-year"></span></summary>
-    <div class="table-scroll">
-      <table id="table">
-        <thead><tr><th scope="col" class="num">Rank</th><th scope="col">Country</th><th scope="col" class="num">Value</th></tr></thead>
-        <tbody></tbody>
-      </table>
+    <div id="about" class="about" hidden>
+      <p id="description"></p>
+      <p class="small muted" id="source-line"></p>
     </div>
-  </details>
+    <details id="table-wrap" class="table-wrap" hidden>
+      <summary>Table of every country for <span id="table-year"></span></summary>
+      <div class="table-scroll">
+        <table id="table">
+          <thead><tr><th scope="col" class="num">Rank</th><th scope="col">Country</th><th scope="col" class="num">Value</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
 </main>
 
 <footer class="wrap foot small muted">
@@ -240,6 +239,6 @@
 
 <script src="vendor/d3.v7.9.0.min.js"></script>
 <script src="vendor/topojson-client.v3.1.0.min.js"></script>
-<script src="app.js?v=0cc1c2dc0f"></script>
+<script src="app.js?v=54b26cac61"></script>
 </body>
 </html>
