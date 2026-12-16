@@ -3,12 +3,13 @@
    backdrop, with orange (#ff7d26) for links, focus, buttons and selected controls.
    Panels are frosted glass (--glass, the app's tint #120a06 at 74%) so the backdrop shows
    through; --surface stays solid for dropdowns, tooltips and exported map images.
-   The map's main ramp (--ramp-0..6) is ColorBrewer's yellow-green-blue (YlGnBu), chosen to
-   stay readable for colour-blind readers. --ramp-0 is the worse end and --ramp-6 the better
-   end, which is always blue: app.js reverses the ramp for topics where lower is better
-   (child mortality, poverty...). The blue end is lightened to stay clear of the dark panel.
-   Topics with no better end (population, trade...) use the purple --neutral-0..6 ramp, low
-   to high, starting light enough (3:1) that low values don't vanish into the ocean. */
+   The map's main ramp (--ramp-0..6) is the upper part of matplotlib's "inferno" (sampled
+   0.48 to 0.98): ember red -> orange -> gold, perceptually even and readable for colour-blind
+   readers, and it matches the ember backdrop. --ramp-0 is the worse end and --ramp-6 the
+   better end, which is always gold: app.js reverses the ramp for topics where lower is
+   better (child mortality, poverty...). Every step is at least 3:1 against the panel.
+   Topics with no better end (population, trade...) use the warm grey "ash" --neutral-0..6
+   ramp, low to high, also at least 3:1 so low values don't vanish into the ocean. */
 
 :root {
   color-scheme: dark;
@@ -33,20 +34,20 @@
   --tip-bg: rgba(251, 238, 228, .94);
   --tip-ink: #120a06;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35);
-  --ramp-0: #edf8b1;
-  --ramp-1: #c7e9b4;
-  --ramp-2: #7fcdbb;
-  --ramp-3: #41b6c4;
-  --ramp-4: #1d91c0;
-  --ramp-5: #2b7fd4;
-  --ramp-6: #4a6fe3;
-  --neutral-0: #6b58a8;
-  --neutral-1: #7f6bbb;
-  --neutral-2: #9282c8;
-  --neutral-3: #a698d4;
-  --neutral-4: #bbb0e0;
-  --neutral-5: #d2caec;
-  --neutral-6: #e8e2f5;
+  --ramp-0: #b3325a;
+  --ramp-1: #d24644;
+  --ramp-2: #e9612b;
+  --ramp-3: #f78410;
+  --ramp-4: #fcac11;
+  --ramp-5: #f6d543;
+  --ramp-6: #f5f992;
+  --neutral-0: #7b6f67;
+  --neutral-1: #8e837a;
+  --neutral-2: #a2978f;
+  --neutral-3: #b5aca4;
+  --neutral-4: #cac1b9;
+  --neutral-5: #ded7cf;
+  --neutral-6: #f3ede6;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 12px;
@@ -183,7 +184,8 @@ h1 { font: 600 1.6rem/1.25 var(--serif); margin: 0 0 4px; letter-spacing: -.01em
 .map svg:active { cursor: grabbing; }
 .map .country.empty, .map .dot.empty { fill: var(--land-empty); }
 .map .dot { stroke: var(--border); stroke-width: 1; }
-.map .hl { fill: none; stroke: var(--hover); stroke-width: 1.6; pointer-events: none; }
+/* A light outline with a dark edge, so it shows on both the dark and the gold end of the ramp. */
+.map .hl { fill: none; stroke: var(--hover); stroke-width: 1.6; pointer-events: none; filter: drop-shadow(0 0 1.2px #000) drop-shadow(0 0 .6px #000); }
 .map-hint {
   position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
   background: var(--surface); color: var(--ink-2);

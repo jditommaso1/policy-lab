@@ -20,10 +20,11 @@ Pages serves `site/`.
   over time is a real change. Indicators spread over several orders of magnitude (income,
   mortality, CO2) use a log scale. Countries without data for the chosen year are hatched;
   hovering shows their most recent earlier value.
-- **Blue means better.** Each indicator says which end is better (`better: high` or
-  `low` in the catalog), and that end is drawn blue, so low child mortality and a high HDI
-  are both blue. The legend says "higher is better" or "lower is better". Indicators where
-  neither end is better (`better: neutral`: population, GDP, trade...) use a purple scale.
+- **Gold means better.** The map scale runs from ember red (worse) through orange to gold
+  (better). Each indicator says which end is better (`better: high` or `low` in the
+  catalog), and that end is drawn gold, so low child mortality and a high HDI are both gold.
+  The legend says "higher is better" or "lower is better". Indicators where neither end is
+  better (`better: neutral`: population, GDP, trade...) use a warm grey scale.
 - **Look**: one dark theme, the author's "Orange HUD" theme for the Claude desktop app:
   ember-dark frosted panels, warm off-white text and orange accents (`site/style.css`).
   Behind everything is its animated backdrop, a hexagon grid with orange traces. `pipeline/build_backdrop.py` writes it

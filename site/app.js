@@ -353,8 +353,8 @@
   }
 
   function makeColor(ind) {
-    // Blue marks the better end: the ramp runs worse -> better, so it is flipped where lower is
-    // better. Topics with no better end get the neutral (purple) ramp, low -> high.
+    // Gold marks the better end: the ramp runs worse -> better, so it is flipped where lower is
+    // better. Topics with no better end get the neutral (ash grey) ramp, low -> high.
     const name = ind.better === "neutral" ? "--neutral" : "--ramp";
     const ramp = d3.range(7).map((i) => cssVar(`${name}-${i}`));
     if (ind.better === "low") ramp.reverse();
