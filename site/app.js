@@ -783,9 +783,30 @@
   }
 
   // ---------- playback ----------
+  // ---------- backdrop ----------
+  // The animated backdrop (dark theme) costs frame time, enough to make zooming noticeably less
+  // smooth, so it pauses while the map is in use: pointer or keyboard focus on the map card, or
+  // the years playing. Event-driven only; nothing runs per frame.
+  const backdropUse = { hover: false, focus: false };
+  function pauseBackdrop() {
+    document.querySelector(".backdrop")?.classList.toggle("paused",
+      backdropUse.hover || backdropUse.focus || !!state.playTimer);
+  }
+  function setupBackdrop() {
+    const card = document.querySelector(".card");
+    if (!card) return;
+    card.addEventListener("pointerenter", () => { backdropUse.hover = true; pauseBackdrop(); });
+    card.addEventListener("pointerleave", () => { backdropUse.hover = false; pauseBackdrop(); });
+    card.addEventListener("focusin", () => { backdropUse.focus = true; pauseBackdrop(); });
+    card.addEventListener("focusout", (e) => {
+      if (!card.contains(e.relatedTarget)) { backdropUse.focus = false; pauseBackdrop(); }
+    });
+  }
+
   function stop() {
     if (state.playTimer) clearInterval(state.playTimer);
     state.playTimer = null;
+    pauseBackdrop();
     el.play.classList.remove("playing");
     el.play.setAttribute("aria-label", "Play through the years");
   }
@@ -799,6 +820,7 @@
       if (state.yearIdx >= state.data.years.length - 1) return stop();
       setYearIdx(state.yearIdx + 1);
     }, 550);
+    pauseBackdrop();
   }
 
   // ---------- theme ----------
@@ -850,6 +872,7 @@
     setupZoomControls();
     setupTheme();
     setupMapMenu();
+    setupBackdrop();
     new ResizeObserver(() => { layout(); if (state.ind) renderLegend(); }).observe(el.map);
 
     el.slider.addEventListener("input", () => { stop(); setYearIdx(+el.slider.value, false); });

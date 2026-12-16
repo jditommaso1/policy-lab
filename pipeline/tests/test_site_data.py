@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from build import PLACES, colour_domain, india_states, read_nfhs, sig  # noqa: E402
 from common import DOWNLOADS, RAW, SITE, SITE_DATA, load_catalog  # noqa: E402
 from stamp import site_version  # noqa: E402
+from build_backdrop import END, START, build_scene  # noqa: E402
 
 # Places the World Bank reports on but Natural Earth's 1:50m map has no outline for.
 ALLOWED_UNMAPPED = {"CHI", "GIB"}
@@ -188,3 +189,20 @@ def test_site_version_stamp_is_current():
     v = site_version()
     for needed in (f'"app.js?v={v}"', f'"style.css?v={v}"', f'<meta name="version" content="{v}">'):
         assert needed in html, needed
+
+
+def test_backdrop_is_current_and_inert():
+    """The backdrop in index.html is the one build_backdrop.py makes, and it stays out of the way:
+    hidden from screen readers, no scripts, and no ids or classes without the bd- prefix."""
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    block = html[html.index(START):html.index(END)]
+    assert build_scene() in block, "run pipeline/build_backdrop.py"
+    assert '<div class="backdrop" aria-hidden="true">' in block
+    assert "<script" not in block and "<style" not in block
+    import re
+    assert all(i.startswith("bd-") for i in re.findall(r'id="([^"]+)"', block))
+    classes = {c for group in re.findall(r'class="([^"]+)"', block) for c in group.split()}
+    assert classes and all(c.startswith("bd-") or c == "backdrop" for c in classes), classes
+    css = (SITE / "style.css").read_text(encoding="utf-8")
+    assert "pointer-events: none" in css.split(".backdrop {", 1)[1].split("}", 1)[0]
+    assert "prefers-reduced-motion" in css.split("/* Backdrop", 1)[1]

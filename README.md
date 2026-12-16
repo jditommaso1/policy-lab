@@ -24,6 +24,12 @@ Pages serves `site/`.
   `low` in the catalog), and that end is drawn blue, so low child mortality and a high HDI
   are both blue. The legend says "higher is better" or "lower is better". Indicators where
   neither end is better (`better: neutral`: population, GDP, trade...) use a purple scale.
+- **Backdrop** (dark theme only): an animated hexagon grid with orange traces, from the
+  author's Orange HUD theme for the Claude desktop app. `pipeline/build_backdrop.py` writes it
+  into `index.html` as one inline SVG; CSS in `style.css` animates it, with no script running
+  per frame. It never catches clicks, pauses while the map is in use (animating it made
+  zooming noticeably less smooth), and stays still for readers who ask for reduced motion.
+  Content sits on frosted panels over it.
 - **Map** uses the [Equal Earth](https://en.wikipedia.org/wiki/Equal_Earth_projection)
   projection, which shows every country at its true relative size, so no country's colour
   gets extra visual weight from being stretched. Equal-area maps such as Equal Earth are what
@@ -57,6 +63,7 @@ pipeline/
   fetch.py       downloads raw inputs into data/raw/ (not committed)
   build_geo.py   Natural Earth outlines -> site/data/world.json
   build_india_geo.py   Survey of India state/UT outlines -> site/data/india.json
+  build_backdrop.py    the dark theme's animated hexagon backdrop -> inline SVG in site/index.html
   india_states.csv     the 36 states/UTs: LGD code, name, NFHS code, history notes for tooltips
   build.py       raw data -> site/data/catalog.json, site/data/ind/<id>.json, site/downloads/<id>.zip
   tests/         checks on everything written to site/
