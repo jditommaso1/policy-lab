@@ -337,7 +337,13 @@ td.nodata { color: var(--ink-3); }
 :is(.top, .search, .card, .foot) { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 /* The search area is one panel (above the map card, so its dropdown isn't covered); the controls
    inside it are solid rather than a second layer of glass. */
-.search { z-index: 5; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.search { z-index: 5; padding: 16px 18px 14px; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+/* Search and map are one panel: the search is its top band, split from the map by a divider.
+   The search controls (and their dropdown) stay centred at reading width. */
+.search { max-width: none; margin: 22px 0 0; border-bottom-color: var(--line); border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
+.search > :not(.results) { max-width: 720px; margin-left: auto; margin-right: auto; }
+.search .results { left: max(18px, calc(50% - 360px)); right: max(18px, calc(50% - 360px)); }
+.search + .card { border-top: 0; border-radius: 0 0 var(--radius) var(--radius); }
 .search .search-box, .search .views { background: var(--surface); }
 .search .try button { background: var(--surface-2); }
 .foot { border-radius: var(--radius); padding: 18px 20px; margin-top: 24px; margin-bottom: 24px; border: 1px solid var(--line); }
