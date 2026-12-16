@@ -274,8 +274,8 @@ input[type="range"]::-moz-range-thumb {
 .menu-note { display: block; font-weight: 400; font-size: .8rem; color: var(--ink-3); }
 
 /* About + table */
-.about { max-width: 760px; margin: 18px 4px 0; color: var(--ink-2); }
-.about p { margin: 0 0 6px; }
+.about { margin: 14px 0 0; color: var(--ink-2); }
+.about p { margin: 0 0 6px; max-width: 760px; }
 .table-wrap { margin: 14px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .table-wrap summary { cursor: pointer; padding: 10px 16px; font-weight: 550; }
 .table-scroll { max-height: 420px; overflow-y: auto; border-top: 1px solid var(--line); }
@@ -333,11 +333,14 @@ td.nodata { color: var(--ink-3); }
   .bd-cell { animation: none; }
 }
 /* Frosted panels over the backdrop */
-:is(.top, .search-box, .views, .try button, .card, .foot) { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+:is(.top, .search, .card, .about, .foot) { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+/* The search area is one panel (above the map card, so its dropdown isn't covered); the controls
+   inside it are solid rather than a second layer of glass. */
+.search { z-index: 5; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.search .search-box, .search .views { background: var(--surface); }
+.search .try button { background: var(--surface-2); }
+.about { padding: 14px 18px 10px; border: 1px solid var(--line); border-radius: var(--radius); }
 .foot { border-radius: var(--radius); padding: 18px 20px; margin-top: 24px; margin-bottom: 24px; border: 1px solid var(--line); }
-/* Labels that sit straight on the backdrop get a dark halo, so a trace behind them can't wash them out */
-:is(.views-label, .try) { text-shadow: 0 0 2px #0d0704, 0 0 4px #0d0704, 0 0 8px #0d0704; }
-.try button { text-shadow: none; }
 /* Headings in the HUD's warm orange */
 .brand, h1 { color: var(--heading); }
 
